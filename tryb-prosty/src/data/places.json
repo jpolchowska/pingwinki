@@ -133,7 +133,7 @@
       "description": "Stadion i centrum wydarzeń sportowych, koncertowych oraz rodzinnych.",
       "category": "sport",
       "address": "ul. Pokoleń Lechii Gdańsk 1, 80-560 Gdańsk",
-      "latitude": 54.39,
+      "latitude": 54.3900,
       "longitude": 18.6403,
       "indoor": false,
       "accessibility": {
@@ -189,6 +189,258 @@
       "sourceUrl": "https://teatrszekspirowski.pl/",
       "accessibilitySourceUrl": "https://teatrszekspirowski.pl/",
       "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:ergo-arena",
+      "name": "ERGO Arena",
+      "description": "Hala widowiskowo-sportowa na granicy Gdańska i Sopotu (siatkówka, piłka ręczna, koszykówka, tenis).",
+      "category": "sport",
+      "address": "pl. Dwóch Miast 1, 80-344 Gdańsk",
+      "latitude": 54.4264,
+      "longitude": 18.5803,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+      },
+      "sourceUrl": "https://ergoarena.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:zdrofit-garnizon",
+      "name": "Zdrofit Gdańsk Garnizon",
+      "description": "Klub fitness i siłownia sieci Zdrofit (zajęcia grupowe, pilates, joga, trening siłowy).",
+      "category": "sport",
+      "address": "ul. Słonimskiego 8, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://zdrofit.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:zdrofit-manhattan",
+      "name": "Zdrofit Gdańsk CH Manhattan",
+      "description": "Klub fitness i siłownia sieci Zdrofit w CH Manhattan we Wrzeszczu.",
+      "category": "sport",
+      "address": "al. Grunwaldzka 82, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://zdrofit.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:zdrofit-morena",
+      "name": "Zdrofit Gdańsk Morena",
+      "description": "Klub fitness i siłownia sieci Zdrofit na Morenie.",
+      "category": "sport",
+      "address": "ul. Schuberta 102A, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://zdrofit.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:zdrofit-pastelowa",
+      "name": "Zdrofit Gdańsk Pastelowa (24/7)",
+      "description": "Całodobowy klub fitness i siłownia sieci Zdrofit.",
+      "category": "sport",
+      "address": "ul. Pastelowa 4, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://zdrofit.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:champion-kickboxing",
+      "name": "Szkoła Sportów Walki Champion (Kickboxing)",
+      "description": "Treningi kickboxingu, K-1, boksu i Muay Thai (w tym grupy dla początkujących oraz Kickboxing Ladies).",
+      "category": "sport",
+      "address": "ul. Traugutta 84, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.kickboxinggdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:crosscore-fight-gym",
+      "name": "CrossCore Fight Gym",
+      "description": "Klub sportów walki na Zaspie: kickboxing, boks, MMA, BJJ.",
+      "category": "sport",
+      "address": "ul. Hynka 69, 80-465 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://crosscoregdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:zlomiarz-team",
+      "name": "Złomiarz Team Gdańsk",
+      "description": "Klub sportów walki: kickboxing, boks, zapasy, BJJ.",
+      "category": "sport",
+      "address": "ul. Juliusza Słowackiego 4, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://zlomiarzteam.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:paw-yoga",
+      "name": "Paw Yoga Trójmiasto (Joga z pieskami / Puppy Yoga)",
+      "description": "60-minutowe sesje łagodnej jogi i relaksu z udziałem szczeniaków we Wrzeszczu (wymagana rezerwacja).",
+      "category": "sport",
+      "address": "ok. ul. Droszyńskiego, Gdańsk Wrzeszcz",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://paw-yoga.com/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:gdanski-klub-morsow-jelitkowo",
+      "name": "Gdański Klub Morsów – Plaża Jelitkowo (wejście nr 73)",
+      "description": "Grupowe morsowania w każdą niedzielę o 11:00 w sezonie październik–kwiecień, z rozgrzewką.",
+      "category": "sport",
+      "address": "Plaża Jelitkowo, wejście nr 73, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": false,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Wydarzenie plenerowe na plaży."
+      },
+      "sourceUrl": "https://gdanskiemorsy.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:morsowanie-brzezno",
+      "name": "Morsowanie grupowe – Plaża Brzeźno (wejście nr 50)",
+      "description": "Niedzielne grupowe morsowania o godz. 12:00 przy plaży w Brzeźnie.",
+      "category": "sport",
+      "address": "Plaża Brzeźno, okolice wejścia nr 50, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": false,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Wydarzenie plenerowe na plaży."
+      },
+      "sourceUrl": "https://www.gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:park-oliwski-plener",
+      "name": "Park Oliwski (joga i ruch w plenerze)",
+      "description": "Miejski park w Oliwie — w sezonie wiosenno-letnim miejsce sesji jogi i pilatesu w plenerze.",
+      "category": "sport",
+      "address": "ul. Opata Jacka Rybińskiego, Gdańsk Oliwa",
+      "latitude": null,
+      "longitude": null,
+      "indoor": false,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T14:20:00+00:00"
     }
   ]
 }
