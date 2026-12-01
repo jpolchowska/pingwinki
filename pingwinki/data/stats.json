@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "totalEvents": 91,
+  "totalPlaces": 58,
+  "totalCategories": 11,
+  "freeEventsCount": 22,
+  "wheelchairAccessiblePlacesCount": 9,
+  "countsByCategory": {
+    "imprezy": 4,
+    "kino": 2,
+    "kosciol": 5,
+    "kultura": 14,
+    "muzyka": 27,
+    "seniorzy": 2,
+    "spoleczne": 1,
+    "sport": 9,
+    "teatr": 7,
+    "tech_ai": 1,
+    "warsztaty": 19
+  },
+  "countsBySource": {
+    "b90": 10,
+    "gak": 14,
+    "ikm": 2,
+    "ikm_wp": 7,
+    "jestemzgdanska": 11,
+    "kosciol": 5,
+    "kwadratowa": 4,
+    "spoleczne": 1,
+    "sport": 8,
+    "teatr": 5,
+    "trojmiasto": 22,
+    "wbpg": 2
+  },
+  "updatedAt": "2026-12-01T20:17:43+00:00"
+}

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "city": "Gdańsk",
-  "temperatureC": 0.6,
+  "temperatureC": 0.1,
   "precipitationMm": 0.0,
   "rainMm": 0.0,
   "snowfallCm": 0.0,
-  "weatherCode": 3,
-  "condition": "cloudy",
-  "labelPl": "Pochmurno",
-  "bannerText": "Pochmurno · 0.6°C",
+  "weatherCode": 1,
+  "condition": "clear",
+  "labelPl": "Pogodnie",
+  "bannerText": "Pogodnie · 0.1°C",
   "recommendIndoor": false,
   "uiEffect": "none",
   "sourceUrl": "https://open-meteo.com/",
-  "fetchedAt": "2026-12-01T16:32:58+00:00"
+  "fetchedAt": "2026-12-01T20:17:43+00:00"
 }

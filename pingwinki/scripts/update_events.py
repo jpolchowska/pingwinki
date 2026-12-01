@@ -289,6 +289,12 @@ def run_pipeline(root: Path) -> None:
         ("whatdahack", "https://whatdahack.pl/hackathony/gdansk"),
         ("crossweb", "https://crossweb.pl/wydarzenia/trojmiasto/"),
         ("trojmiasto", "https://www.trojmiasto.pl/imprezy/"),
+        ("trojmiasto_kultura", "https://www.trojmiasto.pl/imprezy/kultura/"),
+        ("trojmiasto_sport", "https://www.trojmiasto.pl/imprezy/sport/"),
+        ("trojmiasto_koncerty", "https://www.trojmiasto.pl/imprezy/koncerty/"),
+        ("trojmiasto_teatr", "https://www.trojmiasto.pl/imprezy/teatr/"),
+        ("trojmiasto_dzieci", "https://www.trojmiasto.pl/imprezy/dla-dzieci/"),
+        ("trojmiasto_warsztaty", "https://www.trojmiasto.pl/imprezy/warsztaty/"),
         ("evenea", "https://evenea.pl/wydarzenia/gdansk"),
         ("wbpg", "https://wbpg.org.pl/nadchodzace-wydarzenia/"),
         ("eventbrite", "https://www.eventbrite.com/d/poland--gda%C5%84sk/events/"),
@@ -301,14 +307,26 @@ def run_pipeline(root: Path) -> None:
     for prefix, url in html_sources:
         try:
             html = fetch_text(url)
-            collected.extend(extract_json_ld_events(html, prefix, url, places_by_id))
+            extracted = extract_json_ld_events(html, prefix, url, places_by_id)
+            if prefix.startswith("trojmiasto"):
+                # Keep Gdansk & ERGO Arena events; skip Gdynia/Sopot-only listings
+                filtered = []
+                for ev in extracted:
+                    hay = f"{ev.get('title', '')} {ev.get('address', '')} {ev.get('venue', '')}".lower()
+                    if "gdańsk" in hay or "gdansk" in hay or "ergo arena" in hay:
+                        # Normalize id prefix to trojmiasto: so duplicates across category pages merge cleanly
+                        ev["id"] = "trojmiasto:" + ev["id"].split(":", 1)[1]
+                        filtered.append(ev)
+                collected.extend(filtered)
+            else:
+                collected.extend(extracted)
         except Exception as exc:
             print(f"[WARN] Could not fetch {url}: {exc}")
 
     # gdansk.pl detail pages embed JSON-LD Event blocks
     try:
         gdansk_index = fetch_text("https://www.gdansk.pl/wydarzenia")
-        detail_urls = list(dict.fromkeys(re.findall(r'https://www\.gdansk\.pl/wydarzenia/[^"\'\s<>]+?,w,\d+', gdansk_index)))[:10]
+        detail_urls = list(dict.fromkeys(re.findall(r'https://www\.gdansk\.pl/wydarzenia/[^"\'\s<>]+?,w,\d+', gdansk_index)))[:20]
         for detail_url in detail_urls:
             try:
                 detail_html = fetch_text(detail_url)
@@ -318,44 +336,44 @@ def run_pipeline(root: Path) -> None:
     except Exception as exc:
         print(f"[WARN] Could not fetch gdansk.pl detail pages: {exc}")
 
-    # jestemzgdanska.pl seniorzy tag
-    try:
-        jzg_url = "https://jestemzgdanska.pl/pl/wydarzenia?iTag=seniorzy"
-        jzg_html = fetch_text(jzg_url)
-        jzg_links = list(dict.fromkeys(re.findall(r'href=["\'](/pl/wydarzenia/[^"\']+-\d+(?:\?[^"\']*)?)["\']', jzg_html)))[:10]
-        for rel in jzg_links:
-            full_url = f"https://jestemzgdanska.pl{rel}"
-            slug_part = rel.split("/pl/wydarzenia/")[-1].split("?")[0]
-            date_match = re.search(r"dataFiltra=(\d{4}-\d{2}-\d{2})", rel)
-            start_iso = f"{date_match.group(1)}T00:00:00+01:00" if date_match else None
-            # Build readable title from slug if detail <title> is empty
-            raw_title = re.sub(r"-\d+$", "", slug_part).replace("-", " ").strip().capitalize()
-            try:
-                d_html = fetch_text(full_url)
-                t_match = re.search(r"<title[^>]*>(.*?)</title>", d_html, flags=re.DOTALL | re.IGNORECASE)
-                if t_match:
-                    candidate = strip_html(t_match.group(1)).split("|")[0].strip()
-                    if candidate and "jestem z gdańska" not in candidate.lower():
-                        raw_title = candidate
-            except Exception:
-                pass
-            eid_num = re.search(r"-(\d+)(?:\?|$)", rel)
-            eid = eid_num.group(1) if eid_num else slug_part[:32]
-            collected.append(
-                make_event(
-                    event_id=f"jestemzgdanska:{eid}",
-                    title=raw_title,
-                    description="Wydarzenie z działu Seniorzy (jestemzgdanska.pl). Szczegółowa godzina na stronie źródłowej.",
-                    category="seniorzy",
-                    start_time=start_iso,
-                    price_pln=parse_price_pln(raw_title),
-                    source_url=full_url,
-                    places_by_id=places_by_id,
-                    source_hint="seniorzy",
+    # jestemzgdanska.pl multiple tags (seniorzy, warsztaty, sport, kultura)
+    for tag, default_cat in (("seniorzy", "seniorzy"), ("warsztaty", "warsztaty"), ("sport", "sport"), ("kultura", "kultura")):
+        try:
+            jzg_url = f"https://jestemzgdanska.pl/pl/wydarzenia?iTag={tag}"
+            jzg_html = fetch_text(jzg_url)
+            jzg_links = list(dict.fromkeys(re.findall(r'href=["\'](/pl/wydarzenia/[^"\']+-\d+(?:\?[^"\']*)?)["\']', jzg_html)))[:10]
+            for rel in jzg_links:
+                full_url = f"https://jestemzgdanska.pl{rel}"
+                slug_part = rel.split("/pl/wydarzenia/")[-1].split("?")[0]
+                date_match = re.search(r"dataFiltra=(\d{4}-\d{2}-\d{2})", rel)
+                start_iso = f"{date_match.group(1)}T00:00:00+01:00" if date_match else None
+                raw_title = re.sub(r"-\d+$", "", slug_part).replace("-", " ").strip().capitalize()
+                try:
+                    d_html = fetch_text(full_url)
+                    t_match = re.search(r"<title[^>]*>(.*?)</title>", d_html, flags=re.DOTALL | re.IGNORECASE)
+                    if t_match:
+                        candidate = strip_html(t_match.group(1)).split("|")[0].strip()
+                        if candidate and "jestem z gdańska" not in candidate.lower():
+                            raw_title = candidate
+                except Exception:
+                    pass
+                eid_num = re.search(r"-(\d+)(?:\?|$)", rel)
+                eid = eid_num.group(1) if eid_num else slug_part[:32]
+                collected.append(
+                    make_event(
+                        event_id=f"jestemzgdanska:{eid}",
+                        title=raw_title,
+                        description=f"Wydarzenie z portalu Jestem z Gdańska (tag: {tag}). Szczegóły na stronie źródłowej.",
+                        category=default_cat,
+                        start_time=start_iso,
+                        price_pln=parse_price_pln(raw_title),
+                        source_url=full_url,
+                        places_by_id=places_by_id,
+                        source_hint=default_cat,
+                    )
                 )
-            )
-    except Exception as exc:
-        print(f"[WARN] Could not fetch jestemzgdanska.pl: {exc}")
+        except Exception as exc:
+            print(f"[WARN] Could not fetch jestemzgdanska.pl ({tag}): {exc}")
 
     collected.extend(fetch_wp_events("http://b90.pl", "b90", places_by_id))
     for ev in collected:
@@ -367,6 +385,24 @@ def run_pipeline(root: Path) -> None:
             ev["longitude"] = places_by_id["place:b90"]["longitude"]
             ev["indoor"] = True
 
+    collected.extend(
+        fetch_wp_events(
+            "https://gak.gda.pl",
+            "gak",
+            places_by_id,
+            limit=20,
+            keyword_filter=("warsztat", "koncert", "spektakl", "spotkan", "wystaw", "zajęci", "senior", "mikołajk"),
+        )
+    )
+    collected.extend(
+        fetch_wp_events(
+            "https://ikm.gda.pl",
+            "ikm_wp",
+            places_by_id,
+            limit=15,
+            keyword_filter=("warsztat", "koncert", "kino", "spotkan", "wystaw", "spacer", "debata", "festiwal"),
+        )
+    )
     collected.extend(
         fetch_wp_events(
             "https://wbpg.org.pl",
@@ -416,6 +452,28 @@ def run_pipeline(root: Path) -> None:
     }
     grouped_path = root / "data" / "events_by_category.json"
     grouped_path.write_text(json.dumps(grouped_output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Write summary counters for UI badges ("X wydarzeń, Y miejsc, Z bezpłatnych")
+    counts_by_source: dict[str, int] = {}
+    for ev in all_events:
+        src = ev["id"].split(":", 1)[0]
+        counts_by_source[src] = counts_by_source.get(src, 0) + 1
+
+    stats_output = {
+        "schemaVersion": 1,
+        "totalEvents": len(all_events),
+        "totalPlaces": len(places_doc["places"]),
+        "totalCategories": len(by_category),
+        "freeEventsCount": sum(1 for ev in all_events if ev.get("pricePLN") == 0),
+        "wheelchairAccessiblePlacesCount": sum(
+            1 for p in places_doc["places"] if p.get("accessibility", {}).get("wheelchair") is True
+        ),
+        "countsByCategory": grouped_output["countsByCategory"],
+        "countsBySource": dict(sorted(counts_by_source.items())),
+        "updatedAt": utc_now_iso(),
+    }
+    stats_path = root / "data" / "stats.json"
+    stats_path.write_text(json.dumps(stats_output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     errors = validate_dataset(places_path, events_path)
     if errors:
