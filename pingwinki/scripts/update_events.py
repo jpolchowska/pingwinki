@@ -15,7 +15,9 @@ from pathlib import Path
 from typing import Any, Optional
 
 from categorizer import infer_category, infer_indoor, parse_price_pln
+from theme_calendar import resolve_theme
 from validator import validate_dataset
+from weather import update_weather_file
 
 USER_AGENT = "KokosankaDataBot/1.0 (+https://github.com/jpolchowska/pingwinki)"
 TIMEOUT_SEC = 15
@@ -407,6 +409,18 @@ def run_pipeline(root: Path) -> None:
     if errors:
         raise RuntimeError("Validation failed:\n" + "\n".join(errors))
     print(f"Saved {len(all_events)} events to {events_path} and grouped view to {grouped_path}")
+
+    try:
+        w = update_weather_file(root / "data" / "weather.json")
+        print(f"Updated weather: {w['bannerText']}")
+    except Exception as exc:
+        print(f"[WARN] Could not update weather.json: {exc}")
+
+    theme = resolve_theme()
+    (root / "data" / "theme.json").write_text(
+        json.dumps(theme, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Updated theme: {theme['themeId']}")
 
 
 if __name__ == "__main__":
