@@ -1008,6 +1008,216 @@
       "sourceUrl": "https://brygida.gdansk.pl/",
       "accessibilitySourceUrl": null,
       "fetchedAt": "2026-12-01T16:37:49+00:00"
+    },
+    {
+      "id": "place:uck-sor",
+      "name": "UCK – Uniwersyteckie Centrum Kliniczne (KOR / SOR + Nocna Opieka Medica Plus)",
+      "description": "Kliniczny Oddział Ratunkowy (SOR) czynny całodobowo 24/7 (tel. 58 727 05 05). Na miejscu także punkt Nocnej i Świątecznej Opieki Zdrowotnej Medica Plus: pn–pt 18:00–08:00, weekendy i święta 24h (tel. 58 340 54 54).",
+      "category": "zdrowie",
+      "address": "ul. Mariana Smoluchowskiego 17, 80-211 Gdańsk",
+      "latitude": 54.3627,
+      "longitude": 18.6223,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://uck.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:szpital-kopernik",
+      "name": "Szpital im. Mikołaja Kopernika (SOR + Nocna i Świąteczna Opieka Zdrowotna)",
+      "description": "SOR czynny całodobowo 24/7 (tel. 58 764 01 00). Nocna i Świąteczna Opieka Zdrowotna (wejście A1): pn–pt 18:00–08:00, weekendy i święta 24h (tel. 58 764 06 40).",
+      "category": "zdrowie",
+      "address": "ul. Powstańców Warszawskich 1/2 / Nowe Ogrody 1-6, 80-152 Gdańsk",
+      "latitude": 54.3497,
+      "longitude": 18.6366,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.nfz-gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:szpital-zaspa",
+      "name": "Szpital Specjalistyczny św. Wojciecha na Zaspie (SOR + Nocna Opieka)",
+      "description": "SOR czynny całodobowo 24/7 (tel. 58 768 45 03). Nocna i Świąteczna Opieka Zdrowotna: pn–pt 18:00–08:00, weekendy i święta 24h (tel. 58 768 46 84).",
+      "category": "zdrowie",
+      "address": "al. Jana Pawła II 50, 80-462 Gdańsk",
+      "latitude": 54.3958,
+      "longitude": 18.6061,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.nfz-gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:7-szpital-mw",
+      "name": "7 Szpital Marynarki Wojennej – Nocna i Świąteczna Opieka Zdrowotna (dorośli)",
+      "description": "Nocna i Świąteczna Opieka Zdrowotna dla dorosłych: pn–pt 18:00–08:00, soboty, niedziele i święta 24h (tel. 58 552 62 65).",
+      "category": "zdrowie",
+      "address": "ul. Polanki 117, 80-305 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.nfz-gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:szpital-dzieciecy-polanki",
+      "name": "Szpital Dziecięcy Polanki – Nocna i Świąteczna Opieka (dzieci do 18 r.ż.)",
+      "description": "Nocna i Świąteczna Opieka Zdrowotna dla dzieci i młodzieży: pn–pt 18:00–08:00, soboty, niedziele i święta 24h (tel. 58 520 93 02).",
+      "category": "zdrowie",
+      "address": "ul. Polanki 119, 80-308 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.nfz-gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:medica-plus-morena-nisoz",
+      "name": "Medica Plus Przychodnia Rodzinna (Nocna i Świąteczna Opieka – Morena)",
+      "description": "Nocna i Świąteczna Opieka Zdrowotna: pn–pt 18:00–08:00, soboty, niedziele i święta 24h (tel. 58 340 54 70).",
+      "category": "zdrowie",
+      "address": "ul. Stanisława Lema 21, 80-126 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.nfz-gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:przychodnia-morena",
+      "name": "NZOZ Przychodnia Morena",
+      "description": "Przychodnia i rejestracja: pn–pt 7:00–19:00 (soboty i niedziele nieczynne). Pracownia RTG i USG: pn–pt 7:30–19:00. Punkt pobrań: pn–pt 7:00–12:00, sb 8:00–11:00 (tel. 58 340 72 25).",
+      "category": "zdrowie",
+      "address": "ul. Jaśkowa Dolina 105, 80-286 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://nzozmorena.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:etermed-jaskolcza",
+      "name": "Centrum Zdrowia ETER-MED (Dolne Miasto)",
+      "description": "Przychodnia POZ i poradnie: pn–pt 07:00–20:00 (soboty i niedziele nieczynne). Rejestracja ogólna ETER-MED: tel. 58 320 26 00.",
+      "category": "zdrowie",
+      "address": "ul. Jaskółcza 7/15, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://etermed.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:ncm-swietokrzyska",
+      "name": "Nadmorskie Centrum Medyczne – Dom Medyczny Świętokrzyska (POZ + NiŚOZ)",
+      "description": "Dom Medyczny NCM (Orunia Górna): POZ czynne pn–pt 7:00–18:00 (tel. 58 763 98 00). Nocna i Świąteczna Opieka Zdrowotna (ul. Świętokrzyska 4): pn–pt 18:00–08:00, weekendy i święta 24h (tel. 58 763 98 90).",
+      "category": "zdrowie",
+      "address": "ul. Świętokrzyska 4, 80-180 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://ncm.com.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
+    },
+    {
+      "id": "place:ncm-jagiellonska",
+      "name": "Nadmorskie Centrum Medyczne – Dom Medyczny Jagiellońska (Przymorze)",
+      "description": "Przychodnia POZ i poradnie: pn–pt 7:00–18:00 (tel. 58 763 93 00). Pozostałe Domy Medyczne NCM (Kilińskiego, Polanki, Otomińska) także pn–pt 7:00–18:00.",
+      "category": "zdrowie",
+      "address": "ul. Jagiellońska, Gdańsk Przymorze",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://ncm.com.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:57:16+00:00"
     }
   ]
 }
