@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e1ebe7">
+    <title>Tryb bezwzrokowy · Gdańsk na dziś</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #e1ebe7; color: #172f2a; font: 1.125rem/1.5 system-ui, sans-serif; }
+      main { min-height: 100dvh; max-width: 40rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 2.5rem); background: #fbfcf9; }
+      h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; margin: .25em 0; }
+      h2 { font-size: 1.35rem; margin: 0 0 .4rem; }
+      p { margin: .5rem 0 1rem; }
+      .brand { color: #29564b; font-weight: 700; }
+      button, input, select { font: inherit; }
+      button, summary, select { min-height: 3rem; }
+      button { width: 100%; padding: .65rem 1rem; border: 1px solid #29564b; border-radius: .75rem; background: #fff; color: #172f2a; font-weight: 650; cursor: pointer; }
+      button[aria-disabled=true] { opacity: .65; cursor: default; }
+      #conversation { min-height: 5rem; border: 0; background: #174b3e; color: #fff; font-size: 1.25rem; }
+      :focus-visible { outline: 3px solid #8a3200; outline-offset: 3px; }
+      #status { min-height: 1.6em; }
+      .actions { display: grid; gap: .6rem; }
+      details, .output { margin-top: 1.3rem; padding-top: .75rem; border-top: 1px solid #9aaca4; }
+      summary { width: fit-content; padding: .45rem .25rem; font-weight: 650; cursor: pointer; }
+      label { display: block; margin: .4rem 0; }
+      input, select { width: 100%; padding: .55rem; margin: 0 0 .7rem; border: 1px solid #29564b; border-radius: .45rem; color: #172f2a; background: #fff; }
+      .output p { white-space: pre-line; overflow-wrap: anywhere; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">Gdańsk na dziś</p>
+      <h1>Tryb bezwzrokowy</h1>
+      <p id="voice-help">Po sygnale powiedz, co chcesz dziś zrobić, i zrób krótką pauzę. Aplikacja używa ElevenLabs do rozpoznania mowy.</p>
+      <button id="conversation" type="button" aria-describedby="voice-help">Rozpocznij rozmowę</button>
+      <p id="status" role="status" aria-atomic="true"></p>
+      <p id="transcript" hidden></p>
+      <div class="actions">
+        <button id="live-conversation" type="button" aria-describedby="live-help">Rozmowa na żywo z ElevenLabs</button>
+        <span class="sr-only" id="live-help">Bezpośrednie połączenie z głosem ElevenLabs i danymi wydarzeń. Skróty planowania otwierają osobną rozmowę.</span>
+        <button id="live-replay" type="button" hidden>Odtwórz ostatnią wypowiedź ElevenLabs</button>
+        <audio id="live-audio" preload="auto" hidden></audio>
+        <button id="listen" type="button" hidden>Włącz mikrofon ponownie</button>
+        <button id="read" type="button">Odsłuchaj plan dnia</button>
+        <button id="change" type="button" aria-describedby="change-hint">Zmień plan</button>
+        <span class="sr-only" id="change-hint">Powiedz lub wpisz, co chcesz zmienić.</span>
+        <button id="alternative" type="button" aria-describedby="alternative-hint">Plan B</button>
+        <span class="sr-only" id="alternative-hint">Poproś o alternatywę pod dachem.</span>
+      </div>
+      <details id="text-entry">
+        <summary>Wpisz polecenie</summary>
+        <form id="command-form">
+          <label for="command">Polecenie dla Kokosanki</label>
+          <input id="command" required autocomplete="off" enterkeyhint="send">
+          <button type="submit">Wyślij polecenie</button>
+        </form>
+      </details>
+      <section id="answer" class="output" aria-labelledby="answer-title" hidden>
+        <h2 id="answer-title">Odpowiedź Kokosanki</h2>
+        <p id="answer-text"></p>
+      </section>
+      <p id="answer-announcement" class="sr-only" aria-live="polite"></p>
+      <details>
+        <summary>Ustawienia</summary>
+        <form id="settings">
+          <label for="mode">Preferowany tryb po otwarciu aplikacji</label>
+          <select id="mode">
+            <option value="standardowy">Standardowy</option>
+            <option value="bezwzrokowy">Bezwzrokowy</option>
+          </select>
+          <button type="submit">Zapisz preferowany tryb</button>
+          <p id="settings-status" role="status"></p>
+        </form>
+        <a href="./">Przejdź do widoku standardowego</a>
+      </details>
+    </main>
+    <script type="module" src="/src/bezwzrokowy.js"></script>
+  </body>
+</html>

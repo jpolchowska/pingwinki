@@ -1,0 +1,84 @@
+import { Conversation } from '@elevenlabs/client';
+import { agentId } from './bezwzrokowy-dyktowanie.js';
+
+function wave(chunks, sampleRate) {
+  const size = chunks.reduce((sum, chunk) => sum + chunk.byteLength, 0);
+  const header = new DataView(new ArrayBuffer(44));
+  header.setUint32(0, 0x52494646);
+  header.setUint32(4, size + 36, true);
+  header.setUint32(8, 0x57415645);
+  header.setUint32(12, 0x666d7420);
+  header.setUint32(16, 16, true);
+  header.setUint16(20, 1, true);
+  header.setUint16(22, 1, true);
+  header.setUint32(24, sampleRate, true);
+  header.setUint32(28, sampleRate * 2, true);
+  header.setUint16(32, 2, true);
+  header.setUint16(34, 16, true);
+  header.setUint32(36, 0x64617461);
+  header.setUint32(40, size, true);
+  return new Blob([header.buffer, ...chunks], { type: 'audio/wav' });
+}
+
+export function connectLiveVoice({ context, onReady, onStatus, onMessage, onRecording, onError }) {
+  let session;
+  let closed = false;
+  let chunks = [];
+  let sampleRate;
+  let quiet;
+
+  function stop() {
+    if (closed) return;
+    closed = true;
+    clearTimeout(quiet);
+    void session?.endSession().catch(() => {});
+  }
+
+  function failed(message) {
+    if (closed) return;
+    stop();
+    onError(message);
+  }
+
+  void Conversation.startSession({
+    agentId,
+    textOnly: false,
+    connectionType: 'websocket',
+    onConversationMetadata: data => {
+      sampleRate = Number(data.agent_output_audio_format?.match(/^pcm_(\d+)$/)?.[1]);
+    },
+    onModeChange: ({ mode }) => {
+      if (!closed) onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.');
+    },
+    onMessage: ({ role, message }) => {
+      if (!closed) onMessage(role, message.replace(/\[[a-z_-]+\]/gi, '').trim());
+    },
+    onAudio: base64 => {
+      if (closed || !sampleRate) return;
+      chunks.push(Uint8Array.from(atob(base64), char => char.charCodeAt(0)));
+      clearTimeout(quiet);
+      quiet = setTimeout(() => {
+        onRecording(wave(chunks, sampleRate));
+        chunks = [];
+      }, 1100);
+    },
+    onDisconnect: () => failed('Sesja ElevenLabs została rozłączona. Możesz połączyć się ponownie.'),
+    onError: () => failed('Błąd połączenia głosowego z ElevenLabs. Spróbuj ponownie.'),
+  }).then(connection => {
+    if (closed) {
+      void connection.endSession().catch(() => {});
+      return;
+    }
+    session = connection;
+    session.setVolume({ volume: 1 });
+    session.sendContextualUpdate(context);
+    onReady();
+  }).catch(error => {
+    const cause = error.cause ?? error;
+    failed(cause.name === 'NotAllowedError'
+      ? 'Przeglądarka odmówiła dostępu do mikrofonu. Sprawdź zgodę albo wpisz polecenie.'
+      : 'Nie udało się połączyć mikrofonu z ElevenLabs. Spróbuj ponownie.');
+  });
+
+  return stop;
+}
