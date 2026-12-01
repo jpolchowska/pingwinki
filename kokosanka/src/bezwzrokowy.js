@@ -17,8 +17,8 @@ const decoder = document.createElement('textarea');
 const openingMessage = /^(?:Dzień dobry! Jestem asystentem Gdańsk na dziś\.|Cześć! Pomogę Ci znaleźć coś ciekawego)/i;
 const progressMessage = /^(?:już sprawdzam|sprawdzam|chwileczkę|chwila|moment)[.!…\s]*$/i;
 const liveCommands = {
-  read: 'Odczytaj mój aktualny plan dnia. Jeżeli nie ma planu w tej rozmowie, zaproponuj krótki plan na dziś w Gdańsku.',
-  change: 'Zapytaj mnie krótko, co chcę zmienić w obecnym planie dnia. Poczekaj na moje polecenie przed zmianą.',
+  read: 'Odczytaj mój aktualny plan. Jeśli jeszcze go nie ma, zaproponuj plan na podstawie ustaleń z rozmowy. Jeśli brakuje terminu lub informacji o dostępnym czasie, dopytaj.',
+  change: 'Zapytaj mnie krótko, co chcę zmienić w obecnym planie. Poczekaj na moje polecenie przed zmianą.',
   alternative: 'Zaproponuj Plan B pod dachem. Zachowaj termin, budżet i potrzeby z rozmowy. Wybierz inne wydarzenia niż w planie.',
 };
 
