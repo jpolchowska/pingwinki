@@ -1,0 +1,23 @@
+.header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 64px;
+  padding: 6px 20px 10px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.header h1 {
+  color: inherit;
+  font-size: 1.4rem;
+}
+
+@media (max-width: 500px) and (pointer: coarse) {
+  .header {
+    padding-top: calc(6px + env(safe-area-inset-top));
+  }
+}
