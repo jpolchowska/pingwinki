@@ -8,6 +8,7 @@ import recreation from './data/recreation.json';
 const get = id => document.getElementById(id);
 const conversation = get('conversation');
 const command = get('command');
+const commandSubmit = get('command-submit');
 const textEntry = get('text-entry');
 const replay = get('live-replay');
 const player = get('live-audio');
@@ -30,8 +31,20 @@ let replaying = false;
 let textGeneration = 0;
 let textBusy = false;
 
-function status(message) {
-  get('status').textContent = message;
+function status(message, kind = 'polite') {
+  const normal = get('status');
+  const voice = get('voice-state');
+  const alert = get('voice-error');
+  const update = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+  update(normal, kind === 'polite' ? message : '');
+  update(voice, kind === 'polite' ? '' : message);
+  if (kind === 'error') {
+    voice.setAttribute('aria-hidden', 'true');
+    // Kolejna taka sama awaria też wymaga ogłoszenia.
+    alert.replaceChildren(document.createTextNode(message));
+  } else {
+    voice.removeAttribute('aria-hidden');
+  }
 }
 
 function present(title, text, announce = false) {
@@ -121,6 +134,12 @@ function stopReplay() {
   replay.textContent = 'Odtwórz ostatnią wypowiedź ElevenLabs';
 }
 
+function updateShortcuts() {
+  for (const id of Object.keys(liveCommands)) {
+    get(id).setAttribute('aria-disabled', String(Boolean(live?.pending)));
+  }
+}
+
 function stopLive() {
   stopReplay();
   const previous = live;
@@ -128,27 +147,43 @@ function stopLive() {
   clearTimeout(previous?.timer);
   previous?.connection?.stop();
   conversation.textContent = 'Rozpocznij rozmowę z ElevenLabs';
+  updateShortcuts();
 }
 
-function offerText(message) {
+function offerText(message, trigger) {
   textEntry.open = true;
-  status(message);
+  status(message, 'error');
+  if (trigger && document.activeElement === trigger) textEntry.querySelector('summary').focus();
+}
+
+function setTextBusy(busy) {
+  textBusy = busy;
+  commandSubmit.textContent = busy ? 'Anuluj polecenie' : 'Wyślij polecenie';
+  commandSubmit.formNoValidate = busy;
+}
+
+function cancelText() {
+  if (!textBusy) return false;
+  textGeneration++;
+  setTextBusy(false);
+  resetAgent();
+  return true;
 }
 
 async function textReply(prompt) {
   if (textBusy) return;
   const current = ++textGeneration;
-  textBusy = true;
+  setTextBusy(true);
   status('Kokosanka przygotowuje odpowiedź tekstową.');
   try {
     const answer = await askAgent(prompt, sharedPreferences());
     if (textGeneration !== current) return;
-    status('Odpowiedź tekstowa jest gotowa.');
+    status('Odpowiedź tekstowa jest gotowa.', 'quiet');
     present('Odpowiedź Kokosanki', answer.text || 'Brak odpowiedzi. Spróbuj ponownie.', true);
   } catch {
-    if (textGeneration === current) status('Nie udało się uzyskać odpowiedzi. Spróbuj ponownie.');
+    if (textGeneration === current) status('Nie udało się uzyskać odpowiedzi. Spróbuj ponownie.', 'error');
   } finally {
-    if (textGeneration === current) textBusy = false;
+    if (textGeneration === current) setTextBusy(false);
   }
 }
 
@@ -156,25 +191,23 @@ function failLive(current, message) {
   if (live !== current) return;
   const prompt = current.pending?.prompt;
   stopLive();
-  offerText(message);
+  offerText(message, current.trigger);
   if (prompt) void textReply(prompt);
 }
 
-function startLive(prompt) {
+function startLive(prompt, trigger = conversation) {
+  get('voice-error').textContent = '';
   if (!navigator.mediaDevices?.getUserMedia) {
-    offerText('Przeglądarka nie udostępnia mikrofonu tej stronie. Możesz wpisać polecenie.');
+    offerText('Przeglądarka nie udostępnia mikrofonu tej stronie. Możesz wpisać polecenie.', trigger);
     if (prompt) void textReply(prompt);
     return;
   }
-  if (textBusy) {
-    textGeneration++;
-    textBusy = false;
-    resetAgent();
-  }
+  cancelText();
   stopReplay();
   prepareSignal();
-  const current = { pending: prompt ? { prompt, sent: false } : null, ready: false };
+  const current = { pending: prompt ? { prompt, sent: false } : null, ready: false, trigger };
   live = current;
+  updateShortcuts();
   conversation.textContent = 'Zakończ rozmowę';
   status('Łączę się z głosem ElevenLabs.');
   current.timer = setTimeout(() => failLive(current, 'ElevenLabs nie połączył się na czas. Spróbuj ponownie albo wpisz polecenie.'), 16000);
@@ -190,10 +223,18 @@ function startLive(prompt) {
       if (current.pending) {
         sendPending(current);
       } else {
-        status('Połączono. Kokosanka słucha.');
+        status('Połączono. Mikrofon włączony. Kokosanka słucha.');
       }
     },
-    onStatus: message => { if (live === current && !replaying) status(message); },
+    onStatus: (message, phase) => {
+      if (live !== current || replaying) return;
+      if (phase === 'listening' && current.newAnswer) {
+        current.newAnswer = false;
+        status('Odpowiedź dostępna w sekcji Odpowiedź Kokosanki. Mikrofon włączony.');
+      } else {
+        status(message, phase === 'speaking' || phase === 'greeting' ? 'quiet' : 'polite');
+      }
+    },
     onMessage: (role, message, eventId) => {
       if (live !== current || !/[\p{L}\p{N}]/u.test(message)) return;
       if (role === 'user') {
@@ -203,15 +244,17 @@ function startLive(prompt) {
         if (/^(zakończ|zakończ rozmowę|koniec rozmowy|stop)[.! ]*$/i.test(message)) {
           stopLive();
           signal(330);
-          status('Rozmowa zakończona.');
+          status('Rozmowa zakończona. Mikrofon wyłączony.');
         }
       } else {
-        if (current.pending?.sent && eventId > current.pending.afterEventId &&
-            !openingMessage.test(message) && !progressMessage.test(message)) {
+        const substantive = !openingMessage.test(message) && !progressMessage.test(message);
+        if (current.pending?.sent && eventId > current.pending.afterEventId && substantive) {
           clearTimeout(current.timer);
           current.pending = null;
+          updateShortcuts();
         }
         present('Odpowiedź Kokosanki', message);
+        if (substantive) current.newAnswer = true;
       }
     },
     onRecording: recording => {
@@ -237,9 +280,9 @@ function sendPending(current) {
   }
 }
 
-function send(prompt) {
+function send(prompt, trigger) {
   if (!live) {
-    startLive(prompt);
+    startLive(prompt, trigger);
     return;
   }
   if (live.pending) {
@@ -247,6 +290,8 @@ function send(prompt) {
     return;
   }
   live.pending = { prompt, sent: false };
+  updateShortcuts();
+  live.trigger = trigger;
   if (!live.ready) {
     status('Łączę się z ElevenLabs. Polecenie zostanie wysłane po połączeniu.');
     return;
@@ -258,20 +303,25 @@ conversation.addEventListener('click', () => {
   if (live) {
     stopLive();
     signal(330);
-    status('Rozmowa zakończona.');
+    status('Rozmowa zakończona. Mikrofon wyłączony.');
   } else {
     startLive();
   }
 });
 
 for (const [id, prompt] of Object.entries(liveCommands)) {
-  get(id).addEventListener('click', () => send(prompt));
+  get(id).addEventListener('click', event => send(prompt, event.currentTarget));
 }
 get('command-form').addEventListener('submit', event => {
   event.preventDefault();
+  if (cancelText()) {
+    status('Polecenie anulowane.');
+    return;
+  }
   const words = command.value.trim();
   if (words && !textBusy) {
     command.value = '';
+    get('voice-error').textContent = '';
     stopLive();
     void textReply(words);
   }
@@ -280,7 +330,7 @@ get('command-form').addEventListener('submit', event => {
 replay.addEventListener('click', () => {
   if (replaying) {
     stopReplay();
-    status('Odtwarzanie zatrzymane.');
+    status(live?.ready ? 'Odtwarzanie zatrzymane. Mikrofon włączony.' : 'Odtwarzanie zatrzymane.');
     return;
   }
   if (!lastRecording) return;
@@ -291,16 +341,16 @@ replay.addEventListener('click', () => {
   replaying = true;
   replay.textContent = 'Zatrzymaj odtwarzanie';
   void player.play().then(() => {
-    if (replaying) status('Odtwarzam nagranie ElevenLabs.');
+    if (replaying) status('Odtwarzam nagranie ElevenLabs. Mikrofon jest wstrzymany.', 'quiet');
   }).catch(() => {
     if (!replaying) return;
     stopReplay();
-    status('Przeglądarka nie mogła odtworzyć nagrania ElevenLabs.');
+    status('Przeglądarka nie mogła odtworzyć nagrania ElevenLabs.', 'error');
   });
 });
 player.addEventListener('ended', () => {
   stopReplay();
-  status('Nagranie ElevenLabs odtworzone.');
+  status(live?.ready ? 'Nagranie ElevenLabs odtworzone. Mikrofon włączony.' : 'Nagranie ElevenLabs odtworzone.');
 });
 
 mode.value = savedMode() ?? 'bezwzrokowy';
@@ -310,11 +360,11 @@ get('settings').addEventListener('submit', event => {
     localStorage.setItem(modeKey, mode.value);
     get('settings-status').textContent = 'Zapisano tryb na tym urządzeniu.';
   } catch {
-    get('settings-status').textContent = 'Przeglądarka zablokowała zapis. Preferencja nie została zapisana.';
+    status('Przeglądarka zablokowała zapis. Preferencja nie została zapisana.', 'error');
   }
 });
 window.addEventListener('pagehide', () => {
   stopLive();
   if (replayUrl) URL.revokeObjectURL(replayUrl);
-  resetAgent();
+  if (!cancelText()) resetAgent();
 });

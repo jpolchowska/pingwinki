@@ -90,7 +90,7 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
         }
         return;
       }
-      onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.');
+      onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.', mode);
     },
     onIncomingEvent: event => {
       const eventId = event.audio_event?.event_id ?? event.user_transcription_event?.event_id
@@ -126,7 +126,7 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
       finishOpening();
     }, 7500);
     if (greeting) {
-      onStatus('Kokosanka wita się.');
+      onStatus('Kokosanka wita się.', 'greeting');
       greeting.addEventListener('ended', finishGreeting, { once: true });
       greeting.addEventListener('error', finishGreeting, { once: true });
       greetingTimer = setTimeout(finishGreeting, 7000);
