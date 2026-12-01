@@ -373,12 +373,12 @@ def run_pipeline(root: Path) -> None:
     )
     collected.extend(load_meetup_export(root / "data" / "meetup_raw.json", places_by_id))
 
-    # Rebuild cleanly from verified seeds (ikm:*) + fresh collected events to avoid stale noisy entries
+    # Rebuild cleanly from verified seeds (ikm:*, sport:*, manual:*) + fresh collected events
     existing_events: list[dict[str, Any]] = []
     if events_path.exists():
         existing_events = [
             e for e in json.loads(events_path.read_text(encoding="utf-8")).get("events", [])
-            if e.get("id", "").startswith("ikm:")
+            if e.get("id", "").startswith(("ikm:", "sport:", "manual:"))
         ]
 
     merged_by_id: dict[str, dict[str, Any]] = {e["id"]: e for e in existing_events}
