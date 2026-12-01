@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "places": [
+    {
+      "id": "place:ikm-kunszt-wodny",
+      "name": "Instytut Kultury Miejskiej (Kunszt Wodny)",
+      "description": "Miejska instytucja kultury w Gdańsku: kino, debaty, warsztaty, spotkania literackie i wydarzenia sąsiedzkie.",
+      "category": "kultura",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3511,
+      "longitude": 18.6476,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
+        "audioDescription": null,
+        "accessibilityNotes": "Budynek dostosowany architektonicznie (winda, toaleta dla osób z niepełnosprawnościami). Dostępność audiodeskrypcji zależy od konkretnego wydarzenia."
+      },
+      "sourceUrl": "https://ikm.gda.pl/",
+      "accessibilitySourceUrl": "https://ikm.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:ecs",
+      "name": "Europejskie Centrum Solidarności",
+      "description": "Nowoczesne centrum kultury i muzeum poświęcone historii Solidarności i przemianom demokratycznym.",
+      "category": "kultura",
+      "address": "pl. Solidarności 1, 80-863 Gdańsk",
+      "latitude": 54.3611,
+      "longitude": 18.6494,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
+        "audioDescription": true,
+        "accessibilityNotes": "Wejścia główne i boczne bezprogowe, windy na wszystkie poziomy, parking podziemny, tyflomapy i audiodeskrypcja na wystawie stałej. Dojazd do wejścia głównego prowadzi po nawierzchni brukowanej."
+      },
+      "sourceUrl": "https://ecs.gda.pl/",
+      "accessibilitySourceUrl": "https://ecs.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:dom-uphagena",
+      "name": "Dom Uphagena (Oddział Muzeum Gdańska)",
+      "description": "Zabytkowa kamienica mieszczańska przy ul. Długiej z historycznymi wnętrzami.",
+      "category": "kultura",
+      "address": "ul. Długa 12, 80-827 Gdańsk",
+      "latitude": 54.3492,
+      "longitude": 18.6502,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": false,
+        "accessibleToilet": false,
+        "audioDescription": true,
+        "accessibilityNotes": "Dostęp dla wózków częściowy (parter); brak windy i brak dostosowanej toalety. Audiodeskrypcja obejmuje wybrane portrety w Małej Jadalni."
+      },
+      "sourceUrl": "https://muzeumgdansk.pl/",
+      "accessibilitySourceUrl": "https://muzeumgdansk.pl/zaplanuj-wizyte/dostepnosc-oddzialow/",
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:muzeum-bursztynu",
+      "name": "Muzeum Bursztynu (Wielki Młyn)",
+      "description": "Oddział Muzeum Gdańska poświęcony historii i sztuce bursztynu.",
+      "category": "kultura",
+      "address": "ul. Wielkie Młyny 16, 80-849 Gdańsk",
+      "latitude": 54.3536,
+      "longitude": 18.6499,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
+        "audioDescription": true,
+        "accessibilityNotes": "Winda od strony Domu Młynarza, modele dotykowe, tyflografiki, pętla indukcyjna i audioprzewodniki z audiodeskrypcją."
+      },
+      "sourceUrl": "https://muzeumgdansk.pl/",
+      "accessibilitySourceUrl": "https://muzeumgdansk.pl/zaplanuj-wizyte/dostepnosc-oddzialow/",
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:hevelianum",
+      "name": "Hevelianum (Góra Gradowa)",
+      "description": "Centrum nauki i obiekt historyczny z interaktywnymi wystawami oraz terenem spacerowym.",
+      "category": "kultura",
+      "address": "ul. Gradowa 6, 80-802 Gdańsk",
+      "latitude": 54.3569,
+      "longitude": 18.6406,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
+        "audioDescription": true,
+        "accessibilityNotes": "Pochylnie i windy w Koszarach Schronowych, makiety dotykowe z Braillem, materiały ETR oraz mapy dostępności terenu."
+      },
+      "sourceUrl": "https://hevelianum.pl/",
+      "accessibilitySourceUrl": "https://hevelianum.pl/",
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:b90",
+      "name": "Klub B90",
+      "description": "Klub muzyczny i przestrzeń koncertowa na terenach postoczniowych.",
+      "category": "muzyka",
+      "address": "ul. Elektryków 4, 80-863 Gdańsk",
+      "latitude": 54.3626,
+      "longitude": 18.6512,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+      },
+      "sourceUrl": "http://b90.pl/music_event/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:polsat-plus-arena",
+      "name": "Polsat Plus Arena Gdańsk",
+      "description": "Stadion i centrum wydarzeń sportowych, koncertowych oraz rodzinnych.",
+      "category": "sport",
+      "address": "ul. Pokoleń Lechii Gdańsk 1, 80-560 Gdańsk",
+      "latitude": 54.3900,
+      "longitude": 18.6403,
+      "indoor": false,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+      },
+      "sourceUrl": "https://polsatplusarenagdansk.pl/kalendarz-wydarzen/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:amberexpo",
+      "name": "AMBEREXPO",
+      "description": "Centrum wystawienniczo-kongresowe w Gdańsku Letnicy.",
+      "category": "networking",
+      "address": "ul. Żaglowa 11, 80-560 Gdańsk",
+      "latitude": 54.3886,
+      "longitude": 18.6368,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+      },
+      "sourceUrl": "https://amberexpo.pl/kalendarz-eventow/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": "place:gts",
+      "name": "Gdański Teatr Szekspirowski",
+      "description": "Nowoczesny teatr w centrum Gdańska: spektakle, koncerty i wydarzenia kulturalne.",
+      "category": "kultura",
+      "address": "ul. Wojciecha Bogusławskiego 1, 80-818 Gdańsk",
+      "latitude": 54.3468,
+      "longitude": 18.6494,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
+        "audioDescription": null,
+        "accessibilityNotes": "Budynek dostępny z poziomu chodnika, windy na wszystkie kondygnacje, miejsca dla wózków na parterze Sali Głównej, przenośne pętle indukcyjne i wybrane spektakle z PJM."
+      },
+      "sourceUrl": "https://teatrszekspirowski.pl/",
+      "accessibilitySourceUrl": "https://teatrszekspirowski.pl/",
+      "fetchedAt": "2026-12-01T12:00:00+00:00"
+    }
+  ]
+}
