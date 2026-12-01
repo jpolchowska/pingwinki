@@ -37,6 +37,13 @@ VENUE_ALIAS_MAP: dict[str, str] = {
     "polsat plus arena": "place:polsat-plus-arena",
     "amberexpo": "place:amberexpo",
     "teatr szekspirowski": "place:gts",
+    "teatr wybrzeże": "place:teatr-wybrzeze",
+    "kwadratowa": "place:ak-kwadrat",
+    "drizzly grizzly": "place:drizzly-grizzly",
+    "kino kameralne": "place:kino-kameralne-cafe",
+    "klub żak": "place:kino-zak",
+    "kino żak": "place:kino-zak",
+    "wielka zbrojownia": "place:wielka-zbrojownia",
 }
 
 
@@ -285,6 +292,11 @@ def run_pipeline(root: Path) -> None:
         ("evenea", "https://evenea.pl/wydarzenia/gdansk"),
         ("wbpg", "https://wbpg.org.pl/nadchodzace-wydarzenia/"),
         ("eventbrite", "https://www.eventbrite.com/d/poland--gda%C5%84sk/events/"),
+        ("teatrwybrzeze", "https://teatrwybrzeze.pl/repertuar"),
+        ("teatrszekspirowski", "https://teatrszekspirowski.pl/"),
+        ("kwadratowa", "https://kwadratowa.pl/"),
+        ("drizzly", "https://drizzlygrizzly.pl/"),
+        ("kino_trojmiasto", "https://www.trojmiasto.pl/kino/"),
     ]
     for prefix, url in html_sources:
         try:
@@ -380,7 +392,7 @@ def run_pipeline(root: Path) -> None:
     if events_path.exists():
         existing_events = [
             e for e in json.loads(events_path.read_text(encoding="utf-8")).get("events", [])
-            if e.get("id", "").startswith(("ikm:", "sport:", "manual:"))
+            if e.get("id", "").startswith(("ikm:", "sport:", "manual:", "teatr:", "kwadratowa:", "spoleczne:"))
         ]
 
     merged_by_id: dict[str, dict[str, Any]] = {e["id"]: e for e in existing_events}

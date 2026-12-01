@@ -756,6 +756,153 @@
       "sourceUrl": "https://wbpg.org.pl/",
       "accessibilitySourceUrl": "https://wbpg.org.pl/",
       "fetchedAt": "2026-12-01T15:47:32+00:00"
+    },
+    {
+      "id": "place:teatr-wybrzeze",
+      "name": "Teatr Wybrzeże (Duża Scena / Stara Apteka / Malarnia)",
+      "description": "Główny teatr dramatyczny w Gdańsku z regularnymi spektaklami, czytaniami i strefą dostępności (wybrane spektakle z PJM).",
+      "category": "teatr",
+      "address": "ul. Św. Ducha 2, 80-834 Gdańsk",
+      "latitude": 54.3496,
+      "longitude": 18.6518,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Wybrane spektakle z tłumaczeniem na PJM i strefą dostępności; szczegóły przy konkretnym spektaklu."
+      },
+      "sourceUrl": "https://teatrwybrzeze.pl/",
+      "accessibilitySourceUrl": "https://teatrwybrzeze.pl/",
+      "fetchedAt": "2026-12-01T16:31:51+00:00"
+    },
+    {
+      "id": "place:kino-kameralne-cafe",
+      "name": "Kino Kameralne Cafe",
+      "description": "Kino studyjne i kawiarnia w centrum Gdańska (piwnice dawnego kina Neptun).",
+      "category": "kino",
+      "address": "ul. Lektykarska 4, 80-831 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.kinokameralnecafe.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:31:51+00:00"
+    },
+    {
+      "id": "place:kino-zak",
+      "name": "Kino Żak (Klub Żak)",
+      "description": "Kino studyjne, Dyskusyjny Klub Filmowy (DKF), koncerty i wydarzenia kulturalne na Zaspie/Wrzeszczu.",
+      "category": "kino",
+      "address": "ul. Grunwaldzka 195/197, Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://klubzak.com.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:31:51+00:00"
+    },
+    {
+      "id": "place:ak-kwadrat",
+      "name": "AK Kwadrat / Klub Kwadratowa",
+      "description": "Akademicki Klub Politechniki Gdańskiej: cykliczne imprezy w każdy piątek (Mocny Piątek) i sobotę (Sobotni Melanż) w godz. 21:00–04:30 oraz imprezy tematyczne. Wstęp 18+.",
+      "category": "imprezy",
+      "address": "ul. Siedlicka 4, 80-222 Gdańsk",
+      "latitude": 54.3712,
+      "longitude": 18.6133,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Klub dwupoziomowy (kilka sal tanecznych i strefa chillout)."
+      },
+      "sourceUrl": "https://kwadratowa.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:31:51+00:00"
+    },
+    {
+      "id": "place:ulica-elektrykow",
+      "name": "Ulica Elektryków (Stocznia Gdańska)",
+      "description": "Przestrzeń kulturalno-imprezowa w Stoczni Gdańskiej. Uwaga na sezonowość: zimą otwarty plener zazwyczaj nie działa, natomiast pod dachem działają kluby B90 i Drizzly Grizzly w dni zaplanowanych koncertów/imprez.",
+      "category": "imprezy",
+      "address": "ul. Elektryków, 80-863 Gdańsk",
+      "latitude": 54.3626,
+      "longitude": 18.6512,
+      "indoor": false,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": "Nawierzchnia z kostki przemysłowej; w okresie zimowym sprawdź kalendarz klubów B90 i Drizzly Grizzly przed wyjściem."
+      },
+      "sourceUrl": "https://b90.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:31:51+00:00"
+    },
+    {
+      "id": "place:drizzly-grizzly",
+      "name": "Klub Drizzly Grizzly",
+      "description": "Klub muzyczny na Ulicy Elektryków w Stoczni Gdańskiej (koncerty i imprezy pod dachem, otwarty w dni wydarzeń).",
+      "category": "muzyka",
+      "address": "ul. Elektryków 1, 80-863 Gdańsk",
+      "latitude": 54.3626,
+      "longitude": 18.6512,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://drizzlygrizzly.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:31:51+00:00"
+    },
+    {
+      "id": "place:wielka-zbrojownia",
+      "name": "Wielka Zbrojownia w Gdańsku",
+      "description": "Historyczny obiekt na Głównym Mieście — miejsce m.in. corocznej Miejskiej Wigilii dla Osób Potrzebujących i Samotnych.",
+      "category": "spoleczne",
+      "address": "Targ Węglowy / ul. Tkacka, 80-836 Gdańsk",
+      "latitude": 54.3499,
+      "longitude": 18.649,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:31:51+00:00"
     }
   ]
 }

@@ -119,14 +119,50 @@ CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
         ),
     ),
     (
+        "kino",
+        (
+            "kino",
+            "film",
+            "seans",
+            "dkf",
+        ),
+    ),
+    (
+        "teatr",
+        (
+            "teatr",
+            "spektakl",
+            "opera",
+            "przedstawienie",
+        ),
+    ),
+    (
+        "imprezy",
+        (
+            "kwadratowa",
+            "melanż",
+            "mocny piątek",
+            "impreza klubowa",
+            "afterparty",
+            "dyskoteka",
+        ),
+    ),
+    (
+        "spoleczne",
+        (
+            "wigilia dla",
+            "samotnych",
+            "potrzebujących",
+            "caritas",
+            "pomoc społeczna",
+            "wolontariat",
+        ),
+    ),
+    (
         "kultura",
         (
             "wystawa",
             "muzeum",
-            "teatr",
-            "spektakl",
-            "kino",
-            "film",
             "książk",
             "literat",
             "bibliotek",
