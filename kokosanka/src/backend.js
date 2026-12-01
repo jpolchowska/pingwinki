@@ -169,9 +169,13 @@ function checkSelection(answer, guard) {
     const event = guard.ids.get(id);
     const start = new Date(event.startTime);
     const time = dateOnly(event) ? 'godzina do sprawdzenia' : 'godz. ' + clock.format(start);
+    const end = event.endTime ? new Date(event.endTime) : null;
+    const when = end && day.format(start) !== day.format(end)
+      ? `od ${displayDay.format(start)}, ${time} do ${displayDay.format(end)}, godz. ${clock.format(end)}. Godziny w poszczególne dni sprawdź w źródle`
+      : displayDay.format(start) + ', ' + time;
     const price = event.pricePLN == null ? 'Cena: brak danych' : event.pricePLN === 0 ? 'Za darmo' : money.format(event.pricePLN);
     const venue = [event.venue, event.address].filter(Boolean).join(', ');
-    return [event.title, displayDay.format(start) + ', ' + time, venue, price].filter(Boolean).join(' · ');
+    return [event.title, when, venue, price].filter(Boolean).join(' · ');
   });
   return { text: guard.lead + lines.join('\n\n'), ids };
 }
@@ -214,8 +218,11 @@ export async function askAgent(question, prefs) {
         pending.filters = request;
         if (request) {
           const date = request.date ?? today;
-          const hours = weather?.nextHours?.filter(h => h.time.startsWith(date) && (!request.around ||
-            (Number(h.time.slice(11, 13)) >= request.around[0] && Number(h.time.slice(11, 13)) <= request.around[1])));
+          const hours = weather?.nextHours?.filter(h => {
+            const hour = Number(h.time.slice(11, 13));
+            return h.time.startsWith(date) && (!request.around ||
+              (hour >= Math.floor(request.around[0] / 60) && hour <= Math.floor(request.around[1] / 60)));
+          });
           const dayForecast = weather?.forecast?.find(day => day.date === date);
           const rain = hours?.length
             ? hours.some(h => h.rainProbability >= 60 || h.code >= 51)

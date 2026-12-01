@@ -26,11 +26,14 @@ export function recommendationRequest(question, prefs, today) {
   if (/\bwind\w*\b/.test(q) && !/bez windy/.test(q)) needs.add('lift');
   if (/audiodeskrypc/.test(q)) needs.add('audio');
   const before = prefs.until === 'late' ? null : Number(prefs.until);
-  const hour = q.match(/\b(?:okolo|o)\s+(\d{1,2})(?::\d{2})?(?:\s+lub\s+(\d{1,2}))?\b/);
+  const hour = q.match(/\b(?:okolo|o)\s+(\d{1,2})(?::(\d{2}))?(?:\s+lub\s+(\d{1,2})(?::(\d{2}))?)?\b/);
   const from = q.match(/\b(?:po|od)\s+(\d{1,2})(?::(\d{2}))?\b/);
   return {
     date, maxPrice, needs: [...needs], before,
-    around: hour ? [Number(hour[1]), Number(hour[2] ?? hour[1])] : null,
+    around: hour ? [
+      Number(hour[1]) * 60 + Number(hour[2] ?? 0),
+      Number(hour[3] ?? hour[1]) * 60 + Number((hour[3] ? hour[4] : hour[2]) ?? 59),
+    ] : null,
     from: from ? Number(from[1]) * 60 + Number(from[2] ?? 0) : null,
     ramp: /podjazd|ramp[aeąęy]/.test(q),
     indoor: /pod dachem|w budynku|przy deszczu|(?:bo|jesli|gdy) pada/.test(q),
@@ -41,15 +44,19 @@ export function selectCandidates(request, events, places, eventDay, clock, dateO
   if (!request || !(request.date || request.maxPrice !== null || request.needs.length ||
     request.ramp || request.indoor || request.before !== null || request.around || request.from !== null)) return null;
   return events.filter(event => {
-    if (!event.startTime || (request.date && eventDay(event) !== request.date)) return false;
+    if (!event.startTime) return false;
+    const firstDay = eventDay(event);
+    const lastDay = event.endTime ? eventDay({ startTime: event.endTime }) : firstDay;
+    if (request.date && (request.date < firstDay || request.date > lastDay)) return false;
     if (request.maxPrice !== null && (event.pricePLN == null || event.pricePLN > request.maxPrice)) return false;
     if (request.indoor && event.indoor !== true) return false;
     if (request.before !== null || request.around || request.from !== null) {
-      if (dateOnly(event)) return false;
+      if (dateOnly(event) || (request.date && request.date !== firstDay)) return false;
       const [hour, minute] = clock.format(new Date(event.startTime)).split(':').map(Number);
+      const start = hour * 60 + minute;
       if (request.before !== null && hour >= request.before) return false;
-      if (request.around && (hour < request.around[0] || hour > request.around[1])) return false;
-      if (request.from !== null && hour * 60 + minute < request.from) return false;
+      if (request.around && (start < request.around[0] || start > request.around[1])) return false;
+      if (request.from !== null && start < request.from) return false;
     }
     const venue = places.get(event.venueId);
     if (request.ramp) {

@@ -26,6 +26,7 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
   let chunks = [];
   let sampleRate;
   let quiet;
+  let latestEventId = -1;
 
   function stop() {
     if (closed) return;
@@ -50,9 +51,15 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
     onModeChange: ({ mode }) => {
       if (!closed) onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.');
     },
-    onMessage: ({ role, message }) => {
+    onIncomingEvent: event => {
+      const eventId = event.audio_event?.event_id ?? event.user_transcription_event?.event_id
+        ?? event.agent_response_event?.event_id;
+      if (Number.isFinite(eventId)) latestEventId = Math.max(latestEventId, eventId);
+    },
+    onMessage: ({ role, message, event_id }) => {
+      if (Number.isFinite(event_id)) latestEventId = Math.max(latestEventId, event_id);
       const text = role === 'agent' ? message.replace(/\[[\p{L}\p{M} _-]+\]\s*/gu, '').trim() : message;
-      if (!closed) onMessage(role, text);
+      if (!closed) onMessage(role, text, event_id);
     },
     onAudio: base64 => {
       if (closed || !sampleRate) return;
@@ -83,6 +90,7 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
 
   return {
     stop,
+    get latestEventId() { return latestEventId; },
     send: message => session.sendUserMessage(message),
     pause: paused => {
       session?.setMicMuted(paused);

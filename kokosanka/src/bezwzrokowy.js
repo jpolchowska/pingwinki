@@ -193,7 +193,7 @@ function startLive(prompt) {
       }
     },
     onStatus: message => { if (live === current && !replaying) status(message); },
-    onMessage: (role, message) => {
+    onMessage: (role, message, eventId) => {
       if (live !== current || !/[\p{L}\p{N}]/u.test(message)) return;
       if (role === 'user') {
         const heard = get('transcript');
@@ -205,7 +205,8 @@ function startLive(prompt) {
           status('Rozmowa zakończona.');
         }
       } else {
-        if (current.pending?.sent && !openingMessage.test(message) && !progressMessage.test(message)) {
+        if (current.pending?.sent && eventId > current.pending.afterEventId &&
+            !openingMessage.test(message) && !progressMessage.test(message)) {
           clearTimeout(current.timer);
           current.pending = null;
         }
@@ -224,6 +225,7 @@ function startLive(prompt) {
 function sendPending(current) {
   const request = current.pending;
   request.sent = true;
+  request.afterEventId = current.connection.latestEventId;
   stopReplay();
   status('Kokosanka przygotowuje odpowiedź głosową.');
   current.timer = setTimeout(() => failLive(current, 'ElevenLabs nie odpowiedział na czas.'), 30000);
