@@ -159,6 +159,19 @@ CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
         ),
     ),
     (
+        "kosciol",
+        (
+            "msza",
+            "roraty",
+            "bazylika",
+            "katedra",
+            "kościół",
+            "spowiedź",
+            "adoracja",
+            "nabożeństwo",
+        ),
+    ),
+    (
         "kultura",
         (
             "wystawa",

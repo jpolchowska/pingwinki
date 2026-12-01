@@ -392,7 +392,7 @@ def run_pipeline(root: Path) -> None:
     if events_path.exists():
         existing_events = [
             e for e in json.loads(events_path.read_text(encoding="utf-8")).get("events", [])
-            if e.get("id", "").startswith(("ikm:", "sport:", "manual:", "teatr:", "kwadratowa:", "spoleczne:"))
+            if e.get("id", "").startswith(("ikm:", "sport:", "manual:", "teatr:", "kwadratowa:", "spoleczne:", "kosciol:"))
         ]
 
     merged_by_id: dict[str, dict[str, Any]] = {e["id"]: e for e in existing_events}

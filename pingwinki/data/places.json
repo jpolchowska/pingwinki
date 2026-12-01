@@ -903,6 +903,111 @@
       "sourceUrl": "https://www.gdansk.pl/",
       "accessibilitySourceUrl": null,
       "fetchedAt": "2026-12-01T16:31:51+00:00"
+    },
+    {
+      "id": "place:bazylika-mariacka",
+      "name": "Bazylika Mariacka w Gdańsku",
+      "description": "Godziny Mszy św.: niedziele i uroczystości 7:30, 9:00, 10:00, 12:00, 18:00 (VII–VIII o 19:00) + 11:00 dla dzieci w Kaplicy Królewskiej (IX–VI); dni powszednie 7:00, 7:30 (poza VII–VIII), 18:00.",
+      "category": "kosciol",
+      "address": "ul. Podkramarska 5, 80-834 Gdańsk",
+      "latitude": 54.3499,
+      "longitude": 18.6532,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://bazylikamariacka.gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:37:49+00:00"
+    },
+    {
+      "id": "place:archikatedra-oliwska",
+      "name": "Archikatedra Oliwska (Bazylika Archikatedralna Trójcy Świętej)",
+      "description": "Godziny Mszy św.: niedziele i uroczystości 7:00, 8:30, 10:00, 11:30 (Suma), 13:00 (2. i 4. niedziela z chrztami), 18:00 (w wakacje także 20:00); dni powszednie (pn–sb) 7:00, 8:00, 18:00.",
+      "category": "kosciol",
+      "address": "ul. Biskupa Edmunda Nowickiego 5, 80-330 Gdańsk-Oliwa",
+      "latitude": 54.4109,
+      "longitude": 18.5588,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.archikatedraoliwa.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:37:49+00:00"
+    },
+    {
+      "id": "place:kosciol-sw-mikolaja",
+      "name": "Kościół św. Mikołaja – OO. Dominikanie",
+      "description": "Godziny Mszy św.: niedziele i święta 8:00, 10:00 (rodzinna), 11:30, 16:00, 19:00 (młodzieżowa), 21:00 (ostatnia w mieście); dni powszednie (pn–sb) 8:00 (w Adwencie roraty 6:30), 12:00, 19:00. Spowiedź pn–sb 11:30 i 17:30–19:30.",
+      "category": "kosciol",
+      "address": "ul. Świętojańska 72, 80-840 Gdańsk",
+      "latitude": 54.3518,
+      "longitude": 18.6502,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://gdansk.dominikanie.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:37:49+00:00"
+    },
+    {
+      "id": "place:bazylika-sw-brygidy",
+      "name": "Bazylika św. Brygidy",
+      "description": "Godziny Mszy św.: niedziele i święta 7:00, 9:00 (dla dzieci), 11:00 (Suma), 12:30, 18:30 (młodzieżowa); dni powszednie (pn–sb) 7:00, 15:00 (z Koronką), 18:30.",
+      "category": "kosciol",
+      "address": "ul. Profesorska 17, 80-856 Gdańsk",
+      "latitude": 54.3547,
+      "longitude": 18.6501,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://brygida.gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:37:49+00:00"
+    },
+    {
+      "id": "place:kosciol-sw-katarzyny",
+      "name": "Kościół św. Katarzyny (OO. Karmelici)",
+      "description": "Godziny Mszy św.: niedziele i święta 8:00, 10:00, 12:00, 18:00; dni powszednie 7:00, 18:00.",
+      "category": "kosciol",
+      "address": "ul. Profesorska 3, 80-856 Gdańsk",
+      "latitude": 54.3542,
+      "longitude": 18.6494,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://brygida.gdansk.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T16:37:49+00:00"
     }
   ]
 }
