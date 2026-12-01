@@ -1,4 +1,4 @@
-# Kokosanka — połączony widok Gdańsk na dziś
+# Kokosanka
 
 Interfejs pochodzi z pliku Jagody. Lista, szczegóły i odpowiedzi czatu korzystają z danych Pingwinki z gałęzi `main`, zatwierdzenie `6f20323`, oraz dodatkowych miejsc z `src/data/recreation.json`.
 
