@@ -1,6 +1,9 @@
 import { askAgent, records, resetAgent, today } from './backend.js';
 import { connectLiveVoice } from './bezwzrokowy-na-zywo.js';
+import { modeKey, savedMode } from './tryb.js';
 import eventData from './data/events.json';
+import placeData from './data/places.json';
+import recreation from './data/recreation.json';
 
 const get = id => document.getElementById(id);
 const conversation = get('conversation');
@@ -9,9 +12,10 @@ const textEntry = get('text-entry');
 const replay = get('live-replay');
 const player = get('live-audio');
 const mode = get('mode');
-const modeKey = 'gdansk-app-mode';
-const indoorById = new Map(eventData.events.map(event => [event.id, event.indoor === true]));
+const catalogById = new Map([...eventData.events, ...placeData.places, ...recreation].map(item => [item.id, item]));
 const decoder = document.createElement('textarea');
+const openingMessage = /^(?:Dzień dobry! Jestem asystentem Gdańsk na dziś\.|Cześć! Pomogę Ci znaleźć coś ciekawego)/i;
+const progressMessage = /^(?:już sprawdzam|sprawdzam|chwileczkę|chwila|moment)[.!…\s]*$/i;
 const liveCommands = {
   read: 'Odczytaj mój aktualny plan dnia. Jeżeli nie ma planu w tej rozmowie, zaproponuj krótki plan na dziś w Gdańsku.',
   change: 'Zapytaj mnie krótko, co chcę zmienić w obecnym planie dnia. Poczekaj na moje polecenie przed zmianą.',
@@ -54,19 +58,34 @@ function sharedPreferences() {
 }
 
 function liveContext() {
-  const events = records.filter(record => record.kind === 'event' && record.date).map(record => ({
-    title: readable(record.title),
-    date: record.date,
-    start: record.start || null,
-    place: readable(record.place),
-    price: record.priceText,
-    indoor: indoorById.get(record.id),
-    accessibility: Object.values(record.access ?? {}).map(([label, details]) => [label, readable(details)]),
-    source: record.sources?.[0]?.[1],
-  }));
+  const events = [];
+  const places = [];
+  for (const record of records) {
+    const item = catalogById.get(record.id);
+    const details = {
+      id: record.id,
+      category: item?.category,
+      address: readable(record.place),
+      indoor: item?.indoor ?? null,
+      accessibility: Object.values(record.access ?? {}).map(([label, description]) => [label, readable(description)]),
+      source: item?.sourceUrl,
+    };
+    if (record.kind === 'event') {
+      events.push({
+        ...details,
+        title: readable(record.title),
+        date: record.date ?? null,
+        start: record.start || null,
+        price: record.priceText,
+        ...(!record.date && item?.description ? { description: item.description } : {}),
+      });
+    } else if (record.kind === 'place') {
+      places.push({ ...details, name: readable(record.title), description: item?.description });
+    }
+  }
   return [
-    'Jesteś Kokosanką w aplikacji Gdańsk na dziś. Mów naturalnie po polsku, spokojnie i krótkimi zdaniami. Zwracaj się bezpośrednio do rozmówcy. Odczytuj datę, godzinę, adres i cenę. Unikaj technicznych etykiet, odsyłania do ekranu i czytania adresów URL. Polecaj wyłącznie wydarzenia z poniższych danych, nie zgaduj. Plan B pod dachem może zawierać tylko pozycje z indoor=true. Przy brakach powiedz „brak danych”.',
-    JSON.stringify({ today, preferences: sharedPreferences(), events }),
+    'Jesteś Kokosanką w aplikacji Gdańsk na dziś. Mów naturalnie po polsku, spokojnie i krótkimi zdaniami. Zwracaj się bezpośrednio do rozmówcy. Odczytuj datę, godzinę, adres i cenę. Unikaj technicznych etykiet, odsyłania do ekranu i czytania adresów URL. Korzystaj wyłącznie z poniższych danych o wydarzeniach i miejscach. Wydarzenia z date=null traktuj jako informacje bez potwierdzonego terminu. Plan B pod dachem może zawierać tylko pozycje z indoor=true. Przy brakach powiedz „brak danych”.',
+    JSON.stringify({ today, preferences: sharedPreferences(), events, places }),
   ].join('\n');
 }
 
@@ -135,16 +154,16 @@ async function textReply(prompt) {
 
 function failLive(current, message) {
   if (live !== current) return;
-  const pending = current.pending;
+  const prompt = current.pending?.prompt;
   stopLive();
   offerText(message);
-  if (pending) void textReply(pending);
+  if (prompt) void textReply(prompt);
 }
 
-function startLive(pending = '') {
+function startLive(prompt) {
   if (!navigator.mediaDevices?.getUserMedia) {
     offerText('Przeglądarka nie udostępnia mikrofonu tej stronie. Możesz wpisać polecenie.');
-    if (pending) void textReply(pending);
+    if (prompt) void textReply(prompt);
     return;
   }
   if (textBusy) {
@@ -154,7 +173,7 @@ function startLive(pending = '') {
   }
   stopReplay();
   prepareSignal();
-  const current = { pending, ready: false };
+  const current = { pending: prompt ? { prompt, sent: false } : null, ready: false };
   live = current;
   conversation.textContent = 'Zakończ rozmowę';
   status('Łączę się z głosem ElevenLabs.');
@@ -168,9 +187,7 @@ function startLive(pending = '') {
       if (replaying) current.connection.pause(true);
       signal(660);
       if (current.pending) {
-        const request = current.pending;
-        current.pending = '';
-        send(request);
+        sendPending(current);
       } else {
         status('Połączono. Poczekaj na powitanie ElevenLabs, a potem powiedz polecenie.');
       }
@@ -188,6 +205,10 @@ function startLive(pending = '') {
           status('Rozmowa zakończona.');
         }
       } else {
+        if (current.pending?.sent && !openingMessage.test(message) && !progressMessage.test(message)) {
+          clearTimeout(current.timer);
+          current.pending = null;
+        }
         present('Odpowiedź Kokosanki', message);
       }
     },
@@ -200,24 +221,34 @@ function startLive(pending = '') {
   });
 }
 
+function sendPending(current) {
+  const request = current.pending;
+  request.sent = true;
+  stopReplay();
+  status('Kokosanka przygotowuje odpowiedź głosową.');
+  current.timer = setTimeout(() => failLive(current, 'ElevenLabs nie odpowiedział na czas.'), 30000);
+  try {
+    current.connection.send(request.prompt);
+  } catch {
+    failLive(current, 'Nie udało się wysłać polecenia głosowego.');
+  }
+}
+
 function send(prompt) {
   if (!live) {
     startLive(prompt);
     return;
   }
+  if (live.pending) {
+    status('Poczekaj na odpowiedź na poprzednie polecenie.');
+    return;
+  }
+  live.pending = { prompt, sent: false };
   if (!live.ready) {
-    live.pending = prompt;
     status('Łączę się z ElevenLabs. Polecenie zostanie wysłane po połączeniu.');
     return;
   }
-  stopReplay();
-  try {
-    live.connection.send(prompt);
-    status('Kokosanka przygotowuje odpowiedź głosową.');
-  } catch {
-    stopLive();
-    void textReply(prompt);
-  }
+  sendPending(live);
 }
 
 conversation.addEventListener('click', () => {
@@ -238,7 +269,8 @@ get('command-form').addEventListener('submit', event => {
   const words = command.value.trim();
   if (words && !textBusy) {
     command.value = '';
-    send(words);
+    stopLive();
+    void textReply(words);
   }
 });
 
@@ -268,9 +300,7 @@ player.addEventListener('ended', () => {
   status('Nagranie ElevenLabs odtworzone.');
 });
 
-try {
-  mode.value = localStorage.getItem(modeKey) === 'standardowy' ? 'standardowy' : 'bezwzrokowy';
-} catch { mode.value = 'bezwzrokowy'; }
+mode.value = savedMode() ?? 'bezwzrokowy';
 get('settings').addEventListener('submit', event => {
   event.preventDefault();
   try {

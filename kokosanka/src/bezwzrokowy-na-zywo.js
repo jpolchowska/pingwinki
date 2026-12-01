@@ -51,7 +51,8 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
       if (!closed) onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.');
     },
     onMessage: ({ role, message }) => {
-      if (!closed) onMessage(role, message.replace(/\[[a-z_-]+\]/gi, '').trim());
+      const text = role === 'agent' ? message.replace(/\[[\p{L}\p{M} _-]+\]\s*/gu, '').trim() : message;
+      if (!closed) onMessage(role, text);
     },
     onAudio: base64 => {
       if (closed || !sampleRate) return;
