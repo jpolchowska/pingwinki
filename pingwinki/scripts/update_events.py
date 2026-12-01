@@ -289,6 +289,8 @@ def run_pipeline(root: Path) -> None:
         ("whatdahack", "https://whatdahack.pl/hackathony/gdansk"),
         ("crossweb", "https://crossweb.pl/wydarzenia/trojmiasto/"),
         ("trojmiasto", "https://www.trojmiasto.pl/imprezy/"),
+        ("trojmiasto_dzis", "https://www.trojmiasto.pl/imprezy/dzis/"),
+        ("trojmiasto_jutro", "https://www.trojmiasto.pl/imprezy/jutro/"),
         ("trojmiasto_kultura", "https://www.trojmiasto.pl/imprezy/kultura/"),
         ("trojmiasto_sport", "https://www.trojmiasto.pl/imprezy/sport/"),
         ("trojmiasto_koncerty", "https://www.trojmiasto.pl/imprezy/koncerty/"),
