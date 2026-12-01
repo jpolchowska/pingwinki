@@ -33,16 +33,13 @@
     <main>
       <p class="brand">Gdańsk na dziś</p>
       <h1>Tryb bezwzrokowy</h1>
-      <p id="voice-help">Po sygnale powiedz, co chcesz dziś zrobić, i zrób krótką pauzę. Aplikacja używa ElevenLabs do rozpoznania mowy.</p>
-      <button id="conversation" type="button" aria-describedby="voice-help">Rozpocznij rozmowę</button>
+      <p id="voice-help">Poczekaj na powitanie Kokosanki, potem powiedz, co chcesz dziś zrobić. Rozmowa odbywa się po polsku przez ElevenLabs.</p>
+      <button id="conversation" type="button" aria-describedby="voice-help">Rozpocznij rozmowę z ElevenLabs</button>
       <p id="status" role="status" aria-atomic="true"></p>
       <p id="transcript" hidden></p>
       <div class="actions">
-        <button id="live-conversation" type="button" aria-describedby="live-help">Rozmowa na żywo z ElevenLabs</button>
-        <span class="sr-only" id="live-help">Bezpośrednie połączenie z głosem ElevenLabs i danymi wydarzeń. Skróty planowania otwierają osobną rozmowę.</span>
         <button id="live-replay" type="button" hidden>Odtwórz ostatnią wypowiedź ElevenLabs</button>
         <audio id="live-audio" preload="auto" hidden></audio>
-        <button id="listen" type="button" hidden>Włącz mikrofon ponownie</button>
         <button id="read" type="button">Odsłuchaj plan dnia</button>
         <button id="change" type="button" aria-describedby="change-hint">Zmień plan</button>
         <span class="sr-only" id="change-hint">Powiedz lub wpisz, co chcesz zmienić.</span>

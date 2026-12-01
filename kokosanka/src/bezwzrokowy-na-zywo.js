@@ -1,5 +1,5 @@
 import { Conversation } from '@elevenlabs/client';
-import { agentId } from './bezwzrokowy-dyktowanie.js';
+const agentId = import.meta.env.VITE_ELEVENLABS_AGENT_ID || 'agent_5401m8rvfzntf51bep1sy6bxxqj1';
 
 function wave(chunks, sampleRate) {
   const size = chunks.reduce((sum, chunk) => sum + chunk.byteLength, 0);
@@ -80,5 +80,12 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
       : 'Nie udało się połączyć mikrofonu z ElevenLabs. Spróbuj ponownie.');
   });
 
-  return stop;
+  return {
+    stop,
+    send: message => session.sendUserMessage(message),
+    pause: paused => {
+      session?.setMicMuted(paused);
+      session?.setVolume({ volume: paused ? 0 : 1 });
+    },
+  };
 }
