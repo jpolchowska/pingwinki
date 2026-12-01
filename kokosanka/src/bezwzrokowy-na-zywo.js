@@ -1,4 +1,5 @@
 import { Conversation } from '@elevenlabs/client';
+import greetingUrl from './powitanie-kokosanki.wav?url';
 const agentId = import.meta.env.VITE_ELEVENLABS_AGENT_ID || 'agent_5401m8rvfzntf51bep1sy6bxxqj1';
 
 function wave(chunks, sampleRate) {
@@ -20,18 +21,45 @@ function wave(chunks, sampleRate) {
   return new Blob([header.buffer, ...chunks], { type: 'audio/wav' });
 }
 
-export function connectLiveVoice({ context, onReady, onStatus, onMessage, onRecording, onError }) {
+export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage, onRecording, onError }) {
   let session;
   let closed = false;
   let chunks = [];
   let sampleRate;
   let quiet;
   let latestEventId = -1;
+  let ready = false;
+  let heardOpening = false;
+  let openingFinished = false;
+  let greetingFinished = !greet;
+  let openingTimer;
+  let greetingTimer;
+  const greeting = greet ? new Audio(greetingUrl) : null;
+
+  function finishOpening() {
+    if (closed || ready || !session || !openingFinished || !greetingFinished) return;
+    ready = true;
+    clearTimeout(openingTimer);
+    session.setVolume({ volume: 1 });
+    session.setMicMuted(false);
+    onReady();
+  }
+
+  function finishGreeting() {
+    if (closed || greetingFinished) return;
+    clearTimeout(greetingTimer);
+    greetingFinished = true;
+    greeting.pause();
+    finishOpening();
+  }
 
   function stop() {
     if (closed) return;
     closed = true;
     clearTimeout(quiet);
+    clearTimeout(openingTimer);
+    clearTimeout(greetingTimer);
+    greeting?.pause();
     void session?.endSession().catch(() => {});
   }
 
@@ -45,11 +73,24 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
     agentId,
     textOnly: false,
     connectionType: 'websocket',
+    onConversationCreated: connection => {
+      connection.setVolume({ volume: 0 });
+      connection.setMicMuted(true);
+    },
     onConversationMetadata: data => {
       sampleRate = Number(data.agent_output_audio_format?.match(/^pcm_(\d+)$/)?.[1]);
     },
     onModeChange: ({ mode }) => {
-      if (!closed) onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.');
+      if (closed) return;
+      if (!ready) {
+        if (mode === 'speaking') heardOpening = true;
+        if (mode === 'listening' && heardOpening) {
+          openingFinished = true;
+          finishOpening();
+        }
+        return;
+      }
+      onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.');
     },
     onIncomingEvent: event => {
       const eventId = event.audio_event?.event_id ?? event.user_transcription_event?.event_id
@@ -59,10 +100,10 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
     onMessage: ({ role, message, event_id }) => {
       if (Number.isFinite(event_id)) latestEventId = Math.max(latestEventId, event_id);
       const text = role === 'agent' ? message.replace(/\[[\p{L}\p{M} _-]+\]\s*/gu, '').trim() : message;
-      if (!closed) onMessage(role, text, event_id);
+      if (!closed && ready) onMessage(role, text, event_id);
     },
     onAudio: base64 => {
-      if (closed || !sampleRate) return;
+      if (closed || !ready || !sampleRate) return;
       chunks.push(Uint8Array.from(atob(base64), char => char.charCodeAt(0)));
       clearTimeout(quiet);
       quiet = setTimeout(() => {
@@ -78,9 +119,20 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
       return;
     }
     session = connection;
-    session.setVolume({ volume: 1 });
     session.sendContextualUpdate(context);
-    onReady();
+    openingTimer = setTimeout(() => {
+      if (heardOpening) return;
+      openingFinished = true;
+      finishOpening();
+    }, 7500);
+    if (greeting) {
+      onStatus('Kokosanka wita się.');
+      greeting.addEventListener('ended', finishGreeting, { once: true });
+      greeting.addEventListener('error', finishGreeting, { once: true });
+      greetingTimer = setTimeout(finishGreeting, 7000);
+      void greeting.play().catch(finishGreeting);
+    }
+    finishOpening();
   }).catch(error => {
     const cause = error.cause ?? error;
     failed(cause.name === 'NotAllowedError'
@@ -93,6 +145,7 @@ export function connectLiveVoice({ context, onReady, onStatus, onMessage, onReco
     get latestEventId() { return latestEventId; },
     send: message => session.sendUserMessage(message),
     pause: paused => {
+      if (!ready) return;
       session?.setMicMuted(paused);
       session?.setVolume({ volume: paused ? 0 : 1 });
     },

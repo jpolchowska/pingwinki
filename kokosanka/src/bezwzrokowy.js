@@ -180,6 +180,7 @@ function startLive(prompt) {
   current.timer = setTimeout(() => failLive(current, 'ElevenLabs nie połączył się na czas. Spróbuj ponownie albo wpisz polecenie.'), 16000);
   current.connection = connectLiveVoice({
     context: liveContext(),
+    greet: !prompt,
     onReady: () => {
       if (live !== current) return;
       clearTimeout(current.timer);
@@ -189,7 +190,7 @@ function startLive(prompt) {
       if (current.pending) {
         sendPending(current);
       } else {
-        status('Połączono. Poczekaj na powitanie ElevenLabs, a potem powiedz polecenie.');
+        status('Połączono. Kokosanka słucha.');
       }
     },
     onStatus: message => { if (live === current && !replaying) status(message); },
