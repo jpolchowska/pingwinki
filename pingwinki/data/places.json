@@ -121,11 +121,11 @@
         "elevator": null,
         "accessibleToilet": null,
         "audioDescription": null,
-        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+        "accessibilityNotes": "Obiekt postoczniowy: główna sala koncertowa na parterze, ale wokół kostka przemysłowa, a w środku antresola (ok. 3 m) o ograniczonej dostępności. Brak pełnej deklaracji dot. wind i toalet — zalecany wcześniejszy kontakt z klubem."
       },
       "sourceUrl": "http://b90.pl/music_event/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-01T12:00:00+00:00"
+      "accessibilitySourceUrl": "https://b90.pl/",
+      "fetchedAt": "2026-12-01T15:47:32+00:00"
     },
     {
       "id": "place:polsat-plus-arena",
@@ -137,16 +137,16 @@
       "longitude": 18.6403,
       "indoor": false,
       "accessibility": {
-        "wheelchair": null,
-        "stepFreeEntrance": null,
-        "elevator": null,
-        "accessibleToilet": null,
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
         "audioDescription": null,
-        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+        "accessibilityNotes": "Dedykowane windy na trybuny (do 50 miejsc dla wózków + opiekun), miejsca przy wyjściach dla osób o kulach, toalety z systemem przywołania pomocy, oznaczenia dla słabowidzących. Uwaga: standardowe zwiedzanie ma ponad 100 schodów (dla wózków trasa dostosowana z obsługą/windą)."
       },
       "sourceUrl": "https://polsatplusarenagdansk.pl/kalendarz-wydarzen/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-01T12:00:00+00:00"
+      "accessibilitySourceUrl": "https://polsatplusarenagdansk.pl/",
+      "fetchedAt": "2026-12-01T15:47:32+00:00"
     },
     {
       "id": "place:amberexpo",
@@ -158,16 +158,16 @@
       "longitude": 18.6368,
       "indoor": true,
       "accessibility": {
-        "wheelchair": null,
-        "stepFreeEntrance": null,
-        "elevator": null,
-        "accessibleToilet": null,
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
         "audioDescription": null,
-        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+        "accessibilityNotes": "Brak barier architektonicznych: szerokie drzwi, brak progów, płaskie podjazdy, oznaczone windy między piętrami, dostosowane toalety oraz wyznaczone miejsca parkingowe."
       },
       "sourceUrl": "https://amberexpo.pl/kalendarz-eventow/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-01T12:00:00+00:00"
+      "accessibilitySourceUrl": "https://amberexpo.pl/",
+      "fetchedAt": "2026-12-01T15:47:32+00:00"
     },
     {
       "id": "place:gts",
@@ -200,16 +200,16 @@
       "longitude": 18.5803,
       "indoor": true,
       "accessibility": {
-        "wheelchair": null,
-        "stepFreeEntrance": null,
-        "elevator": null,
-        "accessibleToilet": null,
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
         "audioDescription": null,
-        "accessibilityNotes": "Brak zweryfikowanej deklaracji dostępności w tym zestawie."
+        "accessibilityNotes": "Dedykowane wejścia B3 (podjazd na K3) i A1 (mecze ligowe), windy, 16 dostosowanych toalet, stanowisko Komfortka (korytarz D3), bezpłatny parking z kartą, pętla indukcyjna i odbiorniki audio w punkcie A1 na wybranych wydarzeniach."
       },
       "sourceUrl": "https://ergoarena.pl/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-01T14:20:00+00:00"
+      "accessibilitySourceUrl": "https://ergoarena.pl/",
+      "fetchedAt": "2026-12-01T15:47:32+00:00"
     },
     {
       "id": "place:zdrofit-garnizon",
@@ -735,6 +735,27 @@
       "sourceUrl": "https://www.trojmiasto.pl/Kmar-o5504.html",
       "accessibilitySourceUrl": null,
       "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:wbpg-glowna",
+      "name": "Wojewódzka i Miejska Biblioteka Publiczna – Biblioteka Główna",
+      "description": "Biblioteka Główna w Gdańsku: spotkania autorskie, wykłady, warsztaty i zbiory dostępne (Czytaki, Braille, duża czcionka).",
+      "category": "kultura",
+      "address": "ul. Targ Rakowy 5/6, 80-806 Gdańsk",
+      "latitude": 54.3506,
+      "longitude": 18.6471,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": true,
+        "stepFreeEntrance": true,
+        "elevator": true,
+        "accessibleToilet": true,
+        "audioDescription": null,
+        "accessibilityNotes": "Platforma/podjazd przy wejściu głównym, winda z nawigacją głosową i przyciskami w alfabecie Braille'a, pasy naprowadzające i kontrastowe nakładki na schodach, dostosowana toaleta na parterze, pętla indukcyjna przy portierni, PJM online oraz lektor Clear Reader."
+      },
+      "sourceUrl": "https://wbpg.org.pl/",
+      "accessibilitySourceUrl": "https://wbpg.org.pl/",
+      "fetchedAt": "2026-12-01T15:47:32+00:00"
     }
   ]
 }
