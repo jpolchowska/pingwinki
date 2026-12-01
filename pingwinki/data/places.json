@@ -133,7 +133,7 @@
       "description": "Stadion i centrum wydarzeń sportowych, koncertowych oraz rodzinnych.",
       "category": "sport",
       "address": "ul. Pokoleń Lechii Gdańsk 1, 80-560 Gdańsk",
-      "latitude": 54.3900,
+      "latitude": 54.39,
       "longitude": 18.6403,
       "indoor": false,
       "accessibility": {
@@ -441,6 +441,300 @@
       "sourceUrl": "https://www.gdansk.pl/",
       "accessibilitySourceUrl": null,
       "fetchedAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-mleczny-st-giewna",
+      "name": "Bar Mleczny Stągiewna",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Stągiewna 15/1, 80-750 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Mleczny-Stagiewna-o71443.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-akademicki",
+      "name": "Bar Akademicki",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "al. Grunwaldzka 35, 80-241 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Akademicki-o5482.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-bartek",
+      "name": "Bar Bartek",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Bolesława Chrobrego 57, 80-423 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Bartek-o38498.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-mleczny-d-ugie-ogrody-25",
+      "name": "Bar Mleczny - Długie Ogrody 25",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Długie Ogrody 25, 80-754 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Mleczny-o85582.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-mleczny-fala",
+      "name": "Bar Mleczny Fala",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Opolska 3, 80-395 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Mleczny-Fala-o74445.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-mleczny-jaros",
+      "name": "Bar Mleczny Jaros",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Jagiellońska 38, 80-001 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Mleczny-Jaros-o74446.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-mleczny-karol",
+      "name": "Bar mleczny Karol",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Nowe Ogrody 1-6, 80-803 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-mleczny-Karol-o66853.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-mleczny-przysmak",
+      "name": "Bar Mleczny Przysmak",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Jagiellońska 2, 80-371 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Mleczny-Przysmak-o85703.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-mleczny-turystyczny",
+      "name": "Bar Mleczny Turystyczny",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Szeroka 8/10, 80-835 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Mleczny-Turystyczny-o5500.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-pere-ka",
+      "name": "Bar Perełka",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Konstantego Ildefonsa Gałczyńskiego 2, 80-524 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Perelka-o14403.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bar-przy-drodze",
+      "name": "Bar Przy Drodze",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Na Ostrowiu 15/20, 80-873 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Bar-Przy-Drodze-o87508.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-bia-a-mewa-bar-mleczny",
+      "name": "Biała Mewa bar mleczny",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Szeroka 91, 80-835 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Biala-Mewa-o103401.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-kasztan-bar-mleczny",
+      "name": "Kasztan Bar Mleczny",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Kombatantów 4/10, 80-464 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Kasztan-Bar-Mleczny-o103479.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
+    },
+    {
+      "id": "place:bar-mleczny-kmar-bar-mleczny",
+      "name": "Kmar - bar mleczny",
+      "description": "Bar mleczny w Gdańsku — tani, domowy obiad (przydatne do planu całego dnia w niskim budżecie).",
+      "category": "gastronomia",
+      "address": "Pomorska 84, 80-345 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.trojmiasto.pl/Kmar-o5504.html",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-01T15:00:17+00:00"
     }
   ]
 }
