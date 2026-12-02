@@ -1,0 +1,103 @@
+[
+  {
+    "id": "nck-ratusz-staromiejski",
+    "name": "Nadbałtyckie Centrum Kultury – Ratusz Staromiejski",
+    "aliases": ["Ratusz Staromiejski"],
+    "category": "culture",
+    "tags": ["zabytek", "galeria"],
+    "address": "ul. Korzenna 33/35, 80-851 Gdańsk",
+    "district": "Śródmieście",
+    "coordinates": { "lat": 54.3539639, "lon": 18.6480183 },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [{ "days": [1, 2, 3, 4, 5, 6, 7], "opens": "09:00", "closes": "18:00" }],
+      "holidays": null,
+      "note": "Godziny dotyczą Galerii. Piętro może być wyłączone ze zwiedzania podczas wydarzeń."
+    },
+    "price": {
+      "type": "free",
+      "min": 0,
+      "max": 0,
+      "currency": "PLN",
+      "rawText": "Zwiedzanie jest bezpłatne."
+    },
+    "accessibility": {
+      "wheelchair": "partial",
+      "stepFreeEntrance": null,
+      "elevator": "no",
+      "accessibleToilet": "yes",
+      "babyChanging": "yes",
+      "inductionLoop": "partial",
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": "yes",
+      "groundFloor": null,
+      "notes": "Dla wózków dostępny jest parter. W budynku nie ma windy, na pierwsze piętro (m.in. Sala Mieszczańska) prowadzą 24 stopnie. Wjazd na piętro wózkiem ewakuacyjnym trzeba zgłosić co najmniej dzień wcześniej. Toaleta dostosowana jest na parterze, przewijak na piętrze. Pętle indukcyjne: w Sali Mieszczańskiej, przy ochronie i w sekretariacie. Można wypożyczyć słuchawki wyciszające."
+    },
+    "sources": [
+      { "url": "https://nck.org.pl/pl/kontakt", "fields": ["address"], "checkedAt": "2026-12-01" },
+      {
+        "url": "https://nck.org.pl/pl/deklaracja-dostepnosci",
+        "fields": ["openingHours", "price", "accessibility"],
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/96143656",
+        "fields": ["coordinates", "district"],
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "nck-centrum-sw-jana",
+    "name": "Nadbałtyckie Centrum Kultury – Centrum św. Jana",
+    "aliases": ["Centrum św. Jana"],
+    "category": "culture",
+    "tags": ["zabytek", "koncerty"],
+    "address": "ul. Świętojańska 50, 80-840 Gdańsk",
+    "district": "Śródmieście",
+    "coordinates": { "lat": 54.3519516, "lon": 18.6570465 },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        { "days": [1, 2, 3, 4, 5, 6], "opens": "10:00", "closes": "18:00" },
+        { "days": [7], "opens": "14:00", "closes": "18:00" }
+      ],
+      "holidays": null,
+      "note": "Zwiedzanie może być wyłączone podczas wydarzeń."
+    },
+    "price": {
+      "type": "free",
+      "min": 0,
+      "max": 0,
+      "currency": "PLN",
+      "rawText": "Zwiedzanie jest bezpłatne."
+    },
+    "accessibility": {
+      "wheelchair": "partial",
+      "stepFreeEntrance": "partial",
+      "elevator": null,
+      "accessibleToilet": "yes",
+      "babyChanging": "yes",
+      "inductionLoop": "partial",
+      "signLanguage": "no",
+      "audioDescription": null,
+      "quietSupport": "yes",
+      "groundFloor": null,
+      "notes": "Przy wejściu są dwa stopnie po 10 cm. Rampa jest dostawiana na każde wydarzenie, a podczas zwiedzania na prośbę. Dojście prowadzi przez krawężniki i brukowaną ulicę. Toalety są na parterze sąsiednich kamieniczek. Pętla indukcyjna obejmuje pierwsze 10 rzędów, druga jest przy ochronie. Na wydarzeniach można wypożyczyć słuchawki wyciszające."
+    },
+    "sources": [
+      { "url": "https://nck.org.pl/pl/kontakt", "fields": ["address"], "checkedAt": "2026-12-01" },
+      {
+        "url": "https://nck.org.pl/pl/deklaracja-dostepnosci",
+        "fields": ["openingHours", "price", "accessibility"],
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/143108656",
+        "fields": ["coordinates", "district"],
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  }
+]

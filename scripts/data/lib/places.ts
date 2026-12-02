@@ -1,0 +1,39 @@
+import type { Place } from '../../../src/lib/data/schema.ts';
+import { cleanText, foldText } from './text.ts';
+
+export type PlaceMatch =
+  | { ok: true; placeIds: string[]; room: string | null }
+  | { ok: false; reason: string };
+
+const ONLINE = /(?<!\p{L})(online|on-line|teams|zoom|youtube|transmisja)(?!\p{L})/iu;
+
+/**
+ * Links the source's place text to places in data/places by their aliases.
+ * Unknown places are reported, so we can verify and add them instead of guessing an address.
+ */
+export function matchPlaces(rawText: string, places: Place[]): PlaceMatch {
+  const text = cleanText(rawText);
+  if (ONLINE.test(text)) return { ok: false, reason: `Online event: "${text}"` };
+
+  const folded = foldText(text);
+  const matches = places
+    .flatMap((place) =>
+      place.aliases.map((alias) => ({ place, position: folded.indexOf(foldText(alias)), alias })),
+    )
+    .filter((match) => match.position >= 0)
+    .sort((a, b) => a.position - b.position);
+  const placeIds = [...new Set(matches.map((match) => match.place.id))];
+
+  if (placeIds.length === 0) {
+    return { ok: false, reason: `Place not in data/places (verify it and add it): "${text}"` };
+  }
+  if (placeIds.length > 1) return { ok: true, placeIds, room: null };
+
+  // "NCK – Ratusz Staromiejski, Sala Mieszczańska" → the part after the place name is the room.
+  const first = matches[0]!;
+  const afterAlias = folded.slice(first.position + foldText(first.alias).length);
+  const roomStart = afterAlias.indexOf(',');
+  const room =
+    roomStart >= 0 ? cleanText(text.slice(text.length - afterAlias.length + roomStart + 1)) || null : null;
+  return { ok: true, placeIds, room };
+}

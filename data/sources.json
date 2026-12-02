@@ -1,0 +1,26 @@
+[
+  {
+    "id": "nck",
+    "name": "Nadbałtyckie Centrum Kultury",
+    "url": "https://nck.org.pl/pl/kalendarium",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": null,
+      "note": "No reuse rules found on the checked pages. robots.txt does not block the calendar. We store only facts and a link, without descriptions or images.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "osm",
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/copyright",
+    "kind": "map",
+    "terms": {
+      "status": "allowed",
+      "url": "https://www.openstreetmap.org/copyright",
+      "note": "Coordinates and districts of places. Attribution required: © OpenStreetMap contributors, ODbL.",
+      "checkedAt": "2026-12-01"
+    }
+  }
+]
