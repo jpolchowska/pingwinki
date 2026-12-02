@@ -1,4 +1,5 @@
 import { askAgent, records, resetAgent, today } from './backend.js';
+import { copy, preferredLanguage, saveLanguage } from './bezwzrokowy-jezyk.js';
 import { connectLiveVoice } from './bezwzrokowy-na-zywo.js';
 import { modeKey, savedMode } from './tryb.js';
 import { kokosankaIdentity, kokosankaOpening } from './tozsamosc-kokosanki.js';
@@ -14,15 +15,16 @@ const textEntry = get('text-entry');
 const replay = get('live-replay');
 const player = get('live-audio');
 const mode = get('mode');
+const languageSelect = get('language');
+const languageLabel = get('language-label');
+const englishLanguageLabel = languageLabel.querySelector('[lang="en"]');
 const catalogById = new Map([...eventData.events, ...placeData.places, ...recreation].map(item => [item.id, item]));
 const decoder = document.createElement('textarea');
-const progressMessage = /^(?:już sprawdzam|sprawdzam|chwileczkę|chwila|moment)[.!…\s]*$/i;
-const liveCommands = {
-  read: 'Odczytaj mój aktualny plan. Jeśli jeszcze go nie ma, zaproponuj plan na podstawie ustaleń z rozmowy. Jeśli brakuje terminu lub informacji o dostępnym czasie, dopytaj.',
-  change: 'Zapytaj mnie krótko, co chcę zmienić w obecnym planie. Poczekaj na moje polecenie przed zmianą.',
-  alternative: 'Zaproponuj Plan B pod dachem. Zachowaj termin, budżet i potrzeby z rozmowy. Wybierz inne wydarzenia niż w planie.',
-};
+const progressMessage = /^(?:już sprawdzam|sprawdzam|chwileczkę|chwila|moment|let me check|i(?:['’]m| am) checking|one moment|just a moment)[.!…\s]*$/i;
+const endRequest = /^(?:zakończ|zakończ rozmowę|koniec rozmowy|stop|(?:end|finish|stop)(?: the| this)? (?:conversation|call))[.! ]*$/i;
 
+let language = preferredLanguage();
+let words = copy[language];
 let live;
 let audio;
 let lastRecording;
@@ -47,9 +49,8 @@ function status(message, kind = 'polite') {
   }
 }
 
-function present(title, text, announce = false) {
+function present(text, announce = false) {
   get('answer').hidden = false;
-  get('answer-title').textContent = title;
   get('answer-text').textContent = text;
   get('answer-announcement').textContent = announce ? text : '';
 }
@@ -99,6 +100,7 @@ function liveContext() {
   return [
     kokosankaIdentity,
     'Nazwa aplikacji to Kokosanka. Pomagasz planować czas w Gdańsku. Mów naturalnie, spokojnie i krótkimi zdaniami. Zwracaj się bezpośrednio do rozmówcy. Odczytuj datę, godzinę, adres i cenę. Unikaj technicznych etykiet, odsyłania do ekranu i czytania adresów URL. Korzystaj wyłącznie z poniższych danych o wydarzeniach i miejscach. Wydarzenia z date=null traktuj jako informacje bez potwierdzonego terminu. Plan B pod dachem może zawierać tylko pozycje z indoor=true. W razie braku danych powiedz to w języku rozmówcy.',
+    words.agentInstruction,
     JSON.stringify({ today, preferences: sharedPreferences(), events, places }),
   ].join('\n');
 }
@@ -132,11 +134,11 @@ function stopReplay() {
   replaying = false;
   player.pause();
   live?.connection.pause(false);
-  replay.textContent = 'Odtwórz ostatnią wypowiedź ElevenLabs';
+  replay.textContent = words.replay;
 }
 
 function updateShortcuts() {
-  for (const id of Object.keys(liveCommands)) {
+  for (const id of Object.keys(words.shortcuts)) {
     get(id).setAttribute('aria-disabled', String(Boolean(live?.pending)));
   }
 }
@@ -147,7 +149,7 @@ function stopLive() {
   live = undefined;
   clearTimeout(previous?.timer);
   previous?.connection?.stop();
-  conversation.textContent = 'Rozpocznij rozmowę z ElevenLabs';
+  conversation.textContent = words.start;
   updateShortcuts();
 }
 
@@ -159,7 +161,7 @@ function offerText(message, trigger) {
 
 function setTextBusy(busy) {
   textBusy = busy;
-  commandSubmit.textContent = busy ? 'Anuluj polecenie' : 'Wyślij polecenie';
+  commandSubmit.textContent = busy ? words.cancel : words.submit;
   commandSubmit.formNoValidate = busy;
 }
 
@@ -175,14 +177,14 @@ async function textReply(prompt) {
   if (textBusy) return;
   const current = ++textGeneration;
   setTextBusy(true);
-  status('Kokosanka przygotowuje odpowiedź tekstową.');
+  status(words.textWait);
   try {
-    const answer = await askAgent(prompt, sharedPreferences());
+    const answer = await askAgent(prompt, sharedPreferences(), language);
     if (textGeneration !== current) return;
-    status('Odpowiedź tekstowa jest gotowa.', 'quiet');
-    present('Odpowiedź Kokosanki', answer.text || 'Brak odpowiedzi. Spróbuj ponownie.', true);
+    status(words.textReady, 'quiet');
+    present(answer.text || words.noAnswer, true);
   } catch {
-    if (textGeneration === current) status('Nie udało się uzyskać odpowiedzi. Spróbuj ponownie.', 'error');
+    if (textGeneration === current) status(words.textError, 'error');
   } finally {
     if (textGeneration === current) setTextBusy(false);
   }
@@ -199,7 +201,7 @@ function failLive(current, message) {
 function startLive(prompt, trigger = conversation) {
   get('voice-error').textContent = '';
   if (!navigator.mediaDevices?.getUserMedia) {
-    offerText('Przeglądarka nie udostępnia mikrofonu tej stronie. Możesz wpisać polecenie.', trigger);
+    offerText(words.noMic, trigger);
     if (prompt) void textReply(prompt);
     return;
   }
@@ -209,12 +211,13 @@ function startLive(prompt, trigger = conversation) {
   const current = { pending: prompt ? { prompt, sent: false } : null, ready: false, trigger };
   live = current;
   updateShortcuts();
-  conversation.textContent = 'Zakończ rozmowę';
-  status('Łączę się z głosem ElevenLabs.');
-  current.timer = setTimeout(() => failLive(current, 'ElevenLabs nie połączył się na czas. Spróbuj ponownie albo wpisz polecenie.'), 16000);
+  conversation.textContent = words.end;
+  status(words.connecting);
+  current.timer = setTimeout(() => failLive(current, words.connectTimeout), language === 'en' ? 25000 : 16000);
   current.connection = connectLiveVoice({
     context: liveContext(),
     greet: !prompt,
+    language,
     onReady: () => {
       if (live !== current) return;
       clearTimeout(current.timer);
@@ -224,28 +227,28 @@ function startLive(prompt, trigger = conversation) {
       if (current.pending) {
         sendPending(current);
       } else {
-        status('Połączono. Mikrofon włączony. Kokosanka słucha.');
+        status(words.connected);
       }
     },
-    onStatus: (message, phase) => {
+    onStatus: phase => {
       if (live !== current || replaying) return;
       if (phase === 'listening' && current.newAnswer) {
         current.newAnswer = false;
-        status('Odpowiedź dostępna w sekcji Odpowiedź Kokosanki. Mikrofon włączony.');
+        status(words.voiceReady);
       } else {
-        status(message, phase === 'speaking' || phase === 'greeting' ? 'quiet' : 'polite');
+        status(words[phase], phase === 'speaking' || phase === 'greeting' ? 'quiet' : 'polite');
       }
     },
     onMessage: (role, message, eventId) => {
       if (live !== current || !/[\p{L}\p{N}]/u.test(message)) return;
       if (role === 'user') {
         const heard = get('transcript');
-        heard.textContent = 'Usłyszane polecenie: ' + message;
+        heard.textContent = words.transcript + message;
         heard.hidden = false;
-        if (/^(zakończ|zakończ rozmowę|koniec rozmowy|stop)[.! ]*$/i.test(message)) {
+        if (endRequest.test(message)) {
           stopLive();
           signal(330);
-          status('Rozmowa zakończona. Mikrofon wyłączony.');
+          status(words.ended);
         }
       } else {
         const substantive = !kokosankaOpening.test(message) && !progressMessage.test(message);
@@ -254,7 +257,7 @@ function startLive(prompt, trigger = conversation) {
           current.pending = null;
           updateShortcuts();
         }
-        present('Odpowiedź Kokosanki', message);
+        present(message);
         if (substantive) current.newAnswer = true;
       }
     },
@@ -263,7 +266,7 @@ function startLive(prompt, trigger = conversation) {
       lastRecording = recording;
       replay.hidden = false;
     },
-    onError: message => failLive(current, message),
+    onError: reason => failLive(current, words[reason]),
   });
 }
 
@@ -272,12 +275,12 @@ function sendPending(current) {
   request.sent = true;
   request.afterEventId = current.connection.latestEventId;
   stopReplay();
-  status('Kokosanka przygotowuje odpowiedź głosową.');
-  current.timer = setTimeout(() => failLive(current, 'ElevenLabs nie odpowiedział na czas.'), 30000);
+  status(words.voiceWait);
+  current.timer = setTimeout(() => failLive(current, words.replyTimeout), 30000);
   try {
     current.connection.send(request.prompt);
   } catch {
-    failLive(current, 'Nie udało się wysłać polecenia głosowego.');
+    failLive(current, words.sendError);
   }
 }
 
@@ -287,14 +290,14 @@ function send(prompt, trigger) {
     return;
   }
   if (live.pending) {
-    status('Poczekaj na odpowiedź na poprzednie polecenie.');
+    status(words.waitPrevious);
     return;
   }
   live.pending = { prompt, sent: false };
   updateShortcuts();
   live.trigger = trigger;
   if (!live.ready) {
-    status('Łączę się z ElevenLabs. Polecenie zostanie wysłane po połączeniu.');
+    status(words.queued);
     return;
   }
   sendPending(live);
@@ -304,34 +307,34 @@ conversation.addEventListener('click', () => {
   if (live) {
     stopLive();
     signal(330);
-    status('Rozmowa zakończona. Mikrofon wyłączony.');
+    status(words.ended);
   } else {
     startLive();
   }
 });
 
-for (const [id, prompt] of Object.entries(liveCommands)) {
-  get(id).addEventListener('click', event => send(prompt, event.currentTarget));
+for (const id of Object.keys(words.shortcuts)) {
+  get(id).addEventListener('click', event => send(words.shortcuts[id], event.currentTarget));
 }
 get('command-form').addEventListener('submit', event => {
   event.preventDefault();
   if (cancelText()) {
-    status('Polecenie anulowane.');
+    status(words.cancelled);
     return;
   }
-  const words = command.value.trim();
-  if (words && !textBusy) {
+  const request = command.value.trim();
+  if (request && !textBusy) {
     command.value = '';
     get('voice-error').textContent = '';
     stopLive();
-    void textReply(words);
+    void textReply(request);
   }
 });
 
 replay.addEventListener('click', () => {
   if (replaying) {
     stopReplay();
-    status(live?.ready ? 'Odtwarzanie zatrzymane. Mikrofon włączony.' : 'Odtwarzanie zatrzymane.');
+    status(live?.ready ? words.replayStopped + ' ' + words.microphoneOn : words.replayStopped);
     return;
   }
   if (!lastRecording) return;
@@ -340,18 +343,61 @@ replay.addEventListener('click', () => {
   player.src = replayUrl;
   live?.connection.pause(true);
   replaying = true;
-  replay.textContent = 'Zatrzymaj odtwarzanie';
+  replay.textContent = words.stopReplay;
   void player.play().then(() => {
-    if (replaying) status('Odtwarzam nagranie ElevenLabs. Mikrofon jest wstrzymany.', 'quiet');
+    if (replaying) status(words.replaying, 'quiet');
   }).catch(() => {
     if (!replaying) return;
     stopReplay();
-    status('Przeglądarka nie mogła odtworzyć nagrania ElevenLabs.', 'error');
+    status(words.replayError, 'error');
   });
 });
 player.addEventListener('ended', () => {
   stopReplay();
-  status(live?.ready ? 'Nagranie ElevenLabs odtworzone. Mikrofon włączony.' : 'Nagranie ElevenLabs odtworzone.');
+  status(live?.ready ? words.replayFinished + ' ' + words.microphoneOn : words.replayFinished);
+});
+
+function renderLanguage() {
+  document.documentElement.lang = language;
+  document.title = words.heading + ' · Kokosanka';
+  languageSelect.value = language;
+  languageLabel.replaceChildren(words.language);
+  if (language === 'pl') languageLabel.append(' / ', englishLanguageLabel);
+  for (const element of document.querySelectorAll('[data-copy]')) {
+    element.textContent = words[element.dataset.copy];
+  }
+  conversation.textContent = words.start;
+  replay.textContent = words.replay;
+  get('answer-title').textContent = words.answer;
+  setTextBusy(false);
+}
+
+renderLanguage();
+languageSelect.addEventListener('change', () => {
+  const wasLive = Boolean(live);
+  stopLive();
+  if (wasLive) signal(330);
+  if (!cancelText()) resetAgent();
+  lastRecording = undefined;
+  replay.hidden = true;
+  if (replayUrl) {
+    player.removeAttribute('src');
+    player.load();
+    URL.revokeObjectURL(replayUrl);
+    replayUrl = undefined;
+  }
+  for (const id of ['transcript', 'answer-text', 'answer-announcement', 'voice-error', 'settings-status']) {
+    get(id).textContent = '';
+  }
+  get('answer').hidden = true;
+  get('transcript').hidden = true;
+  language = languageSelect.value;
+  words = copy[language];
+  renderLanguage();
+  const message = [words.languageChanged];
+  if (wasLive) message.push(words.ended);
+  if (!saveLanguage(language)) message.push(words.languageNotSaved);
+  status(message.join(' '));
 });
 
 mode.value = savedMode() ?? 'bezwzrokowy';
@@ -359,9 +405,9 @@ get('settings').addEventListener('submit', event => {
   event.preventDefault();
   try {
     localStorage.setItem(modeKey, mode.value);
-    get('settings-status').textContent = 'Zapisano tryb na tym urządzeniu.';
+    get('settings-status').textContent = words.modeSaved;
   } catch {
-    status('Przeglądarka zablokowała zapis. Preferencja nie została zapisana.', 'error');
+    status(words.modeNotSaved, 'error');
   }
 });
 window.addEventListener('pagehide', () => {

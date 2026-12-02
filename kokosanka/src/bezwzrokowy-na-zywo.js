@@ -20,7 +20,7 @@ function wave(chunks, sampleRate) {
   return new Blob([header.buffer, ...chunks], { type: 'audio/wav' });
 }
 
-export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage, onRecording, onError }) {
+export function connectLiveVoice({ context, greet, language, onReady, onStatus, onMessage, onRecording, onError }) {
   let session;
   let closed = false;
   let chunks = [];
@@ -31,12 +31,25 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
   let heardOpening = false;
   let openingFinished = false;
   let openingTimer;
+  let needsEnglishGreeting = greet && language === 'en';
 
   function finishOpening() {
     if (closed || ready || !session || !openingFinished) return;
-    ready = true;
     clearTimeout(openingTimer);
     session.setVolume({ volume: 1 });
+    if (needsEnglishGreeting) {
+      needsEnglishGreeting = false;
+      heardOpening = false;
+      openingFinished = false;
+      // The shared agent has a Polish greeting and rejects session language overrides.
+      try {
+        session.sendUserMessage('Please start this conversation in English. Say only: “Hello! I’m Kokosanka. How can I help?”');
+      } catch {
+        failed('sendError');
+      }
+      return;
+    }
+    ready = true;
     session.setMicMuted(false);
     onReady();
   }
@@ -60,7 +73,7 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
     textOnly: false,
     connectionType: 'websocket',
     onConversationCreated: connection => {
-      connection.setVolume({ volume: greet ? 1 : 0 });
+      connection.setVolume({ volume: greet && !needsEnglishGreeting ? 1 : 0 });
       connection.setMicMuted(true);
     },
     onConversationMetadata: data => {
@@ -76,7 +89,7 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
         }
         return;
       }
-      onStatus(mode === 'speaking' ? 'ElevenLabs odpowiada.' : 'ElevenLabs słucha.', mode);
+      onStatus(mode);
     },
     onIncomingEvent: event => {
       const eventId = event.audio_event?.event_id ?? event.user_transcription_event?.event_id
@@ -97,8 +110,8 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
         chunks = [];
       }, 1100);
     },
-    onDisconnect: () => failed('Sesja ElevenLabs została rozłączona. Możesz połączyć się ponownie.'),
-    onError: () => failed('Błąd połączenia głosowego z ElevenLabs. Spróbuj ponownie.'),
+    onDisconnect: () => failed('disconnected'),
+    onError: () => failed('voiceError'),
   }).then(connection => {
     if (closed) {
       void connection.endSession().catch(() => {});
@@ -111,13 +124,11 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
       openingFinished = true;
       finishOpening();
     }, 7500);
-    if (greet && !openingFinished) onStatus('Kokosanka wita się.', 'greeting');
+    if (greet && (!openingFinished || needsEnglishGreeting)) onStatus('greeting');
     finishOpening();
   }).catch(error => {
     const cause = error.cause ?? error;
-    failed(cause.name === 'NotAllowedError'
-      ? 'Przeglądarka odmówiła dostępu do mikrofonu. Sprawdź zgodę albo wpisz polecenie.'
-      : 'Nie udało się połączyć mikrofonu z ElevenLabs. Spróbuj ponownie.');
+    failed(cause.name === 'NotAllowedError' ? 'denied' : 'micError');
   });
 
   return {

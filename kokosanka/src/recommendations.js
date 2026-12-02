@@ -1,4 +1,5 @@
 const monthNames = 'stycznia lutego marca kwietnia maja czerwca lipca sierpnia wrzesnia pazdziernika listopada grudnia'.split(' ');
+const englishMonths = 'january february march april may june july august september october november december'.split(' ');
 const accessFields = { stairs: 'stepFreeEntrance', wheelchair: 'wheelchair', toilet: 'accessibleToilet', lift: 'elevator', audio: 'audioDescription' };
 
 function dayAfter(date) {
@@ -7,17 +8,30 @@ function dayAfter(date) {
   return midnight.toISOString().slice(0, 10);
 }
 
-export function recommendationRequest(question, prefs, today) {
+export function recommendationRequest(question, prefs, today, language) {
   const q = question.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ł', 'l');
-  const requested = /polec|propon|szukam|chce|chcial|pokaz|znajdz|co (jest|sie dzieje|moge|mozna|robic)|jakie .*wydarz|jakie imprez|gdzie (moge|mozna|pojsc|isc)/.test(q);
+  const english = language === 'en';
+  const requested = english
+    ? /\b(recommend|suggest|find|looking for|show me|what can i do|what(?:'s| is) on|what events|where can i go|plan b)\b/.test(q)
+    : /polec|propon|szukam|chce|chcial|pokaz|znajdz|co (jest|sie dzieje|moge|mozna|robic)|jakie .*wydarz|jakie imprez|gdzie (moge|mozna|pojsc|isc)/.test(q);
   if (!requested) return null;
-  const namedDay = q.match(new RegExp(`\\b(\\d{1,2})\\s+(${monthNames.join('|')})(?:\\s+(20\\d{2}))?\\b`));
+  const months = english ? englishMonths : monthNames;
+  const namedDay = english
+    ? q.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)? (?:of )?(${months.join('|')})(?:[ ,]+(20\\d{2}))?\\b`))
+    : q.match(new RegExp(`\\b(\\d{1,2})\\s+(${months.join('|')})(?:\\s+(20\\d{2}))?\\b`));
+  const monthFirst = english && q.match(new RegExp(`\\b(${months.join('|')}) (\\d{1,2})(?:st|nd|rd|th)?(?:[ ,]+(20\\d{2}))?\\b`));
+  const eventDate = namedDay ? [namedDay[1], namedDay[2], namedDay[3]] :
+    monthFirst ? [monthFirst[2], monthFirst[1], monthFirst[3]] : null;
   const date = q.match(/\b20\d{2}-\d{2}-\d{2}\b/)?.[0] ??
-    (namedDay ? `${namedDay[3] ?? today.slice(0, 4)}-${String(monthNames.indexOf(namedDay[2]) + 1).padStart(2, '0')}-${namedDay[1].padStart(2, '0')}` :
-      /\bjutro\b/.test(q) ? dayAfter(today) : /\b(dzis|dzisiaj|wigilie|wigilia)\b/.test(q)
-        ? /wigili/.test(q) ? today.slice(0, 4) + '-12-24' : today : null);
+    (eventDate ? `${eventDate[2] ?? today.slice(0, 4)}-${String(months.indexOf(eventDate[1]) + 1).padStart(2, '0')}-${eventDate[0].padStart(2, '0')}` :
+      (english ? /\btomorrow\b/ : /\bjutro\b/).test(q) ? dayAfter(today) :
+        (english ? /\bchristmas eve\b/ : /wigili/).test(q) ? today.slice(0, 4) + '-12-24' :
+          (english ? /\btoday\b/ : /\b(dzis|dzisiaj)\b/).test(q) ? today : null);
   const budget = q.match(/\b(\d+(?:[,.]\d+)?)\s*(?:zl\b|pln\b|zlot)/)?.[1];
-  const maxPrice = prefs.free || /\b(za darmo|bezplatn\w*|darmow\w*)\b/.test(q) ? 0 :
+  const free = english
+    ? /\b(free (?:(?:indoor|outdoor) )?(?:events?|activities|things|places|entry|admission)|free of charge|for free)\b/
+    : /\b(za darmo|bezplatn\w*|darmow\w*)\b/;
+  const maxPrice = prefs.free || free.test(q) ? 0 :
     budget === undefined ? null : Number(budget.replace(',', '.'));
   const needs = new Set(prefs.needs.filter(need => need in accessFields));
   if (/bez schodow|wejscie bezprogowe/.test(q)) needs.add('stairs');
@@ -25,6 +39,12 @@ export function recommendationRequest(question, prefs, today) {
   if (/dostosowan\w* toalet|toalet\w* dostosowan/.test(q)) needs.add('toilet');
   if (/\bwind\w*\b/.test(q) && !/bez windy/.test(q)) needs.add('lift');
   if (/audiodeskrypc/.test(q)) needs.add('audio');
+  if (english) {
+    if (/\bstep[- ]free\b/.test(q)) needs.add('stairs');
+    if (/\bwheelchair\b/.test(q)) needs.add('wheelchair');
+    if (/\baccessible (toilet|restroom|bathroom)\b/.test(q)) needs.add('toilet');
+    if (/\b(audio description|audio[- ]described)\b/.test(q)) needs.add('audio');
+  }
   const before = prefs.until === 'late' ? null : Number(prefs.until);
   const hour = q.match(/\b(?:okolo|o)\s+(\d{1,2})(?::(\d{2}))?(?:\s+lub\s+(\d{1,2})(?::(\d{2}))?)?\b/);
   const from = q.match(/\b(?:po|od)\s+(\d{1,2})(?::(\d{2}))?\b/);
@@ -35,8 +55,8 @@ export function recommendationRequest(question, prefs, today) {
       Number(hour[3] ?? hour[1]) * 60 + Number((hour[3] ? hour[4] : hour[2]) ?? 59),
     ] : null,
     from: from ? Number(from[1]) * 60 + Number(from[2] ?? 0) : null,
-    ramp: /podjazd|ramp[aeąęy]/.test(q),
-    indoor: /pod dachem|w budynku|przy deszczu|(?:bo|jesli|gdy) pada/.test(q),
+    ramp: (english ? /\bramps?\b/ : /podjazd|ramp[aeąęy]/).test(q),
+    indoor: (english ? /\b(indoor|indoors|under cover)\b/ : /pod dachem|w budynku|przy deszczu|(?:bo|jesli|gdy) pada/).test(q),
   };
 }
 

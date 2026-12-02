@@ -1,5 +1,5 @@
 import { Conversation } from '@elevenlabs/client';
-import { kokosankaIdentity, kokosankaOpening } from './tozsamosc-kokosanki.js';
+import { kokosankaEnglish, kokosankaIdentity, kokosankaOpening } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
 import placeData from './data/places.json';
 import recreation from './data/recreation.json';
@@ -9,6 +9,7 @@ import { recommendationRequest, selectCandidates } from './recommendations.js';
 const zone = 'Europe/Warsaw';
 const day = new Intl.DateTimeFormat('sv-SE', { timeZone: zone });
 const displayDay = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeZone: zone });
+const displayDayEnglish = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: zone });
 const clock = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit', timeZone: zone });
 export const today = day.format(new Date());
 export const todayLabel = displayDay.format(new Date());
@@ -112,11 +113,20 @@ const context = JSON.stringify({
 
 const agentId = import.meta.env.VITE_ELEVENLABS_AGENT_ID || 'agent_5401m8rvfzntf51bep1sy6bxxqj1';
 let session;
+let sessionLanguage;
 let pending;
 let generation = 0;
 const unavailable = { text: 'Nie udało się połączyć z Kokosanką. Spróbuj ponownie albo sprawdź listę wydarzeń.' };
 
-function localAnswer(question, prefs, guard, weather, request) {
+function localAnswer(question, prefs, guard, weather, request, language) {
+  if (language === 'en') {
+    if (!request && asksAboutWeather(question, language)) {
+      return { text: weather?.current && !/\b(tomorrow|weekend|forecast)\b/i.test(question)
+        ? `Gdańsk now: ${weather.current.temperature_2m}°C. Source: Open-Meteo.`
+        : 'The forecast for that time is unavailable.' };
+    }
+    return { text: 'Could not connect to Kokosanka. Please try again.' };
+  }
   const q = question.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ł', 'l');
   const lead = 'Agent jest chwilowo niedostępny. Sprawdziłem lokalną bazę. ';
   if (/spacer/.test(q) && /\b(ps[a-z]*|psem)\b/.test(q)) {
@@ -163,18 +173,27 @@ function parseAnswer(message) {
 
 function checkSelection(answer, guard) {
   if (!guard) return answer;
+  const english = guard.language === 'en';
   const ids = [...(answer.ids ?? []), ...(answer.more ?? [])].filter(id => guard.ids.has(id))
     .slice(0, guard.simple ? 1 : 3);
-  if (!ids.length) return { text: guard.lead + 'Nie znalazłem wydarzenia, które spełnia wszystkie te warunki.' };
+  if (!ids.length) return { text: guard.lead + (english
+    ? 'I could not find an event that meets all these requirements.'
+    : 'Nie znalazłem wydarzenia, które spełnia wszystkie te warunki.') };
+  const formatDay = english ? displayDayEnglish : displayDay;
   const lines = ids.map(id => {
     const event = guard.ids.get(id);
     const start = new Date(event.startTime);
-    const time = dateOnly(event) ? 'godzina do sprawdzenia' : 'godz. ' + clock.format(start);
+    const time = dateOnly(event) ? (english ? 'check the start time' : 'godzina do sprawdzenia')
+      : (english ? 'at ' : 'godz. ') + clock.format(start);
     const end = event.endTime ? new Date(event.endTime) : null;
     const when = end && day.format(start) !== day.format(end)
-      ? `od ${displayDay.format(start)}, ${time} do ${displayDay.format(end)}, godz. ${clock.format(end)}. Godziny w poszczególne dni sprawdź w źródle`
-      : displayDay.format(start) + ', ' + time;
-    const price = event.pricePLN == null ? 'Cena: brak danych' : event.pricePLN === 0 ? 'Za darmo' : money.format(event.pricePLN);
+      ? english
+        ? `From ${formatDay.format(start)}, ${time} to ${formatDay.format(end)} at ${clock.format(end)}. Check the organiser’s schedule for daily hours.`
+        : `od ${formatDay.format(start)}, ${time} do ${formatDay.format(end)}, godz. ${clock.format(end)}. Godziny w poszczególne dni sprawdź w źródle`
+      : formatDay.format(start) + ', ' + time;
+    const price = event.pricePLN == null ? (english ? 'Price unknown' : 'Cena: brak danych')
+      : event.pricePLN === 0 ? (english ? 'Free' : 'Za darmo')
+      : english ? `${event.pricePLN} PLN` : money.format(event.pricePLN);
     const venue = [event.venue, event.address].filter(Boolean).join(', ');
     return [event.title, when, venue, price].filter(Boolean).join(' · ');
   });
@@ -187,7 +206,7 @@ function finish(answer) {
   pending = undefined;
   clearTimeout(request.timer);
   request.resolve(answer === unavailable
-    ? localAnswer(request.question, request.prefs, request.guard, request.weather, request.filters)
+    ? localAnswer(request.question, request.prefs, request.guard, request.weather, request.filters, request.language)
     : checkSelection(answer, request.guard));
 }
 
@@ -203,15 +222,16 @@ export function resetAgent() {
   disconnect();
 }
 
-export async function askAgent(question, prefs) {
-  if (pending) return { text: 'Poczekaj chwilę na odpowiedź na poprzednie pytanie.' };
+export async function askAgent(question, prefs, language = 'pl') {
+  if (pending) return { text: language === 'en' ? 'Wait for the reply to your previous question.' : 'Poczekaj chwilę na odpowiedź na poprzednie pytanie.' };
+  if (session && sessionLanguage !== language) disconnect();
   const token = generation;
   return new Promise(resolve => {
-    pending = { resolve, question, prefs, timer: setTimeout(disconnect, 22000) };
+    pending = { resolve, question, prefs, language, timer: setTimeout(disconnect, 22000) };
     void (async () => {
       try {
-        const request = recommendationRequest(question, prefs, today);
-        const weatherAsked = asksAboutWeather(question);
+        const request = recommendationRequest(question, prefs, today, language);
+        const weatherAsked = asksAboutWeather(question, language);
         const weather = weatherAsked || request
           ? await weatherContext(today) : null;
         if (token !== generation) return;
@@ -235,8 +255,10 @@ export async function askAgent(question, prefs) {
           const candidates = selectCandidates(request, events, places, eventDay, clock, dateOnly);
           if (candidates) {
             pending.guard = {
-              ids: new Map(candidates.map(event => [event.id, event])), simple: prefs.simple,
-              lead: rain ? 'Prognoza zapowiada opady, więc sprawdzam propozycje pod dachem. ' : '',
+              ids: new Map(candidates.map(event => [event.id, event])), simple: prefs.simple, language,
+              lead: !rain ? '' : language === 'en'
+                ? 'Rain is forecast, so I looked for indoor activities. '
+                : 'Prognoza zapowiada opady, więc sprawdzam propozycje pod dachem. ',
             };
             if (!candidates.length) {
               finish({ ids: [] });
@@ -260,6 +282,7 @@ export async function askAgent(question, prefs) {
             return;
           }
           session = connection;
+          sessionLanguage = language;
           session.sendContextualUpdate([
             kokosankaIdentity,
             `Baza aplikacji jest dostępna. Dzisiaj w Gdańsku jest ${today}.`,
@@ -280,6 +303,7 @@ export async function askAgent(question, prefs) {
         } else {
           session.sendContextualUpdate('W bieżącym pytaniu nie narzucono listy dopuszczalnych ID. Nie używaj filtrów z wcześniejszej wiadomości, chyba że rozmówca do nich nawiązuje.');
         }
+        if (language === 'en') session.sendContextualUpdate(kokosankaEnglish);
         session.sendUserMessage(question);
       } catch {
         if (token === generation) disconnect();

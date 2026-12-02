@@ -62,11 +62,18 @@
     <main>
       <header class="screen-header">
         <p class="brand">Kokosanka</p>
-        <h1>Tryb bezwzrokowy</h1>
+        <h1 data-copy="heading">Tryb bezwzrokowy</h1>
       </header>
       <div class="content">
+        <div>
+          <label id="language-label" for="language">Język / <span lang="en">Language</span></label>
+          <select id="language">
+            <option value="pl" lang="pl">Polski</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </div>
         <div class="voice-panel">
-          <p id="voice-help">Po powitaniu Kokosanki i sygnale powiedz, co chcesz dziś zrobić. Rozmowę obsługuje ElevenLabs.</p>
+          <p id="voice-help" data-copy="voiceHelp">Po powitaniu Kokosanki i sygnale powiedz, co chcesz dziś zrobić. Rozmowę obsługuje ElevenLabs.</p>
           <button id="conversation" type="button" aria-describedby="voice-help">Rozpocznij rozmowę z ElevenLabs</button>
           <p id="status" role="status"></p>
           <p id="voice-state"></p>
@@ -77,16 +84,16 @@
           <button id="live-replay" type="button" hidden>Odtwórz ostatnią wypowiedź ElevenLabs</button>
           <audio id="live-audio" preload="auto" hidden></audio>
           <button id="read" type="button" aria-describedby="plan-hint">Plan</button>
-          <span class="sr-only" id="plan-hint">Odczytaj bieżący plan lub zacznij go układać.</span>
-          <button id="change" type="button" aria-describedby="change-hint">Zmień plan</button>
-          <span class="sr-only" id="change-hint">Powiedz lub wpisz, co chcesz zmienić.</span>
+          <span class="sr-only" id="plan-hint" data-copy="planHint">Odczytaj bieżący plan lub zacznij go układać.</span>
+          <button id="change" type="button" aria-describedby="change-hint" data-copy="changePlan">Zmień plan</button>
+          <span class="sr-only" id="change-hint" data-copy="changeHint">Powiedz lub wpisz, co chcesz zmienić.</span>
           <button id="alternative" type="button" aria-describedby="alternative-hint">Plan B</button>
-          <span class="sr-only" id="alternative-hint">Poproś o alternatywę pod dachem.</span>
+          <span class="sr-only" id="alternative-hint" data-copy="alternativeHint">Poproś o alternatywę pod dachem.</span>
         </div>
         <details id="text-entry">
-          <summary>Wpisz polecenie</summary>
+          <summary data-copy="textEntry">Wpisz polecenie</summary>
           <form id="command-form">
-            <label for="command">Polecenie dla Kokosanki</label>
+            <label for="command" data-copy="command">Polecenie dla Kokosanki</label>
             <input id="command" required autocomplete="off" enterkeyhint="send">
             <button id="command-submit" type="submit">Wyślij polecenie</button>
           </form>
@@ -97,17 +104,17 @@
         </section>
         <p id="answer-announcement" class="sr-only" role="status"></p>
         <details>
-          <summary>Ustawienia</summary>
+          <summary data-copy="settings">Ustawienia</summary>
           <form id="settings">
-            <label for="mode">Preferowany tryb po otwarciu aplikacji</label>
+            <label for="mode" data-copy="preferredMode">Preferowany tryb po otwarciu aplikacji</label>
             <select id="mode">
-              <option value="standardowy">Standardowy</option>
-              <option value="bezwzrokowy">Bezwzrokowy</option>
+              <option value="standardowy" data-copy="standardMode">Standardowy</option>
+              <option value="bezwzrokowy" data-copy="screenReaderMode">Bezwzrokowy</option>
             </select>
-            <button type="submit">Zapisz preferowany tryb</button>
+            <button type="submit" data-copy="saveMode">Zapisz preferowany tryb</button>
             <p id="settings-status" role="status"></p>
           </form>
-          <a href="./#czat">Przejdź do widoku standardowego</a>
+          <a href="./#czat" data-copy="standardView">Przejdź do widoku standardowego</a>
         </details>
       </div>
     </main>
