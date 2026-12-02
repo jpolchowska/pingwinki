@@ -1,0 +1,151 @@
+import { kokosankaEnglish } from './tozsamosc-kokosanki.js';
+
+const languageKey = 'kokosanka-screen-reader-language';
+
+export function preferredLanguage() {
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (saved === 'pl' || saved === 'en') return saved;
+  } catch {
+    // The browser language remains available when storage is blocked.
+  }
+  return /^pl(?:-|$)/i.test(navigator.language) ? 'pl' : 'en';
+}
+
+export function saveLanguage(language) {
+  try {
+    localStorage.setItem(languageKey, language);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export const copy = {
+  pl: {
+    heading: 'Tryb bezwzrokowy',
+    language: 'Język',
+    voiceHelp: 'Po powitaniu Kokosanki i sygnale powiedz, co chcesz dziś zrobić. Rozmowę obsługuje ElevenLabs.',
+    start: 'Rozpocznij rozmowę z ElevenLabs',
+    end: 'Zakończ rozmowę',
+    planHint: 'Odczytaj bieżący plan lub zacznij go układać.',
+    changePlan: 'Zmień plan',
+    changeHint: 'Powiedz lub wpisz, co chcesz zmienić.',
+    alternativeHint: 'Poproś o alternatywę pod dachem.',
+    textEntry: 'Wpisz polecenie',
+    command: 'Polecenie dla Kokosanki',
+    submit: 'Wyślij polecenie',
+    cancel: 'Anuluj polecenie',
+    cancelled: 'Polecenie anulowane.',
+    answer: 'Odpowiedź Kokosanki',
+    settings: 'Ustawienia',
+    preferredMode: 'Preferowany tryb po otwarciu aplikacji',
+    standardMode: 'Standardowy',
+    screenReaderMode: 'Bezwzrokowy',
+    saveMode: 'Zapisz preferowany tryb',
+    modeSaved: 'Zapisano tryb na tym urządzeniu.',
+    modeNotSaved: 'Przeglądarka zablokowała zapis. Preferencja nie została zapisana.',
+    standardView: 'Przejdź do widoku standardowego',
+    languageChanged: 'Wybrano język polski.',
+    languageNotSaved: 'Przeglądarka nie zapisała języka na tym urządzeniu.',
+    connecting: 'Łączę się z głosem ElevenLabs.',
+    queued: 'Łączę się z ElevenLabs. Polecenie zostanie wysłane po połączeniu.',
+    connected: 'Połączono. Mikrofon włączony. Kokosanka słucha.',
+    greeting: 'Kokosanka wita się.',
+    speaking: 'ElevenLabs odpowiada.',
+    listening: 'ElevenLabs słucha.',
+    ended: 'Rozmowa zakończona. Mikrofon wyłączony.',
+    transcript: 'Usłyszane polecenie: ',
+    voiceWait: 'Kokosanka przygotowuje odpowiedź głosową.',
+    textWait: 'Kokosanka przygotowuje odpowiedź tekstową.',
+    textReady: 'Odpowiedź tekstowa jest gotowa.',
+    voiceReady: 'Odpowiedź dostępna w sekcji Odpowiedź Kokosanki. Mikrofon włączony.',
+    noAnswer: 'Brak odpowiedzi. Spróbuj ponownie.',
+    textError: 'Nie udało się uzyskać odpowiedzi. Spróbuj ponownie.',
+    noMic: 'Przeglądarka nie udostępnia mikrofonu tej stronie. Możesz wpisać polecenie.',
+    denied: 'Przeglądarka odmówiła dostępu do mikrofonu. Sprawdź zgodę albo wpisz polecenie.',
+    disconnected: 'Sesja ElevenLabs została rozłączona. Możesz połączyć się ponownie.',
+    voiceError: 'Błąd połączenia głosowego z ElevenLabs. Spróbuj ponownie.',
+    micError: 'Nie udało się połączyć mikrofonu z ElevenLabs. Spróbuj ponownie.',
+    connectTimeout: 'ElevenLabs nie połączył się na czas. Spróbuj ponownie albo wpisz polecenie.',
+    replyTimeout: 'ElevenLabs nie odpowiedział na czas.',
+    sendError: 'Nie udało się wysłać polecenia głosowego.',
+    waitPrevious: 'Poczekaj na odpowiedź na poprzednie polecenie.',
+    replay: 'Odtwórz ostatnią wypowiedź ElevenLabs',
+    stopReplay: 'Zatrzymaj odtwarzanie',
+    replayStopped: 'Odtwarzanie zatrzymane.',
+    replayFinished: 'Nagranie ElevenLabs odtworzone.',
+    microphoneOn: 'Mikrofon włączony.',
+    replaying: 'Odtwarzam nagranie ElevenLabs. Mikrofon jest wstrzymany.',
+    replayError: 'Przeglądarka nie mogła odtworzyć nagrania ElevenLabs.',
+    agentInstruction: 'Domyślny język tej rozmowy to polski. Mów po polsku, chyba że rozmówca zwraca się do Ciebie po angielsku.',
+    shortcuts: {
+      read: 'Odczytaj mój aktualny plan. Jeśli jeszcze go nie ma, zaproponuj plan na podstawie ustaleń z rozmowy. Jeśli brakuje terminu lub informacji o dostępnym czasie, dopytaj.',
+      change: 'Zapytaj mnie krótko, co chcę zmienić w obecnym planie. Poczekaj na moje polecenie przed zmianą.',
+      alternative: 'Zaproponuj Plan B pod dachem. Zachowaj termin, budżet i potrzeby z rozmowy. Wybierz inne wydarzenia niż w planie.',
+    },
+  },
+  en: {
+    heading: 'Screen reader mode',
+    language: 'Language',
+    voiceHelp: 'After Kokosanka greets you and you hear the tone, say what you would like to do. ElevenLabs provides the voice conversation.',
+    start: 'Start conversation with ElevenLabs',
+    end: 'End conversation',
+    planHint: 'Hear your current plan or start making one.',
+    changePlan: 'Change plan',
+    changeHint: 'Say or type what you would like to change.',
+    alternativeHint: 'Ask for an indoor alternative.',
+    textEntry: 'Type a request',
+    command: 'Request for Kokosanka',
+    submit: 'Send request',
+    cancel: 'Cancel request',
+    cancelled: 'Request cancelled.',
+    answer: 'Kokosanka’s reply',
+    settings: 'Settings',
+    preferredMode: 'Preferred mode when opening the app',
+    standardMode: 'Standard',
+    screenReaderMode: 'Screen reader',
+    saveMode: 'Save preferred mode',
+    modeSaved: 'Your preferred mode was saved on this device.',
+    modeNotSaved: 'Your browser blocked saving. Your preferred mode was not saved.',
+    standardView: 'Go to the standard view',
+    languageChanged: 'English selected.',
+    languageNotSaved: 'Your browser could not save the language on this device.',
+    connecting: 'Connecting to the ElevenLabs voice.',
+    queued: 'Connecting to ElevenLabs. Your request will be sent once connected.',
+    connected: 'Connected. Microphone on. Kokosanka is listening.',
+    greeting: 'Kokosanka is greeting you.',
+    speaking: 'ElevenLabs is speaking.',
+    listening: 'ElevenLabs is listening.',
+    ended: 'Conversation ended. Microphone off.',
+    transcript: 'Heard request: ',
+    voiceWait: 'Kokosanka is preparing a voice reply.',
+    textWait: 'Kokosanka is preparing a text reply.',
+    textReady: 'Your text reply is ready.',
+    voiceReady: 'A new answer is available under Kokosanka’s reply. Microphone on.',
+    noAnswer: 'No reply. Please try again.',
+    textError: 'Could not get a reply. Please try again.',
+    noMic: 'Your browser does not make the microphone available to this page. You can type your request.',
+    denied: 'Your browser denied microphone access. Check permission or type your request.',
+    disconnected: 'The ElevenLabs session disconnected. You can reconnect.',
+    voiceError: 'The voice connection to ElevenLabs failed. Please try again.',
+    micError: 'Could not connect your microphone to ElevenLabs. Please try again.',
+    connectTimeout: 'ElevenLabs took too long to connect. Try again or type your request.',
+    replyTimeout: 'ElevenLabs took too long to reply.',
+    sendError: 'Could not send your voice request.',
+    waitPrevious: 'Wait for the reply to your previous request.',
+    replay: 'Replay the last ElevenLabs reply',
+    stopReplay: 'Stop playback',
+    replayStopped: 'Playback stopped.',
+    replayFinished: 'The ElevenLabs recording has finished.',
+    microphoneOn: 'Microphone on.',
+    replaying: 'Playing the ElevenLabs recording. The microphone is paused.',
+    replayError: 'Your browser could not play the ElevenLabs recording.',
+    agentInstruction: kokosankaEnglish,
+    shortcuts: {
+      read: 'Reply in English. Read my current plan. If there is no plan yet, suggest one based on what we discussed. Ask for the date or how much time I have if you need that information.',
+      change: 'Reply in English. Briefly ask what I would like to change in the current plan. Wait for my reply before making a change.',
+      alternative: 'Reply in English. Suggest an indoor Plan B. Keep the date, budget and accessibility needs we discussed. Choose different activities from the ones in the original plan.',
+    },
+  },
+};
