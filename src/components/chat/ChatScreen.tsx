@@ -14,10 +14,10 @@ import { ChatMessage } from './ChatMessage';
 import messageStyles from './ChatMessage.module.css';
 import styles from './ChatScreen.module.css';
 
+// Two common questions as a quick start.
 const STARTERS = [
-  { label: 'Coś za darmo', question: 'Co jest za darmo?' },
-  { label: 'Coś na wieczór', question: 'Coś na wieczór' },
-  { label: 'Coś dla dzieci', question: 'Coś dla dzieci' },
+  { label: 'Ułóż mi plan na dziś', question: 'Ułóż mi plan na dziś' },
+  { label: 'Gdzie w pobliżu na kawę?', question: 'Gdzie w pobliżu na kawę?' },
 ];
 
 const SCROLL_OFFSET = 70;
@@ -59,7 +59,7 @@ export function ChatScreen() {
 
   return (
     <>
-      <AppHeader title="Gdańsk na dziś" />
+      <AppHeader title="Gdańsk z Kokosanką" />
       <ScreenBody ref={bodyRef}>
         {setupProblem && (
           <p className={styles.problem} role="alert">
@@ -112,17 +112,20 @@ export function ChatScreen() {
                 </p>
               </div>
             )}
-            <div className={styles.starters}>
-              {STARTERS.map(({ label, question }) => (
-                <button key={label} type="button" onClick={() => void sendMessage(question)}>
-                  {label}
-                  <Icon name="next" size={18} />
-                </button>
-              ))}
+            {/* Quick questions and the needs link sit at the bottom, just above the composer. */}
+            <div className={styles.bottom}>
+              <div className={styles.starters}>
+                {STARTERS.map(({ label, question }) => (
+                  <button key={label} type="button" onClick={() => void sendMessage(question)}>
+                    {label}
+                    <Icon name="next" size={18} />
+                  </button>
+                ))}
+              </div>
+              <Link className={`${buttons.textLink} ${styles.preferencesLink}`} href="/preferences">
+                Mam czegoś dopilnować?
+              </Link>
             </div>
-            <Link className={`${buttons.textLink} ${styles.preferencesLink}`} href="/preferences">
-              Mam czegoś dopilnować?
-            </Link>
           </>
         )}
       </ScreenBody>

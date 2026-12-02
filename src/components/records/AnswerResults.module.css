@@ -2,12 +2,6 @@
   align-self: flex-start;
 }
 
-.next {
-  flex: none;
-  min-height: 56px;
-  margin-bottom: 10px;
-}
-
 .route {
   flex: none;
   margin: 8px 0 12px;

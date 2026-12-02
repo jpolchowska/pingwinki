@@ -8,7 +8,7 @@ import { PreferencesProvider } from '@/providers/PreferencesProvider';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Gdańsk na dziś',
+  title: 'Gdańsk z Kokosanką',
   description: 'Asystentka, która pomaga znaleźć coś ciekawego do zrobienia w Gdańsku.',
 };
 

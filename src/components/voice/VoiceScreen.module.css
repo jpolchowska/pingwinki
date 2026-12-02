@@ -1,15 +1,11 @@
 .mascot {
   display: block;
+  flex: none;
   align-self: center;
   width: calc(100% + 32px);
   max-width: none;
   height: auto;
   margin: -16px -16px 0;
-}
-
-.mascotSmall {
-  width: 70%;
-  margin: -12px 0 0;
 }
 
 .title {

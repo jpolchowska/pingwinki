@@ -6,7 +6,6 @@ export interface Preferences {
   free: boolean;
   needs: NeedId[];
   big: boolean;
-  simple: boolean;
 }
 
 export type NeedId = 'toilet' | 'stairs' | 'seats' | 'wheelchair' | 'quiet' | 'sign' | 'kids';
@@ -35,7 +34,6 @@ export const DEFAULT_PREFERENCES: Preferences = {
   free: false,
   needs: [],
   big: false,
-  simple: false,
 };
 
 const STORAGE_KEY = 'gdansk-app';
@@ -50,7 +48,6 @@ export function loadPreferences(): Preferences {
       free: saved.free === true,
       needs: Array.isArray(saved.needs) ? saved.needs.filter(isNeedId) : [],
       big: saved.big === true,
-      simple: saved.simple === true,
     };
   } catch {
     return DEFAULT_PREFERENCES;

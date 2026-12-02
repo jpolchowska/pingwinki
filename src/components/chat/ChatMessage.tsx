@@ -4,18 +4,15 @@ import Link from 'next/link';
 import { forwardRef } from 'react';
 import { AnswerResults } from '@/components/records/AnswerResults';
 import buttons from '@/components/ui/buttons.module.css';
-import { answerText } from '@/lib/answers';
 import { NEEDS } from '@/lib/preferences';
 import type { Message } from '@/hooks/useConversation';
 import { useConversation } from '@/providers/ConversationProvider';
-import { usePreferences } from '@/providers/PreferencesProvider';
 import styles from './ChatMessage.module.css';
 
 export const ChatMessage = forwardRef<HTMLDivElement, { message: Message }>(function ChatMessage(
   { message },
   ref,
 ) {
-  const { preferences } = usePreferences();
   const { updateAnswer } = useConversation();
   const { answer } = message;
 
@@ -37,7 +34,7 @@ export const ChatMessage = forwardRef<HTMLDivElement, { message: Message }>(func
     <>
       <div ref={ref} className={styles.message}>
         <img src="/images/kokosanka-head.svg" alt="Kokosanka" width="40" height="40" />
-        <p className={styles.bubble}>{answer ? answerText(answer, preferences.simple) : message.text}</p>
+        <p className={styles.bubble}>{answer ? answer.text : message.text}</p>
       </div>
 
       {noted.length > 0 && (
@@ -54,7 +51,7 @@ export const ChatMessage = forwardRef<HTMLDivElement, { message: Message }>(func
         <AnswerResults answer={answer} onChange={(changes) => updateAnswer(message.id, changes)} />
       )}
 
-      {answer && !preferences.simple && hidden.length > 0 && (
+      {answer && hidden.length > 0 && (
         <button
           type="button"
           className={`${buttons.textLink} ${styles.more}`}

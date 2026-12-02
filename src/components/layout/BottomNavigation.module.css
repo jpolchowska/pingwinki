@@ -7,10 +7,6 @@
   box-shadow: 0 -1px 0 var(--line);
 }
 
-.twoTabs {
-  grid-template-columns: repeat(2, 1fr);
-}
-
 .tabs a {
   position: relative;
   display: flex;

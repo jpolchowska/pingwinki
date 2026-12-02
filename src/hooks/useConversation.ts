@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { answerText, type Answer } from '@/lib/answers';
+import type { Answer } from '@/lib/answers';
 import { DEFAULT_PREFERENCES, detectNewNeeds, type Preferences } from '@/lib/preferences';
 import { canUseMicrophone } from '@/lib/speech';
 import { useAssistant } from '@/providers/AssistantProvider';
@@ -96,7 +96,6 @@ export function useConversation() {
             more: shown.slice(3),
             map: map ? shown : undefined,
             plan: plan ? { origin: origin ?? null } : undefined,
-            pick: 0,
             nearby: undefined,
           }
         : {};
@@ -129,7 +128,8 @@ export function useConversation() {
       const asked = noted.length ? { ...current, needs: [...current.needs, ...noted] } : current;
       if (noted.length) updatePreferences({ needs: asked.needs });
 
-      const answer: Answer = { ...(await assistant.askAgent(question, asked)), noted };
+      // The assistant still reads `simple`; the app has only the standard view.
+      const answer: Answer = { ...(await assistant.askAgent(question, { ...asked, simple: false })), noted };
       if (turn !== turnRef.current) return null;
       addMessage({ from: 'bot', text: answer.text, answer });
       setBusy(false);
@@ -202,10 +202,10 @@ export function useConversation() {
     [updateVoice],
   );
 
-  /** "Wyczyść wszystko": forgets the conversation and needs, keeps text size and simple view. */
+  /** "Wyczyść wszystko": forgets the conversation and needs, keeps the text size. */
   const restart = useCallback(() => {
-    const { big, simple } = preferencesRef.current;
-    updatePreferences({ ...DEFAULT_PREFERENCES, big, simple });
+    const { big } = preferencesRef.current;
+    updatePreferences({ ...DEFAULT_PREFERENCES, big });
     setMessages([]);
     setBusy(false);
     turnRef.current += 1;
@@ -224,7 +224,7 @@ export function useConversation() {
       ...voice,
       callActive,
       microphoneAvailable,
-      displayText: voice.answer ? answerText(voice.answer, preferences.simple) : '',
+      displayText: voice.answer?.text ?? '',
       toggleMicrophone,
       updateAnswer: updateVoiceAnswer,
       setScreenVisible: setVoiceScreenVisible,

@@ -126,12 +126,7 @@ function Details({ record, backHref }: { record: AssistantRecord; backHref: stri
 
         {onMap && (
           <section className={styles.map}>
-            <RecordsMap
-              records={[record]}
-              label="Mapa z miejscem wydarzenia"
-              height={220}
-              facilities={!preferences.simple}
-            />
+            <RecordsMap records={[record]} label="Mapa z miejscem wydarzenia" height={220} facilities />
           </section>
         )}
 

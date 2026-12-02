@@ -1,4 +1,4 @@
-# Gdańsk na dziś
+# Gdańsk z Kokosanką
 
 Mobilna aplikacja webowa z asystentką głosową **Kokosanką**. Pomaga znaleźć, co dziś dzieje się w Gdańsku: wydarzenia, miejsca, msze i rzeczy w pobliżu, z informacjami o cenie i dostępności.
 
@@ -16,7 +16,7 @@ Projekt zespołu **Pingwinki** na hackathon Best Coding Marathon V – SmartApp:
 - **Czat i rozmowa głosowa z Kokosanką** (agent ElevenLabs). Kokosanka szuka wydarzeń, mszy, miejsc w pobliżu (kawiarnie, toalety, apteki…), układa plan dnia i sprawdza pogodę.
 - **Lista i mapa wydarzeń** (OpenStreetMap), z filtrem „Za darmo”.
 - **Szczegóły wydarzenia**: cena, dostępność, toalety i ławki w pobliżu, trasa komunikacją miejską w Google Maps.
-- **Dostępność**: duży tekst, tryb prosty (jedna propozycja naraz), potrzeby użytkownika (np. „bez schodów”), przy których aplikacja pokazuje, czego źródło nie potwierdza.
+- **Dostępność**: duże litery (przycisk „Aa”), potrzeby użytkownika (np. „bez schodów”), przy których aplikacja pokazuje, czego źródło nie potwierdza.
 
 Na komputerze aplikacja wyświetla się w ramce telefonu.
 

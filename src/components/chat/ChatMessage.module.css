@@ -8,9 +8,10 @@
   flex: none;
   width: 40px;
   height: 40px;
-  padding-top: 3px;
+  padding-top: 4px;
   border-radius: 50%;
-  background: #fff;
+  /* The sun colour from the big picture, so the white penguin stands out. */
+  background: #fbe3b6;
   object-fit: contain;
   object-position: bottom;
 }

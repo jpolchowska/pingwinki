@@ -1,6 +1,5 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
 import { Icon } from '@/components/ui/Icon';
 import { usePreferences } from '@/providers/PreferencesProvider';
 import { useGoBack } from '@/providers/NavigationProvider';
@@ -16,7 +15,6 @@ export function AppHeader({ title, backHref }: AppHeaderProps) {
     <header className={`${styles.header} ${backHref ? styles.withBack : ''}`}>
       {backHref ? <BackButton fallbackHref={backHref} /> : <h1 tabIndex={-1}>{title}</h1>}
       <TextSizeButton />
-      {!backHref && <SimpleModeSwitch />}
     </header>
   );
 }
@@ -41,34 +39,21 @@ function TextSizeButton() {
       onClick={() => updatePreferences({ big: !preferences.big })}
     >
       <b aria-hidden="true">Aa</b>
-      Duże litery
-    </button>
-  );
-}
-
-function SimpleModeSwitch() {
-  const { preferences, updatePreferences } = usePreferences();
-  const pathname = usePathname();
-  const router = useRouter();
-
-  const toggle = () => {
-    const simple = !preferences.simple;
-    updatePreferences({ simple, big: simple });
-    // Simple mode has no voice tab and no map.
-    if (simple && pathname.startsWith('/voice')) router.push('/');
-    if (simple && pathname.startsWith('/map')) router.push('/events');
-  };
-
-  return (
-    <button
-      type="button"
-      className={styles.modeSwitch}
-      role="switch"
-      aria-checked={preferences.simple}
-      onClick={toggle}
-    >
-      Prostszy widok
-      <i aria-hidden="true" />
+      {/* With big text on, the words are replaced by a left arrow ("back to small letters"),
+          so the name and the button fit in one line. Screen readers still hear "Duże litery" with its state. */}
+      {preferences.big && (
+        <svg className={styles.arrow} viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20 12H5M12 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+      <span className={preferences.big ? 'visually-hidden' : undefined}>Duże litery</span>
     </button>
   );
 }

@@ -25,9 +25,10 @@ export function VoiceScreen() {
       <AppHeader title="Rozmowa" />
 
       <ScreenBody variant="voice">
+        {/* One calm picture: it does not change while the call switches between listening and speaking. */}
         <img
-          className={`${styles.mascot} ${answer ? styles.mascotSmall : ''}`}
-          src={`/images/kokosanka-${getMascotPose()}.svg`}
+          className={styles.mascot}
+          src="/images/kokosanka-talk.svg"
           alt="Kokosanka na gdańskim nabrzeżu"
           width="390"
           height="184"
@@ -78,11 +79,6 @@ export function VoiceScreen() {
     </>
   );
 
-  function getMascotPose() {
-    if (status === 'speaking') return 'talk';
-    if (status === 'listening' || answer) return 'listen';
-    return 'wave';
-  }
 
   function getTitle() {
     if (status === 'thinking') return 'Szukam odpowiedzi';
