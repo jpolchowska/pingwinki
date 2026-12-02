@@ -4,7 +4,7 @@ import placeData from './data/places.json';
 import recreation from './data/recreation.json';
 import { asksAboutWeather, weatherContext } from './weather.js';
 import { recommendationRequest, selectCandidates } from './recommendations.js';
-import { createTools, DISTRICTS, todayInGdansk, nowInGdansk } from './tools.js';
+import { createTools, DISTRICTS, todayInGdansk, nowInGdansk, weatherGreeting } from './tools.js';
 import { asksAboutMass, massEvents, massSearch } from './recurring-masses.js';
 
 const zone = 'Europe/Warsaw';
@@ -134,11 +134,17 @@ const agentTools = createTools({
   events, places, massEvents, shownMasses, onMassHits: registerMasses,
   onShow: (ids, opts) => showListener(ids, opts),
 });
+/** Punkt startu ustawiony przez agenta (ustaw_start) – do przycisku „Wyznacz trasę”. */
+export const agentOrigin = () => agentTools.state.origin;
 const clientTools = Object.fromEntries(Object.entries(agentTools.tools).map(([name, fn]) => [name, async params => {
   toolsBusy++;
   try { return await fn(params ?? {}); } finally { toolsBusy--; }
 }]));
 const dateContext = () => `Dzisiaj jest ${todayInGdansk()}, godzina ${nowInGdansk()} (czas Gdańska).`;
+// Zmienne do pierwszej wiadomości agenta ({{pogoda_powitanie}} w panelu ElevenLabs). Czekamy na pogodę max 2,5 s.
+const greetingVariables = async () => ({
+  pogoda_powitanie: await Promise.race([weatherGreeting(), new Promise(resolve => setTimeout(() => resolve(''), 2500))]),
+});
 
 // ---- Rozmowa głosowa: głos, język i przerywanie ustawione w panelu ElevenLabs ----
 let voice;
@@ -146,9 +152,11 @@ export const voiceActive = () => Boolean(voice);
 export async function startVoice({ onStatus, onMode, onUser, onAgent, onEnd }) {
   if (voice) return voice;
   await navigator.mediaDevices.getUserMedia({ audio: true });
+  const dynamicVariables = await greetingVariables();
   voice = await Conversation.startSession({
     agentId,
     clientTools,
+    dynamicVariables,
     onConnect: () => onStatus?.('connected'),
     onStatusChange: ({ status }) => onStatus?.(status),
     onModeChange: ({ mode }) => onMode?.(mode),
@@ -160,7 +168,7 @@ export async function startVoice({ onStatus, onMode, onUser, onAgent, onEnd }) {
     onDisconnect: () => { voice = undefined; onEnd?.(); },
     onError: () => {},
   });
-  voice.sendContextualUpdate(dateContext() +
+  voice.sendContextualUpdate(`${dateContext()} ${dynamicVariables.pogoda_powitanie ? `Pogoda teraz: ${dynamicVariables.pogoda_powitanie} Szczegóły i prognoza: sprawdz_pogode.` : 'Pogody nie udało się pobrać.'}` +
     ' Pytania o msze i roraty sprawdzaj narzędziem szukaj_wydarzen z kategorią msza lub roraty i datą podaną przez rozmówcę. Podawaj godziny z wyników.');
   return voice;
 }
@@ -173,7 +181,7 @@ const unavailable = { text: 'Nie udało się połączyć z Kokosanką. Spróbuj 
 
 function localAnswer(question, prefs, guard, weather, request) {
   const q = question.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ł', 'l');
-  const lead = 'Agent jest chwilowo niedostępny. Sprawdziłem lokalną bazę. ';
+  const lead = 'Agent jest chwilowo niedostępny. Sprawdziłam lokalną bazę. ';
   if (/spacer/.test(q) && /\b(ps[a-z]*|psem)\b/.test(q)) {
     return { text: 'Nie ma w naszej bazie potwierdzonych spacerów z psem dla osób bez własnego psa.' };
   }
@@ -199,7 +207,7 @@ function localAnswer(question, prefs, guard, weather, request) {
     if (selected.length) return checkSelection({ ids: selected.map(e => e.id) }, {
       ids: new Map(selected.map(e => [e.id, e])), simple: prefs.simple, lead: lead + (guard?.lead ?? ''),
     });
-    return { text: lead + (guard?.lead ?? '') + 'Nie znalazłem wydarzenia, które spełnia wszystkie te warunki.' };
+    return { text: lead + (guard?.lead ?? '') + 'Nie znalazłam wydarzenia, które spełnia wszystkie te warunki.' };
   }
   const knownPlace = allPlaces.find(place => place.name.toLowerCase().split(/\s*\(/)[0].length > 5 &&
     question.toLowerCase().includes(place.name.toLowerCase().split(/\s*\(/)[0]));
@@ -215,14 +223,17 @@ function parseAnswer(message) {
   let ids = [...new Set(marker?.[1].split(',').map(id => id.trim()) ?? [])].filter(id => byId.has(id));
   // Agent korzystał z narzędzia szukaj_wydarzen zamiast znacznika: pokaż wyniki narzędzia.
   if (!ids.length) ids = agentTools.state.lastHits.map(event => event.id).filter(id => byId.has(id));
-  return { text: marker ? message.slice(0, marker.index).trim() : message, ids: ids.slice(0, 3), more: ids.slice(3) };
+  // Miejsca z szukaj_w_poblizu (kawiarnie, toalety…) – nie ma ich w bazie wydarzeń, więc idą osobno na mapę.
+  const near = agentTools.state.lastNearby;
+  const nearby = near.length ? { points: near, origin: agentTools.state.origin } : undefined;
+  return { text: marker ? message.slice(0, marker.index).trim() : message, ids: ids.slice(0, 3), more: ids.slice(3), nearby };
 }
 
 function checkSelection(answer, guard) {
   if (!guard) return answer;
   const ids = [...(answer.ids ?? []), ...(answer.more ?? [])].filter(id => guard.ids.has(id))
     .slice(0, guard.simple ? 1 : 3);
-  if (!ids.length) return { text: guard.lead + 'Nie znalazłem wydarzenia, które spełnia wszystkie te warunki.' };
+  if (!ids.length) return { text: guard.lead + 'Nie znalazłam wydarzenia, które spełnia wszystkie te warunki.' };
   const lines = ids.map(id => {
     const event = guard.ids.get(id);
     const start = new Date(event.startTime);
@@ -286,9 +297,13 @@ export async function askAgent(question, prefs) {
   return new Promise(resolve => {
     pending = { resolve, question, prefs, timer: setTimeout(disconnect, 30000), parts: [] };
     agentTools.state.lastHits = [];
+    agentTools.state.lastNearby = [];
     void (async () => {
       try {
-        const request = recommendationRequest(question, prefs, today);
+        // Pytania o miejsca (restauracja, kawiarnia, toaleta…) idą prosto do Kokosanki (szukaj_w_poblizu),
+        // a nie przez filtr wydarzeń – inaczej „restauracja na wieczór” kończyła się „nie znalazłam wydarzenia”.
+        const placeQuestion = /restaurac|kawiar|(^|[^a-ząćęłńóśźż])kaw[aęy]?(?![a-ząćęłńóśźż])|jedzeni|zje(ść|sc)|obiad|kolacj|śniadani|sniadani|pizz|\bbar\b|toalet|aptek|ławk|lawk|plac zabaw/i.test(question);
+        const request = placeQuestion ? null : recommendationRequest(question, prefs, today);
         const weatherAsked = asksAboutWeather(question);
         const weather = weatherAsked || request
           ? await weatherContext(today) : null;
@@ -321,7 +336,7 @@ export async function askAgent(question, prefs) {
         }
         if (!session) {
           const connection = await Conversation.startSession({
-            agentId, textOnly: true, connectionType: 'websocket', clientTools,
+            agentId, textOnly: true, connectionType: 'websocket', clientTools, dynamicVariables: await greetingVariables(),
             onMessage: ({ role, message }) => {
               if (token !== generation || role !== 'agent' || !message.trim() || !pending ||
                 /^(Dzień dobry! Jestem asystentem Gdańsk na dziś\.|Cześć! Pomogę Ci znaleźć coś ciekawego)/i.test(message)) return;

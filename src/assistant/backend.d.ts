@@ -23,10 +23,39 @@ export interface AssistantRecord {
   sources: [label: string, url: string][];
 }
 
+export interface MapPoint {
+  lat: number;
+  lon: number;
+}
+
+/** A place found by szukaj_w_poblizu in OpenStreetMap. `id` and `href` are its OpenStreetMap page. */
+export interface NearbyPoint extends MapPoint {
+  id: string;
+  title: string;
+  href: string;
+}
+
+export interface NearbyResult {
+  points: NearbyPoint[];
+  origin: MapPoint | null;
+}
+
 export interface AssistantAnswer {
   text: string;
   ids?: string[];
   more?: string[];
+  nearby?: NearbyResult;
+}
+
+/** What the agent's tools ask the screen to show. */
+export interface AgentShowOptions {
+  map?: boolean;
+  /** A day plan: numbered points in plan order. */
+  plan?: boolean;
+  origin?: MapPoint | null;
+  /** A Google Maps link the browser did not let the agent open by itself. */
+  route?: string;
+  nearby?: NearbyPoint[];
 }
 
 export interface AssistantPreferences {
@@ -56,6 +85,6 @@ export function resetAgent(): void;
 export function startVoice(callbacks: VoiceCallbacks): Promise<unknown>;
 export function stopVoice(): Promise<void>;
 export function voiceActive(): boolean;
-export function onAgentShow(
-  listener: (ids: string[], options: { map: boolean }) => void,
-): void;
+export function onAgentShow(listener: (ids: string[], options?: AgentShowOptions) => void): void;
+/** The start point set by the agent (ustaw_start), or null. */
+export function agentOrigin(): MapPoint | null;

@@ -3,3 +3,19 @@
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+.nearby {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 2px 0;
+}
+
+.nearby a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

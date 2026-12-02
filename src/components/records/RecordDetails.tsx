@@ -38,7 +38,7 @@ export function RecordDetails({ id, backHref }: { id: string; backHref: string }
 }
 
 function Details({ record, backHref }: { record: AssistantRecord; backHref: string }) {
-  const { today } = useAssistant();
+  const { assistant, today } = useAssistant();
   const { preferences } = usePreferences();
   const [reading, setReading] = useState(false);
   const [readProblem, setReadProblem] = useState('');
@@ -126,7 +126,12 @@ function Details({ record, backHref }: { record: AssistantRecord; backHref: stri
 
         {onMap && (
           <section className={styles.map}>
-            <RecordsMap records={[record]} label="Mapa z miejscem wydarzenia" height={220} />
+            <RecordsMap
+              records={[record]}
+              label="Mapa z miejscem wydarzenia"
+              height={220}
+              facilities={!preferences.simple}
+            />
           </section>
         )}
 
@@ -174,7 +179,7 @@ function Details({ record, backHref }: { record: AssistantRecord; backHref: stri
         </section>
 
         <div className={styles.buttons}>
-          <a className={buttons.primary} href={transitRouteUrl(record)} target="_blank" rel="noopener noreferrer">
+          <a className={buttons.primary} href={transitRouteUrl(record, assistant?.agentOrigin())} target="_blank" rel="noopener noreferrer">
             Wyznacz trasę
           </a>
           {speechAvailable && (

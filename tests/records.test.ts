@@ -2,7 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { AssistantRecord } from '../src/assistant/backend.js';
 import { DEFAULT_PREFERENCES, NEEDS } from '../src/lib/preferences.ts';
-import { decodeHtml, factsForNeed, filterEvents, formatRecordTime, plural, recordHref } from '../src/lib/records.ts';
+import {
+  decodeHtml,
+  factsForNeed,
+  filterEvents,
+  formatRecordTime,
+  plural,
+  recordHref,
+  transitRouteUrl,
+} from '../src/lib/records.ts';
 
 const event: AssistantRecord = {
   id: 'event-1',
@@ -73,4 +81,13 @@ test('uses Polish plural forms', () => {
 test('builds safe links for IDs with special characters', () => {
   assert.equal(recordHref({ ...event, id: 'trojmiasto:a/b' }), '/events/trojmiasto%3Aa%2Fb');
   assert.equal(recordHref({ ...event, kind: 'place', id: 'place:ecs' }, 'location'), '/places/place%3Aecs/location');
+});
+
+test('route goes to the known position, from the agent start point if set', () => {
+  const placed = { ...event, latitude: 54.35, longitude: 18.65 };
+  const url = new URL(transitRouteUrl(placed, { lat: 54.4, lon: 18.6 }));
+  assert.equal(url.searchParams.get('destination'), '54.35,18.65');
+  assert.equal(url.searchParams.get('origin'), '54.4,18.6');
+  assert.equal(new URL(transitRouteUrl(event)).searchParams.get('destination'), 'Gdańsk');
+  assert.equal(new URL(transitRouteUrl(event)).searchParams.get('origin'), null);
 });

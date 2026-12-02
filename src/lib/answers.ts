@@ -1,6 +1,5 @@
-import type { AssistantAnswer, AssistantRecord } from '../assistant/backend.js';
+import type { AssistantAnswer, MapPoint } from '../assistant/backend.js';
 import type { NeedId } from './preferences.ts';
-import { decodeHtml, formatRecordTime } from './records.ts';
 
 /** An assistant answer plus what the user did with it on screen. */
 export interface Answer extends AssistantAnswer {
@@ -10,6 +9,10 @@ export interface Answer extends AssistantAnswer {
   pick?: number;
   /** Needs detected in the question, e.g. "jestem na wózku". */
   noted?: NeedId[];
+  /** The map shows a day plan: numbered points and the start point. */
+  plan?: { origin: MapPoint | null };
+  /** A Google Maps link to open with a button, when the browser blocked the agent's new tab. */
+  route?: string;
 }
 
 const TRAILING_NOTE = ' Na końcu to, co zaczęło się wcześniej i jeszcze trwa.';
@@ -20,21 +23,4 @@ export function answerText(answer: Answer, simple: boolean): string {
 
 export function answerIds(answer: Answer): string[] {
   return [...(answer.ids ?? []), ...(answer.more ?? [])];
-}
-
-/** Text read aloud by the browser: the answer and, for several results, their titles and times. */
-export function spokenAnswer(
-  answer: Answer,
-  simple: boolean,
-  findRecord: (id: string) => AssistantRecord | undefined,
-  today: string,
-): string {
-  const ids = answer.ids ?? [];
-  if (ids.length < 2) return answerText(answer, simple);
-
-  const titles = ids
-    .slice(0, simple ? 1 : 3)
-    .flatMap((id) => findRecord(id) ?? [])
-    .map((record) => `${decodeHtml(record.title)}, ${formatRecordTime(record, today)}.`);
-  return [answerText(answer, simple), ...titles].join(' ');
 }

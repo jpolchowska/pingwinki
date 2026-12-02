@@ -1,16 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { answerText, spokenAnswer, type Answer } from '@/lib/answers';
+import { answerText, type Answer } from '@/lib/answers';
 import { DEFAULT_PREFERENCES, detectNewNeeds, type Preferences } from '@/lib/preferences';
-import {
-  canSpeak,
-  canUseMicrophone,
-  getSpeechRecognizer,
-  speak,
-  stopSpeaking,
-  type SpeechRecognizer,
-} from '@/lib/speech';
+import { canUseMicrophone } from '@/lib/speech';
 import { useAssistant } from '@/providers/AssistantProvider';
 import { usePreferences } from '@/providers/PreferencesProvider';
 
@@ -25,27 +18,24 @@ export type VoiceStatus = 'idle' | 'thinking' | 'listening' | 'speaking';
 
 interface VoiceState {
   status: VoiceStatus;
-  heard: string;
   said: string;
   answer: Answer | null;
   problem: string;
 }
 
-const IDLE_VOICE: VoiceState = { status: 'idle', heard: '', said: '', answer: null, problem: '' };
-const SILENCE_MS = 2200;
-const IGNORED_ERRORS = ['no-speech', 'aborted'];
-const TEMPORARY_ERRORS = ['network'];
+const IDLE_VOICE: VoiceState = { status: 'idle', said: '', answer: null, problem: '' };
 
-/** Chat and voice share one conversation, like in the previous version of the app. */
+/** Chat and voice share one conversation. Voice is only the call with the team's ElevenLabs agent. */
 export function useConversation() {
-  const { assistant, findRecord, today } = useAssistant();
+  const { assistant, findRecord } = useAssistant();
   const { preferences, updatePreferences } = usePreferences();
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [typing, setTyping] = useState(false);
   const [voice, setVoice] = useState(IDLE_VOICE);
   const [callActive, setCallActive] = useState(false);
-  const [microphoneAvailable, setMicrophoneAvailable] = useState(false);
+  // Assume yes until checked in the browser, so the screen does not flash a warning.
+  const [microphoneAvailable, setMicrophoneAvailable] = useState(true);
 
   // Callbacks outlive a render, so they read the latest values from refs.
   const preferencesRef = useRef<Preferences>(DEFAULT_PREFERENCES);
@@ -53,11 +43,7 @@ export function useConversation() {
   const typingRef = useRef(false);
   const turnRef = useRef(0);
   const nextIdRef = useRef(1);
-  const speechTurnRef = useRef(0);
-  const onVoiceScreenRef = useRef(false);
   const closingRef = useRef<Promise<void> | null>(null);
-  const recognizerRef = useRef<SpeechRecognizer | null>(null);
-  const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     preferencesRef.current = preferences;
@@ -96,21 +82,35 @@ export function useConversation() {
     );
   }, []);
 
-  // Shows results the agent found with its tools during a voice call.
+  // Shows what the agent found with its tools during a voice call: events, a day plan,
+  // places from OpenStreetMap or a route button.
   useEffect(() => {
     if (!assistant) return;
-    assistant.onAgentShow((ids, { map }) => {
-      if (!assistant.voiceActive() || ids.length === 0) return;
+    assistant.onAgentShow((ids, { map, plan, origin, route, nearby } = {}) => {
+      if (!assistant.voiceActive()) return;
       const shown = ids.filter((id) => findRecord(id));
-      updateVoice({
-        answer: {
-          ...(voiceRef.current.answer ?? { text: '' }),
-          ids: shown.slice(0, 3),
-          more: shown.slice(3),
-          map: map ? shown : undefined,
-          pick: 0,
-        },
-      });
+      if (shown.length === 0 && !route && !nearby?.length) return;
+      const found: Partial<Answer> = shown.length
+        ? {
+            ids: shown.slice(0, 3),
+            more: shown.slice(3),
+            map: map ? shown : undefined,
+            plan: plan ? { origin: origin ?? null } : undefined,
+            pick: 0,
+            nearby: undefined,
+          }
+        : {};
+      // Places from OpenStreetMap replace the earlier events on screen.
+      if (nearby?.length) {
+        Object.assign(found, {
+          nearby: { points: nearby, origin: origin ?? null },
+          ids: undefined,
+          more: undefined,
+          map: undefined,
+          plan: undefined,
+        });
+      }
+      updateVoice({ answer: { ...(voiceRef.current.answer ?? { text: '' }), ...found, route } });
     });
   }, [assistant, findRecord, updateVoice]);
 
@@ -138,95 +138,8 @@ export function useConversation() {
     [addMessage, assistant, updatePreferences],
   );
 
-  const silence = useCallback(() => {
-    speechTurnRef.current += 1;
-    stopSpeaking();
-  }, []);
-
-  /** Asks a question from the voice screen and reads the answer with the browser voice. */
-  const askAloud = useCallback(
-    async (question: string) => {
-      if (typingRef.current) return;
-      silence();
-      updateVoice({ ...IDLE_VOICE, status: 'thinking', said: question });
-
-      const answer = await ask(question);
-      if (!answer || !onVoiceScreenRef.current) return;
-      if (!canSpeak()) {
-        updateVoice({ status: 'idle', answer });
-        return;
-      }
-
-      updateVoice({ status: 'speaking', answer });
-      const turn = speechTurnRef.current;
-      const simple = preferencesRef.current.simple;
-      speak(
-        spokenAnswer(answer, simple, findRecord, today),
-        (failed) => {
-          if (turn !== speechTurnRef.current) return;
-          updateVoice({
-            status: 'idle',
-            problem: failed ? 'Nie udało się przeczytać na głos. Odpowiedź masz na ekranie.' : '',
-          });
-        },
-        preferencesRef.current.big,
-      );
-    },
-    [ask, findRecord, silence, today, updateVoice],
-  );
-
-  const startBrowserRecognition = useCallback(() => {
-    const Recognizer = getSpeechRecognizer();
-    if (!Recognizer) return;
-
-    const recognizer = new Recognizer();
-    recognizerRef.current = recognizer;
-    recognizer.lang = 'pl-PL';
-    recognizer.interimResults = true;
-    updateVoice({ ...IDLE_VOICE, status: 'listening' });
-
-    const fail = (error: string) => {
-      clearTimeout(silenceTimerRef.current);
-      const temporary = TEMPORARY_ERRORS.includes(error);
-      if (!temporary) setMicrophoneAvailable(false);
-      updateVoice({
-        status: 'idle',
-        problem: temporary
-          ? 'Mikrofon się nie włączył. Spróbuj jeszcze raz.'
-          : 'Mikrofon tu nie działa. Wybierz pytanie poniżej albo napisz na czacie.',
-      });
-    };
-
-    recognizer.onresult = (event) => {
-      if (voiceRef.current.status !== 'listening') return;
-      const heard = Array.from(event.results, (result) => result[0]?.transcript ?? '')
-        .join(' ')
-        .trim();
-      updateVoice({ heard });
-      clearTimeout(silenceTimerRef.current);
-      if (heard) silenceTimerRef.current = setTimeout(() => recognizer.stop(), SILENCE_MS);
-    };
-    recognizer.onerror = ({ error }) => {
-      if (recognizerRef.current === recognizer && !IGNORED_ERRORS.includes(error)) fail(error);
-    };
-    recognizer.onend = () => {
-      if (recognizerRef.current !== recognizer || voiceRef.current.status !== 'listening') return;
-      clearTimeout(silenceTimerRef.current);
-      const { heard } = voiceRef.current;
-      if (heard) void askAloud(heard);
-      else updateVoice({ status: 'idle', problem: 'Nic nie usłyszałam. Spróbuj jeszcze raz.' });
-    };
-
-    try {
-      recognizer.start();
-    } catch {
-      fail('unavailable');
-    }
-  }, [askAloud, updateVoice]);
-
   const startCall = useCallback(async () => {
     if (!assistant) return;
-    silence();
     updateVoice({ ...IDLE_VOICE, status: 'thinking' });
 
     try {
@@ -255,16 +168,12 @@ export function useConversation() {
       });
       updateVoice(voiceRef.current.status === 'thinking' ? { status: 'listening' } : {});
     } catch {
-      if (getSpeechRecognizer()) {
-        startBrowserRecognition();
-        return;
-      }
       updateVoice({
         status: 'idle',
-        problem: 'Nie udało się połączyć z rozmową głosową. Sprawdź mikrofon albo napisz na czacie.',
+        problem: 'Nie udało się połączyć z Kokosanką. Sprawdź mikrofon i internet albo napisz na czacie.',
       });
     }
-  }, [addMessage, assistant, silence, startBrowserRecognition, updateVoice]);
+  }, [addMessage, assistant, updateVoice]);
 
   const toggleMicrophone = useCallback(() => {
     if (!assistant) return;
@@ -273,41 +182,18 @@ export function useConversation() {
       updateVoice({ status: 'idle' });
       return;
     }
+    if (voiceRef.current.status === 'thinking') return;
+    void startCall();
+  }, [assistant, startCall, updateVoice]);
 
-    switch (voiceRef.current.status) {
-      case 'thinking':
-        return;
-      case 'listening':
-        clearTimeout(silenceTimerRef.current);
-        recognizerRef.current?.stop();
-        return;
-      case 'speaking':
-        silence();
-        updateVoice({ status: 'idle' });
-        return;
-      case 'idle':
-        void startCall();
-    }
-  }, [assistant, silence, startCall, updateVoice]);
-
-  /** The voice screen reports when it is visible. Leaving it ends everything except a live call. */
+  /** The voice screen reports when it is visible. Leaving it clears the screen, but a live call continues. */
   const setVoiceScreenVisible = useCallback(
     (visible: boolean) => {
-      onVoiceScreenRef.current = visible;
       if (visible || assistant?.voiceActive()) return;
-      silence();
-      clearTimeout(silenceTimerRef.current);
-      recognizerRef.current?.abort();
-      recognizerRef.current = null;
       updateVoice(IDLE_VOICE);
     },
-    [assistant, silence, updateVoice],
+    [assistant, updateVoice],
   );
-
-  const stopSpeakingAnswer = useCallback(() => {
-    silence();
-    updateVoice({ status: 'idle' });
-  }, [silence, updateVoice]);
 
   const updateVoiceAnswer = useCallback(
     (changes: Partial<Answer>) => {
@@ -325,9 +211,8 @@ export function useConversation() {
     turnRef.current += 1;
     assistant?.resetAgent();
     closingRef.current = assistant?.stopVoice() ?? null;
-    silence();
     updateVoice(IDLE_VOICE);
-  }, [assistant, silence, updatePreferences, updateVoice]);
+  }, [assistant, updatePreferences, updateVoice]);
 
   return {
     messages,
@@ -340,9 +225,7 @@ export function useConversation() {
       callActive,
       microphoneAvailable,
       displayText: voice.answer ? answerText(voice.answer, preferences.simple) : '',
-      askAloud,
       toggleMicrophone,
-      stopSpeaking: stopSpeakingAnswer,
       updateAnswer: updateVoiceAnswer,
       setScreenVisible: setVoiceScreenVisible,
     },

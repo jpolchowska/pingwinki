@@ -34,7 +34,7 @@ export function RecordLocation({ id, backHref }: { id: string; backHref: string 
           <p className={styles.about}>Położenie na mapie: brak danych.</p>
         )}
         <div className={styles.buttons}>
-          <a className={buttons.primary} href={transitRouteUrl(record)} target="_blank" rel="noopener noreferrer">
+          <a className={buttons.primary} href={transitRouteUrl(record, assistant.agentOrigin())} target="_blank" rel="noopener noreferrer">
             Wyznacz trasę
           </a>
           <Link className={buttons.secondary} href={recordHref(record)}>

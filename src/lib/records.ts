@@ -1,4 +1,4 @@
-import type { AccessibilityRow, AssistantRecord } from '../assistant/backend.js';
+import type { AccessibilityRow, AssistantRecord, MapPoint } from '../assistant/backend.js';
 import type { Need, Preferences } from './preferences.ts';
 
 const ENTITIES: Record<string, string> = {
@@ -51,11 +51,15 @@ export function factsForNeed(record: AssistantRecord, need: Need): Accessibility
   });
 }
 
-export function transitRouteUrl(record: AssistantRecord): string {
+/** Google Maps public transport route: to the place's position (or address), from the agent's start point if known. */
+export function transitRouteUrl(record: AssistantRecord, origin?: MapPoint | null): string {
   const url = new URL('https://www.google.com/maps/dir/');
   url.searchParams.set('api', '1');
   url.searchParams.set('travelmode', 'transit');
-  url.searchParams.set('destination', decodeHtml(record.map));
+  const { latitude: lat, longitude: lon } = record;
+  const known = typeof lat === 'number' && typeof lon === 'number' && Number.isFinite(lat) && Number.isFinite(lon);
+  url.searchParams.set('destination', known ? `${lat},${lon}` : decodeHtml(record.map));
+  if (origin) url.searchParams.set('origin', `${origin.lat},${origin.lon}`);
   return url.href;
 }
 
