@@ -1134,6 +1134,48 @@
       "sourceUrl": "https://www.fatimska.net.pl/",
       "accessibilitySourceUrl": null,
       "fetchedAt": "2026-12-02T00:00:00+00:00"
+    },
+    {
+      "id": "place:plenum",
+      "name": "PLENUM (Stocznia Gdańska)",
+      "description": "Industrialna przestrzeń kreatywna, kawiarnia/cowork oraz miejsce koncertów, targów, wystaw i imprez (ok. 3000 m²). Strefa dzienna zazwyczaj pn–nd ok. 9:00/10:00–18:00/19:00; w dni wydarzeń wieczornych dłużej.",
+      "category": "kultura",
+      "address": "ul. Elektryków 4, 80-864 Gdańsk",
+      "latitude": 54.3626,
+      "longitude": 18.6512,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://www.plenumspace.com/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-02T06:29:25+00:00"
+    },
+    {
+      "id": "place:kotka-cafe",
+      "name": "Kotka Cafe (Kocia Kawiarnia Gdańsk)",
+      "description": "Kocia kawiarnia we Wrzeszczu (dawny lokal w Oliwie przy ul. Polanki zamknięty na stałe). Czynne pn–nd 11:00–19:00. Rezerwacje stolików telefonicznie w godz. otwarcia: +48 733 905 199 / 574 453 504 (obowiązuje regulamin i zasady wizyt z dziećmi).",
+      "category": "kawiarnia",
+      "address": "ul. Ludwika Waryńskiego 26/27, 80-433 Gdańsk Wrzeszcz",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://kotkacafe.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-02T06:29:25+00:00"
     }
   ]
 }
