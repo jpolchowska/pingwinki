@@ -4,7 +4,8 @@ import placeData from './data/places.json';
 import recreation from './data/recreation.json';
 import { asksAboutWeather, weatherContext } from './weather.js';
 import { recommendationRequest, selectCandidates } from './recommendations.js';
-import { createTools, todayInGdansk, nowInGdansk } from './tools.js';
+import { createTools, DISTRICTS, todayInGdansk, nowInGdansk } from './tools.js';
+import { asksAboutMass, massEvents, massSearch } from './recurring-masses.js';
 
 const zone = 'Europe/Warsaw';
 const day = new Intl.DateTimeFormat('sv-SE', { timeZone: zone });
@@ -94,6 +95,16 @@ function normalize(record, kind) {
 
 export const records = [...events.map(record => normalize(record, 'event')), ...allPlaces.map(record => normalize(record, 'place'))];
 const byId = new Map(records.map(record => [record.id, record]));
+const shownMasses = new Map();
+function registerMasses(events) {
+  for (const event of events) {
+    if (shownMasses.has(event.id)) continue;
+    shownMasses.set(event.id, event);
+    const record = normalize(event, 'event');
+    byId.set(record.id, record);
+    records.push(record);
+  }
+}
 const preferences = {
   toilet: 'dostosowana toaleta', stairs: 'wejście bez schodów', seats: 'miejsce do siedzenia',
   wheelchair: 'dostęp dla wózka', quiet: 'mało hałasu i tłumu', sign: 'napisy lub język migowy', kids: 'oferta dla dzieci',
@@ -119,7 +130,10 @@ let generation = 0;
 let showListener = () => {};
 export const onAgentShow = fn => { showListener = fn; };
 let toolsBusy = 0;
-const agentTools = createTools({ events, places, onShow: (ids, opts) => showListener(ids, opts) });
+const agentTools = createTools({
+  events, places, massEvents, shownMasses, onMassHits: registerMasses,
+  onShow: (ids, opts) => showListener(ids, opts),
+});
 const clientTools = Object.fromEntries(Object.entries(agentTools.tools).map(([name, fn]) => [name, async params => {
   toolsBusy++;
   try { return await fn(params ?? {}); } finally { toolsBusy--; }
@@ -146,7 +160,8 @@ export async function startVoice({ onStatus, onMode, onUser, onAgent, onEnd }) {
     onDisconnect: () => { voice = undefined; onEnd?.(); },
     onError: () => {},
   });
-  voice.sendContextualUpdate(dateContext());
+  voice.sendContextualUpdate(dateContext() +
+    ' Pytania o msze i roraty sprawdzaj narzędziem szukaj_wydarzen z kategorią msza lub roraty i datą podaną przez rozmówcę. Podawaj godziny z wyników.');
   return voice;
 }
 export async function stopVoice() {
@@ -213,10 +228,32 @@ function checkSelection(answer, guard) {
     const start = new Date(event.startTime);
     const time = dateOnly(event) ? 'godzina do sprawdzenia' : 'godz. ' + clock.format(start);
     const price = event.pricePLN == null ? 'Cena: brak danych' : event.pricePLN === 0 ? 'Za darmo' : money.format(event.pricePLN);
-    const venue = [event.venue, event.address].filter(Boolean).join(', ');
+    const venue = [event.churchId ? null : event.venue, event.address].filter(Boolean).join(', ');
     return [event.title, displayDay.format(start) + ', ' + time, venue, price].filter(Boolean).join(' · ');
   });
   return { text: guard.lead + lines.join('\n\n'), ids };
+}
+
+function answerAboutMass(question, prefs) {
+  const date = todayInGdansk();
+  const request = recommendationRequest(question, prefs, date);
+  const search = massSearch(question, date, request.date, Object.keys(DISTRICTS));
+  const matches = massEvents(search.from, search.through).filter(event => {
+    const localHour = Number(event.startTime.slice(11, 13));
+    return (!search.churchIds || search.churchIds.has(event.churchId)) &&
+      (!search.roraty || event.title.startsWith('Roraty')) &&
+      (!search.evening || localHour >= 18) && (!search.morning || localHour < 12);
+  });
+  const candidates = selectCandidates(request, matches, places, eventDay, clock, dateOnly) ?? matches;
+  const limit = prefs.simple ? 1 : 3;
+  const selected = search.churchIds?.size === 1 ? candidates.slice(0, limit) :
+    candidates.filter((event, index) => candidates.findIndex(other => other.churchId === event.churchId) === index).slice(0, limit);
+  if (!selected.length) return { text: 'W bazie nie ma potwierdzonej mszy, która spełnia te warunki. Sprawdź bieżące ogłoszenia parafii.' };
+  registerMasses(selected);
+  return checkSelection({ ids: selected.map(e => e.id) }, {
+    ids: new Map(selected.map(e => [e.id, e])), simple: prefs.simple,
+    lead: 'Według potwierdzonego rozkładu parafii:\n\n',
+  });
 }
 
 function finish(answer) {
@@ -244,6 +281,7 @@ export function resetAgent() {
 
 export async function askAgent(question, prefs) {
   if (pending) return { text: 'Poczekaj chwilę na odpowiedź na poprzednie pytanie.' };
+  if (asksAboutMass(question)) return answerAboutMass(question, prefs);
   const token = generation;
   return new Promise(resolve => {
     pending = { resolve, question, prefs, timer: setTimeout(disconnect, 30000), parts: [] };

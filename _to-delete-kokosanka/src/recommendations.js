@@ -1,3 +1,5 @@
+import { asksAboutMass } from './recurring-masses.js';
+
 const monthNames = 'stycznia lutego marca kwietnia maja czerwca lipca sierpnia wrzesnia pazdziernika listopada grudnia'.split(' ');
 const accessFields = { stairs: 'stepFreeEntrance', wheelchair: 'wheelchair', toilet: 'accessibleToilet', lift: 'elevator', audio: 'audioDescription' };
 
@@ -10,7 +12,8 @@ function dayAfter(date) {
 export function recommendationRequest(question, prefs, today) {
   const q = question.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ł', 'l');
   const requested = /polec|propon|szukam|chce|chcial|pokaz|znajdz|co (jest|sie dzieje|moge|mozna|robic)|jakie .*wydarz|jakie imprez|gdzie (moge|mozna|pojsc|isc)/.test(q);
-  if (!requested) return null;
+  const mass = asksAboutMass(question);
+  if (!requested && !mass) return null;
   const namedDay = q.match(new RegExp(`\\b(\\d{1,2})\\s+(${monthNames.join('|')})(?:\\s+(20\\d{2}))?\\b`));
   const date = q.match(/\b20\d{2}-\d{2}-\d{2}\b/)?.[0] ??
     (namedDay ? `${namedDay[3] ?? today.slice(0, 4)}-${String(monthNames.indexOf(namedDay[2]) + 1).padStart(2, '0')}-${namedDay[1].padStart(2, '0')}` :
@@ -27,10 +30,12 @@ export function recommendationRequest(question, prefs, today) {
   if (/audiodeskrypc/.test(q)) needs.add('audio');
   const before = prefs.until === 'late' ? null : Number(prefs.until);
   const hour = q.match(/\b(?:okolo|o)\s+(\d{1,2})(?::\d{2})?(?:\s+lub\s+(\d{1,2}))?\b/);
+  const exactTime = mass ? q.match(/\bo\s+(\d{1,2}):(\d{2})\b/) : null;
   const from = q.match(/\b(?:po|od)\s+(\d{1,2})(?::(\d{2}))?\b/);
   return {
     date, maxPrice, needs: [...needs], before,
     around: hour ? [Number(hour[1]), Number(hour[2] ?? hour[1])] : null,
+    exactMinutes: exactTime ? Number(exactTime[1]) * 60 + Number(exactTime[2]) : null,
     from: from ? Number(from[1]) * 60 + Number(from[2] ?? 0) : null,
     ramp: /podjazd|ramp[aeąęy]/.test(q),
     indoor: /pod dachem|w budynku|przy deszczu|(?:bo|jesli|gdy) pada/.test(q),
@@ -47,6 +52,7 @@ export function selectCandidates(request, events, places, eventDay, clock, dateO
     if (request.before !== null || request.around || request.from !== null) {
       if (dateOnly(event)) return false;
       const [hour, minute] = clock.format(new Date(event.startTime)).split(':').map(Number);
+      if (request.exactMinutes != null && hour * 60 + minute !== request.exactMinutes) return false;
       if (request.before !== null && hour >= request.before) return false;
       if (request.around && (hour < request.around[0] || hour > request.around[1])) return false;
       if (request.from !== null && hour * 60 + minute < request.from) return false;
