@@ -39,7 +39,7 @@ test('reads all facts from an event page', () => {
   assert.deepEqual(event.where, {
     placeIds: ['nck-ratusz-staromiejski'],
     room: 'Sala Mieszczańska',
-    rawText: 'NCK - Ratusz Staromiejski, Sala Mieszczańska',
+    rawText: 'NCK – Ratusz Staromiejski, Sala Mieszczańska',
   });
   assert.equal(event.price.type, 'free');
   assert.equal(event.accessibility.inductionLoop, 'yes');
@@ -80,7 +80,9 @@ test('categorises by NCK tags first, then by fixed title words', () => {
   assert.equal(categorize('bešeda | koncert z dźwiękami jedzenia', ['Bałtyk']), 'music');
   assert.equal(categorize('Finał Festiwalu Filmowego', []), 'film');
   assert.equal(categorize('Jarmarki świąteczne | wykład z cyklu', ['Dziedzictwo kulturowe']), 'talks');
-  assert.equal(categorize('Gala Wolontariatu', []), 'other');
+  assert.equal(categorize('Gala Wolontariatu', []), 'community');
+  assert.equal(categorize('Spotkanie noworoczne', ['Koncerty']), 'music');
+  assert.equal(categorize('Bez pasujących słów', []), 'other');
 });
 
 test('never stores the staff name from "Dostępność:" or contact data', () => {

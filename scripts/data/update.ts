@@ -14,11 +14,18 @@ import {
 } from '../../src/lib/data/schema.ts';
 import { toCsv } from './lib/csv.ts';
 import { addDays, lastDayOfMonth, todayInGdansk } from './lib/dates.ts';
+import { writeAppData } from './export-app.ts';
+import { mergeDuplicates } from './lib/dedupe.ts';
+import { gak } from './sources/gak.ts';
+import { gdansk } from './sources/gdansk.ts';
+import { ikm } from './sources/ikm.ts';
 import { nck } from './sources/nck.ts';
 import type { Collector, Rejection } from './sources/types.ts';
+import { wbpg } from './sources/wbpg.ts';
 
 const DATA_DIR = join(import.meta.dirname, '..', '..', 'data');
-const COLLECTORS: Collector[] = [nck];
+/** Order matters for duplicates: the first source keeps its facts, later ones add their link. */
+const COLLECTORS: Collector[] = [nck, gak, ikm, wbpg, gdansk];
 
 async function main() {
   const today = todayInGdansk();
@@ -39,7 +46,8 @@ async function main() {
     if (!sources.some((source) => source.id === collector.sourceId)) {
       throw new Error(`Source "${collector.sourceId}" is missing in data/sources.json`);
     }
-    const earlier = previous?.events.filter((event) => event.sources[0]?.sourceId === collector.sourceId) ?? [];
+    // Earlier events of this source; merged duplicates keep their first source's ID as a prefix.
+    const earlier = previous?.events.filter((event) => event.id.startsWith(`${collector.sourceId}-`)) ?? [];
     const lastSuccess = previous?.sources.find((s) => s.sourceId === collector.sourceId)?.lastSuccessAt ?? null;
     console.log(`[${collector.sourceId}] downloading…`);
 
@@ -63,7 +71,7 @@ async function main() {
     }
   }
 
-  const kept = events.flatMap((event) => keepWithin(event, today, until) ?? []).sort(byFirstDate);
+  const kept = mergeDuplicates(events.flatMap((event) => keepWithin(event, today, until) ?? [])).sort(byFirstDate);
   const file = eventsFileSchema.parse({ month, updatedAt: now, sources: status, events: kept });
 
   await mkdir(join(DATA_DIR, 'events'), { recursive: true });
@@ -72,6 +80,11 @@ async function main() {
   await writeExports(month, file.events, places, rejected, today, until);
 
   console.log(`Saved ${file.events.length} events to data/events/${month}.json (${today} – ${until}).`);
+
+  const app = await writeAppData(eventsPath);
+  console.log(
+    `App data: ${app.appEvents} records in src/assistant/data. Skipped: ${app.skippedPeriodOnly} with only a date range, ${app.skippedCancelled} cancelled.`,
+  );
   if (status.some((s) => s.error)) process.exitCode = 1;
 }
 
@@ -222,13 +235,19 @@ async function writeExports(
       free: sessions.filter(({ event }) => event.price.type === 'free').length,
       evening_from_18: sessions.filter(({ session }) => session.startTime && session.startTime >= '18:00').length,
       family: sessions.filter(({ event }) => event.category === 'family').length,
-      indoor: sessions.filter(({ event }) => event.where.placeIds.every((id) => placesById.get(id)?.indoor === true)).length,
+      // Only places we verified count: an unlinked place has no indoor information.
+      indoor: sessions.filter(
+        ({ event }) =>
+          event.where.placeIds.length > 0 &&
+          event.where.placeIds.every((id) => placesById.get(id)?.indoor === true),
+      ).length,
+      not_on_map: sessions.filter(({ event }) => event.where.placeIds.length === 0).length,
       ongoing_without_hours: ongoing.length,
     });
   }
   await writeFile(
     join(exportsDir, 'coverage.csv'),
-    toCsv(['date', 'weekday', 'sessions', 'with_start_time', 'free', 'evening_from_18', 'family', 'indoor', 'ongoing_without_hours'], coverage),
+    toCsv(['date', 'weekday', 'sessions', 'with_start_time', 'free', 'evening_from_18', 'family', 'indoor', 'not_on_map', 'ongoing_without_hours'], coverage),
   );
 }
 

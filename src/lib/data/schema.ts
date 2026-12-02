@@ -153,8 +153,11 @@ export const eventSchema = z
       rawText: z.string().min(1),
     }),
     where: z.strictObject({
-      /** Several IDs = the source does not say which place hosts which session. */
-      placeIds: z.array(z.string()).min(1),
+      /**
+       * Places from data/places. Several IDs = the source does not say which place hosts which session.
+       * Empty = a place we have not verified yet: only rawText is known, so there are no coordinates.
+       */
+      placeIds: z.array(z.string()),
       room: z.string().nullable(),
       rawText: z.string().min(1),
     }),

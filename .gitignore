@@ -17,3 +17,6 @@ __pycache__/
 
 # System files
 .DS_Store
+
+# Editor settings (may contain local paths)
+.vscode/

@@ -23,6 +23,7 @@ const MONTH = `(${Object.keys(MONTHS).join('|')})`;
 const DAY = '(\\d{1,2})';
 const YEAR = '(\\d{4})';
 const DOTTED = '(\\d{1,2})\\.(\\d{1,2})';
+const WEEKDAYS = '(?:poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela)';
 
 /** Today's date in Gdańsk, as YYYY-MM-DD. */
 export function todayInGdansk(now = new Date()): string {
@@ -64,8 +65,15 @@ type Dates = { kind: 'days'; dates: string[] } | { kind: 'range'; from: string; 
  * Anything that does not match a known pattern is reported, never guessed.
  */
 export function parseWhen(raw: string): ParsedWhen {
-  const text = cleanText(raw).replace(/\s*r\.(?=\s|,|$)/g, '');
-  const [datePart = '', timePart] = text.split(/,?\s*godz\.?\s*/i);
+  // "5 grudnia 2026 r." and "1, 8 i 15 grudnia 2026 (wtorki)": the year mark and notes in brackets
+  // carry no date information.
+  // "sobota 19 września 2026" and "piątek, sobota 13-14 listopada": weekday names add nothing.
+  const text = cleanText(raw)
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s*r\.(?=\s|,|$)/g, '')
+    .replace(new RegExp(`^(?:${WEEKDAYS},?\\s+)+`, 'i'), '');
+  // "8 października 2026 o godz. 17:00" and "8.10.2026, godz. 17:00"
+  const [datePart = '', timePart] = text.split(/,?\s*(?:o\s+)?godz\.?\s*/i);
   const dates = parseDates(datePart.replace(/[.,;]$/, '').trim());
   if (!dates) return { ok: false, reason: `Unrecognised date: "${raw}"` };
 
@@ -161,8 +169,17 @@ function parseTimes(text: string): { slots: Slot[]; warning?: string } | null {
     }
     return { slots: [{ startTime: start, endTime: end }] };
   }
+  // 17:30-18:30 oraz 19:00-20:00 (two separate time slots)
+  if ((m = t.match(new RegExp(`^${clock} ?- ?${clock}(?:,| i| oraz) ${clock} ?- ?${clock}$`)))) {
+    const slots = [
+      [toTime(m[1]!, m[2]!), toTime(m[3]!, m[4]!)],
+      [toTime(m[5]!, m[6]!), toTime(m[7]!, m[8]!)],
+    ];
+    if (slots.some(([start, end]) => !start || !end || end <= start)) return null;
+    return { slots: slots.map(([startTime, endTime]) => ({ startTime: startTime!, endTime: endTime! })) };
+  }
   // 18:00 i 20:00 (two separate starts)
-  if ((m = t.match(new RegExp(`^${clock}(?:,| i) ${clock}$`)))) {
+  if ((m = t.match(new RegExp(`^${clock}(?:,| i| oraz) ${clock}$`)))) {
     const first = toTime(m[1]!, m[2]!);
     const second = toTime(m[3]!, m[4]!);
     if (!first || !second) return null;

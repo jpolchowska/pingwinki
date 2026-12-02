@@ -1,16 +1,11 @@
 import * as cheerio from 'cheerio';
-import {
-  emptyAccessibility,
-  type EventCategory,
-  type GdanskEvent,
-  type Place,
-} from '../../../src/lib/data/schema.ts';
-import { addDays, isoDate, parseWhen } from '../lib/dates.ts';
+import type { EventCategory, Place } from '../../../src/lib/data/schema.ts';
+import { categoryFromTitle } from '../lib/categories.ts';
+import { addDays, isoDate } from '../lib/dates.ts';
+import { buildEvent, type BuildResult } from '../lib/event.ts';
 import { fetchText } from '../lib/http.ts';
-import { matchPlaces } from '../lib/places.ts';
-import { parsePrice } from '../lib/price.ts';
-import { cleanText, removeContactData } from '../lib/text.ts';
-import type { Collector, Rejection } from './types.ts';
+import { cleanText, normalizeSpaces } from '../lib/text.ts';
+import { ResultList, type Collector } from './types.ts';
 
 const BASE_URL = 'https://nck.org.pl';
 const CALENDAR_URL = `${BASE_URL}/pl/kalendarium`;
@@ -33,22 +28,9 @@ const CATEGORY_BY_TAG: [tag: string, category: EventCategory][] = [
   ['Edukacja', 'education'],
 ];
 
-/** Used only when no tag matches: fixed words in the title. The first match wins. */
-const CATEGORY_BY_TITLE: [pattern: RegExp, category: EventCategory][] = [
-  [/koncert/i, 'music'],
-  [/wystaw/i, 'exhibitions'],
-  [/warsztat/i, 'workshops'],
-  [/film/i, 'film'],
-  [/festiwal/i, 'festivals'],
-  [/wykład|panel|spotkani|seminari|debat|rozmow/i, 'talks'],
-];
-
+/** NCK tags first; when none matches, the shared fixed title words. */
 export function categorize(title: string, tags: string[]): EventCategory {
-  return (
-    CATEGORY_BY_TAG.find(([tag]) => tags.includes(tag))?.[1] ??
-    CATEGORY_BY_TITLE.find(([pattern]) => pattern.test(title))?.[1] ??
-    'other'
-  );
+  return CATEGORY_BY_TAG.find(([tag]) => tags.includes(tag))?.[1] ?? categoryFromTitle(title);
 }
 
 const LABELS = [
@@ -81,31 +63,13 @@ export const nck: Collector = {
     const cards = await readCalendar(today);
     // Cards without a readable date are opened too: the event page decides.
     const relevant = cards.filter((card) => !card.to || card.to >= today);
-    const events: GdanskEvent[] = [];
-    const rejected: Rejection[] = [];
+    const results = new ResultList('nck');
 
     for (const card of relevant) {
       const html = await fetchText(card.url);
-      const result = parseEventPage(html, card.url, places, new Date().toISOString());
-      if (!result.ok) {
-        rejected.push({ sourceId: 'nck', url: card.url, ...result.rejection });
-        continue;
-      }
-      if (result.warning) {
-        rejected.push({
-          sourceId: 'nck',
-          url: card.url,
-          level: 'warning',
-          title: result.event.title,
-          reason: result.warning,
-          whenText: result.event.when.rawText,
-          placeText: result.event.where.rawText,
-        });
-      }
-      events.push(result.event);
+      results.add(card.url, parseEventPage(html, card.url, places, new Date().toISOString()));
     }
-
-    return { events, rejected, checked: relevant.length };
+    return results.result();
   },
 };
 
@@ -153,63 +117,34 @@ export function parseCardDate(raw: string): { from: string | null; to: string | 
   return { from: null, to: null };
 }
 
-type PageResult =
-  | { ok: true; event: GdanskEvent; warning?: string }
-  | { ok: false; rejection: Omit<Rejection, 'sourceId' | 'url'> };
-
-export function parseEventPage(html: string, url: string, places: Place[], fetchedAt: string): PageResult {
+export function parseEventPage(html: string, url: string, places: Place[], fetchedAt: string): BuildResult {
   const $ = cheerio.load(html);
-  const title = cleanText($('h1 .field--name-title').first().text() || $('h1').first().text());
   const tags = $('.c-event--full__tags li')
     .toArray()
-    .map((tag) => cleanText($(tag).text()))
+    .map((tag) => normalizeSpaces($(tag).text()))
     .filter(Boolean);
+  const title = normalizeSpaces($('h1 .field--name-title').first().text() || $('h1').first().text());
   const fields = readFields($, $('.c-event--full__desc .field--name-body').first());
-  const reject = (reason: string) => ({
-    ok: false as const,
-    rejection: {
-      level: 'rejected' as const,
+
+  return buildEvent(
+    {
+      sourceId: 'nck',
+      sourceEventId: url.match(/\/wydarzenie\/(\d+)\//)?.[1] ?? '',
+      url,
       title,
-      reason,
-      whenText: fields.Termin ?? null,
-      placeText: fields.place ?? null,
+      tags,
+      category: categorize(title, tags),
+      whenText: fields.Termin,
+      placeText: fields.place,
+      priceText: fields['Wstęp'] ?? fields.Bilety,
+      priceTags: { free: tags.includes('wydarzenia bezpłatne'), paid: tags.includes('wydarzenia płatne') },
+      registrationText: fields.Zapisy,
+      audience: fields['Dla kogo'],
+      accessibilityText: fields.Udogodnienia,
     },
-  });
-
-  const id = url.match(/\/wydarzenie\/(\d+)\//)?.[1];
-  if (!id || !title) return reject('Missing event ID or title');
-  if (!fields.Termin) return reject('No "Termin:" on the page');
-  if (!fields.place) return reject('No "Miejsce wydarzenia:" on the page');
-
-  const when = parseWhen(fields.Termin);
-  if (!when.ok) return reject(when.reason);
-
-  const where = matchPlaces(fields.place, places);
-  if (!where.ok) return reject(where.reason);
-
-  const priceText = fields['Wstęp'] ?? fields.Bilety ?? null;
-  const price = parsePrice(priceText, {
-    free: tags.includes('wydarzenia bezpłatne'),
-    paid: tags.includes('wydarzenia płatne'),
-  });
-  const registrationText = [fields.Zapisy, priceText].find((text) => text && /zapis|rejestrac/i.test(text));
-  const cancelled = /odwołan/i.test([title, fields.Termin, priceText].join(' '));
-
-  const event: GdanskEvent = {
-    id: `nck-${id}`,
-    title,
-    category: categorize(title, tags),
-    tags,
-    when: { sessions: when.sessions, period: when.period, rawText: fields.Termin },
-    where: { placeIds: where.placeIds, room: where.room, rawText: fields.place },
-    price: { ...price, rawText: price.rawText && removeContactData(price.rawText) },
-    registration: registrationText ? { required: true, rawText: removeContactData(registrationText) } : null,
-    audience: fields['Dla kogo'] ? removeContactData(fields['Dla kogo']) : null,
-    accessibility: readAccessibility(fields.Udogodnienia),
-    status: cancelled ? 'cancelled' : 'unknown',
-    sources: [{ sourceId: 'nck', url, fetchedAt }],
-  };
-  return { ok: true, event, ...(when.warning ? { warning: when.warning } : {}) };
+    places,
+    fetchedAt,
+  );
 }
 
 type Fields = Partial<Record<string, string>> & { place?: string };
@@ -234,7 +169,7 @@ function readFields($: cheerio.CheerioAPI, body: ReturnType<cheerio.CheerioAPI>)
   const text = block
     .flatMap((paragraph) => {
       $(paragraph).find('br').replaceWith('\n');
-      return $(paragraph).text().split('\n').map(cleanText);
+      return $(paragraph).text().split('\n').map(normalizeSpaces);
     })
     .filter(Boolean)
     .join('\n');
@@ -244,24 +179,11 @@ function readFields($: cheerio.CheerioAPI, body: ReturnType<cheerio.CheerioAPI>)
     const label = match[1]!;
     const end = matches[index + 1]?.index ?? text.length;
     const lines = text.slice(match.index! + match[0].length, end).split('\n');
-    const value = cleanText(lines.find((line) => line.trim()) ?? '').replace(/[,;]$/, '');
+    const value = normalizeSpaces(lines.find((line) => line.trim()) ?? '').replace(/[,;]$/, '');
     // "Dostępność:" on NCK pages names a staff member, so it is personal data and never stored.
     if (label === 'Dostępność' || !value || fields[label]) return;
     fields[label] = value;
   });
   fields.place = fields['Miejsce wydarzenia'] ?? fields.Miejsce;
   return fields;
-}
-
-function readAccessibility(rawText: string | undefined): GdanskEvent['accessibility'] {
-  const accessibility = { ...emptyAccessibility(), rawText: rawText ? removeContactData(rawText) : null };
-  if (!rawText) return accessibility;
-
-  const text = rawText.toLowerCase();
-  if (/pętl\p{L}* indukcyjn/u.test(text)) accessibility.inductionLoop = 'yes';
-  if (/(?<!\p{L})pjm(?!\p{L})|język\p{L}* migow/u.test(text)) accessibility.signLanguage = 'yes';
-  if (/(?<!\p{L})parter(?!\p{L})/u.test(text)) accessibility.groundFloor = 'yes';
-  if (/audiodeskrypc/u.test(text)) accessibility.audioDescription = 'yes';
-  if (/słuchawk\p{L}* wyciszając/u.test(text)) accessibility.quietSupport = 'yes';
-  return accessibility;
 }

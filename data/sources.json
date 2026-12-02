@@ -12,6 +12,54 @@
     }
   },
   {
+    "id": "gak",
+    "name": "Gdański Archipelag Kultury",
+    "url": "https://gak.gda.pl/kalendarz-wydarzen/",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": "https://gak.gda.pl/regulaminy/",
+      "note": "The regulations page covers taking part in events, not reusing content. robots.txt allows everything. Data is read from the public WordPress API. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "gdansk",
+    "name": "Miasto Gdańsk – gdansk.pl",
+    "url": "https://www.gdansk.pl/wydarzenia",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": null,
+      "note": "No reuse rules found; the guessed rules pages returned 404. robots.txt does not block event pages. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "ikm",
+    "name": "Instytut Kultury Miejskiej",
+    "url": "https://ikm.gda.pl/kalendarium/",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": "https://ikm.gda.pl/regulamin-kunszt-wodny/",
+      "note": "The regulations page covers visiting the venue, not reusing content. robots.txt allows everything. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "wbpg",
+    "name": "Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku",
+    "url": "https://wbpg.org.pl/nadchodzace-wydarzenia/",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": "https://wbpg.org.pl/regulaminy-2/",
+      "note": "The listed regulations cover library services, not reusing content. robots.txt allows everything. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "osm",
     "name": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/copyright",
