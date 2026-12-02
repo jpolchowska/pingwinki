@@ -9,8 +9,9 @@ forecastUrl.search = new URLSearchParams({
   forecast_days: '7',
 });
 
-export function asksAboutWeather(question) {
-  return /pogod|prognoz|temperatur|stopni|opad|deszcz|pada|śnieg|wiatr|mróz|słonecz|paras[oó]l/i.test(question);
+export function asksAboutWeather(question, language) {
+  return /pogod|prognoz|temperatur|stopni|opad|deszcz|pada|śnieg|wiatr|mróz|słonecz|paras[oó]l/i.test(question) ||
+    (language === 'en' && /\b(weather|forecast|rain(?:ing)?|snow(?:ing)?|windy|umbrella|sunny)\b/i.test(question));
 }
 
 let cached;
