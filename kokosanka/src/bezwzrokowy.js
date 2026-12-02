@@ -1,7 +1,7 @@
 import { askAgent, records, resetAgent, today } from './backend.js';
 import { copy, preferredLanguage, saveLanguage } from './bezwzrokowy-jezyk.js';
 import { connectLiveVoice } from './bezwzrokowy-na-zywo.js';
-import { modeKey, savedMode } from './tryb.js';
+import { changeMode, focusModeHeading } from './tryb.js';
 import { kokosankaIdentity, kokosankaOpening, kokosankaProgress } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
 import placeData from './data/places.json';
@@ -372,6 +372,7 @@ function renderLanguage() {
 }
 
 renderLanguage();
+focusModeHeading(document.querySelector('h1'));
 languageSelect.addEventListener('change', () => {
   const wasLive = Boolean(live);
   stopLive();
@@ -399,15 +400,11 @@ languageSelect.addEventListener('change', () => {
   status(message.join(' '));
 });
 
-mode.value = savedMode() ?? 'bezwzrokowy';
+mode.value = 'bezwzrokowy';
 get('settings').addEventListener('submit', event => {
   event.preventDefault();
-  try {
-    localStorage.setItem(modeKey, mode.value);
-    get('settings-status').textContent = words.modeSaved;
-  } catch {
-    status(words.modeNotSaved, 'error');
-  }
+  const saved = changeMode(mode.value, 'bezwzrokowy');
+  get('settings-status').textContent = saved ? words.modeSaved : words.modeNotSaved;
 });
 window.addEventListener('pagehide', () => {
   stopLive();
