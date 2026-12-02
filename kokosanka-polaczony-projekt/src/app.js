@@ -25,16 +25,17 @@ const AREAS = {
 };
 const EVENTS = records.filter(record => record.kind === 'event');
 const DESTINATIONS = records.filter(record => record.kind === 'place');
-for (const record of records) {
-  if (!Number.isFinite(record.latitude) || !Number.isFinite(record.longitude)) continue;
+function indexMapPoint(record) {
+  if (!record || record.spot || !Number.isFinite(record.latitude) || !Number.isFinite(record.longitude)) return;
   const local = Object.entries(OSM.local).find(([, frame]) => {
     const [west, east, south, north] = frame.bounds;
     return record.longitude >= west && record.longitude <= east && record.latitude >= south && record.latitude <= north;
   });
-  if (!local) continue;
+  if (!local) return;
   record.spot = record.id;
   PLACES[record.spot] = {area: local[0], lat: record.latitude, lon: record.longitude};
 }
+records.forEach(indexMapPoint);
 
 const plain = text => text.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9: ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const minutes = time => { const [h, m] = time.split(':').map(Number); return h * 60 + m; };
@@ -272,7 +273,11 @@ const eventRow = id => {
   const e = byId(id);
   return `<li><button type="button" class="event" data-event="${e.id}"><span class="time">${timeLabel(e)}</span><span class="body"><strong>${e.title}</strong><span class="where">${e.place}</span><span class="${e.price === 'free' ? 'free' : 'where'}">${priceLabel(e)}</span>${careLine(e)}</span>${icon('next', 18)}</button></li>`;
 };
-const areaOf = id => PLACES[byId(id)?.spot]?.area;
+const areaOf = id => {
+  const record = byId(id);
+  indexMapPoint(record);
+  return PLACES[record?.spot]?.area;
+};
 const project = (frame, spot) => {
   const [west, east, south, north] = frame.bounds, [width, height] = frame.size;
   return [(PLACES[spot].lon - west) / (east - west) * width, (north - PLACES[spot].lat) / (north - south) * height];

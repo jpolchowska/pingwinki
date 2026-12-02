@@ -1,5 +1,6 @@
 // Narzędzia klienta dla agenta ElevenLabs (te same nazwy i parametry co w panelu agenta).
-// Agent nie zna wydarzeń sam z siebie: wszystko dostaje z tych funkcji, które przeszukują events.json.
+// Agent dostaje wyniki z katalogu wydarzeń i z rozkładów cyklicznych.
+import { isMassCategory } from './recurring-masses.js';
 
 const zone = 'Europe/Warsaw';
 const dayFmt = new Intl.DateTimeFormat('sv-SE', { timeZone: zone });
@@ -32,7 +33,7 @@ const directions = (destination, origin) => {
 };
 
 // Dzielnice Gdańska (współrzędne z OpenStreetMap / Photon) – działa od razu, bez internetu.
-const DISTRICTS = {
+export const DISTRICTS = {
   'aniolki': [54.3665, 18.6291], 'bretowo': [54.3741, 18.5677], 'brzezno': [54.4073, 18.6373],
   'chelm': [54.338, 18.6187], 'jasien': [54.3401, 18.56], 'kokoszki': [54.3548, 18.4912],
   'krakowiec': [54.3604, 18.7357], 'letnica': [54.3896, 18.6518], 'matarnia': [54.3763, 18.5084],
@@ -94,9 +95,12 @@ const openTab = url => {
  * @param {(ids: string[], opts: {map: boolean}) => void} deps.onShow  pokazuje wyniki w aplikacji
  * @param {(origin: {lat:number, lon:number}, name: string) => void} [deps.onOrigin]
  */
-export function createTools({ events, places, onShow, onOrigin }) {
+export function createTools({ events, places, onShow, onOrigin, massEvents, shownMasses, onMassHits }) {
   const state = { origin: null, originName: '', lastHits: [] };
-  const byId = id => events.find(e => e.id === String(id).trim());
+  const byId = id => {
+    const key = String(id).trim();
+    return shownMasses?.get(key) ?? events.find(e => e.id === key);
+  };
   const pointOf = e => {
     const venue = places.get(e.venueId);
     const lat = e.latitude ?? venue?.latitude, lon = e.longitude ?? venue?.longitude;
@@ -145,12 +149,14 @@ export function createTools({ events, places, onShow, onOrigin }) {
       const to = addDays(from, Math.max(1, Math.min(14, Number(p.dni) || 1)) - 1);
       const budget = p.budzet_max === '' || p.budzet_max == null ? null : Number(p.budzet_max);
       const cats = String(p.kategorie ?? '').split(',').map(fold).map(s => s.trim()).filter(Boolean);
+      const massCategories = cats.filter(isMassCategory);
+      const datePool = massCategories.length ? [...events, ...(massEvents?.(from, to) ?? [])] : events;
       const fromMin = p.od_godziny ? minutes(p.od_godziny) : null;
       const toMin = p.do_godziny ? minutes(p.do_godziny) : null;
       const nowMin = minutes(nowInGdansk());
       let unknownPrice = 0;
 
-      let hits = events.filter(e => {
+      let hits = datePool.filter(e => {
         if (!e.startTime) return false;
         const first = dayOf(e.startTime), last = e.endTime ? dayOf(e.endTime) : first;
         if (first > to || last < from) return false;
@@ -162,7 +168,10 @@ export function createTools({ events, places, onShow, onOrigin }) {
           if (toMin != null && startMin > toMin) return false;
         }
         if (p.tylko_pod_dachem === true || p.tylko_pod_dachem === 'true') { if (e.indoor !== true) return false; }
-        if (cats.length && !cats.some(c => fold(e.category).includes(c) || fold(e.title).includes(c))) return false;
+        if (cats.length && !cats.some(c => {
+          if (e.churchId) return isMassCategory(c) && (!c.startsWith('rorat') || fold(e.title).startsWith('roraty'));
+          return fold(e.category).includes(c) || fold(e.title).includes(c);
+        })) return false;
         if (budget != null && !Number.isNaN(budget)) {
           if (e.pricePLN == null) { unknownPrice++; return false; }
           if (e.pricePLN > budget) return false;
@@ -177,6 +186,7 @@ export function createTools({ events, places, onShow, onOrigin }) {
           : a.e.startTime.localeCompare(b.e.startTime))
         .slice(0, 5).map(x => x.e);
       state.lastHits = hits;
+      onMassHits?.(hits.filter(e => e.churchId));
       onShow?.(hits.map(e => e.id), { map: false });
 
       if (!hits.length) {
