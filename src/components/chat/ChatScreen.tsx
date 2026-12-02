@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNavigation } from '@/components/layout/BottomNavigation';
 import { ScreenBody } from '@/components/layout/ScreenBody';
@@ -11,6 +11,7 @@ import { useAssistant } from '@/providers/AssistantProvider';
 import { useConversation } from '@/providers/ConversationProvider';
 import { ChatComposer } from './ChatComposer';
 import { ChatMessage } from './ChatMessage';
+import messageStyles from './ChatMessage.module.css';
 import styles from './ChatScreen.module.css';
 
 const STARTERS = [
@@ -22,10 +23,26 @@ const STARTERS = [
 const SCROLL_OFFSET = 70;
 
 export function ChatScreen() {
-  const { setupProblem } = useAssistant();
+  const { setupProblem, assistant } = useAssistant();
   const { messages, typing, sendMessage } = useConversation();
   const bodyRef = useRef<HTMLElement>(null);
   const lastAnswerRef = useRef<HTMLDivElement>(null);
+  // Kokosanka „pisze pierwsza”: powitanie z pogodą widać od razu, zanim ktoś cokolwiek napisze.
+  const [greeting, setGreeting] = useState('');
+
+  useEffect(() => {
+    if (!assistant) return;
+    let cancelled = false;
+    assistant
+      .chatGreeting()
+      .then((text) => {
+        if (!cancelled) setGreeting(text);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [assistant]);
 
   // Show the start of a new answer, or the bottom while waiting for one.
   useEffect(() => {
@@ -52,6 +69,12 @@ export function ChatScreen() {
 
         {messages.length > 0 ? (
           <div className={styles.log} role="log" aria-label="Rozmowa z Kokosanką">
+            {greeting && (
+              <div className={messageStyles.message}>
+                <img src="/images/kokosanka-head.svg" alt="Kokosanka" width="40" height="40" />
+                <p className={messageStyles.bubble}>{greeting}</p>
+              </div>
+            )}
             {messages.map((message) => (
               <ChatMessage
                 key={message.id}
@@ -81,6 +104,14 @@ export function ChatScreen() {
               />
               <h2>Na co masz dziś ochotę?</h2>
             </div>
+            {greeting && (
+              <div className={messageStyles.message}>
+                <img src="/images/kokosanka-head.svg" alt="Kokosanka" width="40" height="40" />
+                <p className={messageStyles.bubble} role="status">
+                  {greeting}
+                </p>
+              </div>
+            )}
             <div className={styles.starters}>
               {STARTERS.map(({ label, question }) => (
                 <button key={label} type="button" onClick={() => void sendMessage(question)}>

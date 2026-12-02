@@ -45,6 +45,8 @@ export interface AssistantAnswer {
   ids?: string[];
   more?: string[];
   nearby?: NearbyResult;
+  /** Google Maps route from prowadz_do / prowadz_do_miejsca – shown as a button under the answer. */
+  route?: string;
 }
 
 /** What the agent's tools ask the screen to show. */
@@ -88,3 +90,4 @@ export function voiceActive(): boolean;
 export function onAgentShow(listener: (ids: string[], options?: AgentShowOptions) => void): void;
 /** The start point set by the agent (ustaw_start), or null. */
 export function agentOrigin(): MapPoint | null;
+export function chatGreeting(): Promise<string>;

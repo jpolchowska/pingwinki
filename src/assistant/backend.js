@@ -142,6 +142,11 @@ const clientTools = Object.fromEntries(Object.entries(agentTools.tools).map(([na
 }]));
 const dateContext = () => `Dzisiaj jest ${todayInGdansk()}, godzina ${nowInGdansk()} (czas Gdańska).`;
 // Zmienne do pierwszej wiadomości agenta ({{pogoda_powitanie}} w panelu ElevenLabs). Czekamy na pogodę max 2,5 s.
+/** Powitanie pokazywane w czacie od razu po wejściu (Kokosanka „pisze pierwsza”), z aktualną pogodą. */
+export async function chatGreeting() {
+  const { pogoda_powitanie: weather } = await greetingVariables();
+  return `Cześć! ${weather ? `${weather} ` : ''}Ułożę Ci plan na dziś. Skąd ruszasz i w jakich godzinach masz czas?`;
+}
 const greetingVariables = async () => ({
   pogoda_powitanie: await Promise.race([weatherGreeting(), new Promise(resolve => setTimeout(() => resolve(''), 2500))]),
 });
@@ -226,14 +231,18 @@ function parseAnswer(message) {
   // Miejsca z szukaj_w_poblizu (kawiarnie, toalety…) – nie ma ich w bazie wydarzeń, więc idą osobno na mapę.
   const near = agentTools.state.lastNearby;
   const nearby = near.length ? { points: near, origin: agentTools.state.origin } : undefined;
-  return { text: marker ? message.slice(0, marker.index).trim() : message, ids: ids.slice(0, 3), more: ids.slice(3), nearby };
+  // Trasa z prowadz_do / prowadz_do_miejsca – w czacie pokazujemy przycisk „Otwórz trasę w Google Maps”.
+  const route = agentTools.state.lastRoute ?? undefined;
+  return { text: marker ? message.slice(0, marker.index).trim() : message, ids: ids.slice(0, 3), more: ids.slice(3), nearby, route };
 }
 
 function checkSelection(answer, guard) {
   if (!guard) return answer;
   const ids = [...(answer.ids ?? []), ...(answer.more ?? [])].filter(id => guard.ids.has(id))
     .slice(0, guard.simple ? 1 : 3);
-  if (!ids.length) return { text: guard.lead + 'Nie znalazłam wydarzenia, które spełnia wszystkie te warunki.' };
+  // Kokosanka nie poleciła wydarzenia z listy filtra (np. pytanie o kalendarz, pogodę, restaurację)?
+  // Zostawiamy JEJ odpowiedź – wcześniej kod nadpisywał ją tekstem „Nie znalazłam wydarzenia…”.
+  if (!ids.length) return { ...answer, ids: [], more: [] };
   const lines = ids.map(id => {
     const event = guard.ids.get(id);
     const start = new Date(event.startTime);
@@ -298,12 +307,15 @@ export async function askAgent(question, prefs) {
     pending = { resolve, question, prefs, timer: setTimeout(disconnect, 30000), parts: [] };
     agentTools.state.lastHits = [];
     agentTools.state.lastNearby = [];
+    agentTools.state.lastRoute = null;
     void (async () => {
       try {
         // Pytania o miejsca (restauracja, kawiarnia, toaleta…) idą prosto do Kokosanki (szukaj_w_poblizu),
         // a nie przez filtr wydarzeń – inaczej „restauracja na wieczór” kończyła się „nie znalazłam wydarzenia”.
         const placeQuestion = /restaurac|kawiar|(^|[^a-ząćęłńóśźż])kaw[aęy]?(?![a-ząćęłńóśźż])|jedzeni|zje(ść|sc)|obiad|kolacj|śniadani|sniadani|pizz|\bbar\b|toalet|aptek|ławk|lawk|plac zabaw/i.test(question);
-        const request = placeQuestion ? null : recommendationRequest(question, prefs, today);
+        // Mapa, trasa, plan dnia i nawiązania do poprzedniej odpowiedzi („te”, „tam”) – też prosto do Kokosanki.
+        const followUp = /map[aęie]|poprowad|tras[aęy]|dojech|dojazd|dojad|plan|zaplanuj|ułóż|uloz|mam czas|mam wolne|wolne od|(^|\s)(te|tych|tam|to|ten|tę|tą|tamte\w*)(\s|$|[?.!,])/i.test(question);
+        const request = placeQuestion || followUp ? null : recommendationRequest(question, prefs, today);
         const weatherAsked = asksAboutWeather(question);
         const weather = weatherAsked || request
           ? await weatherContext(today) : null;
@@ -328,18 +340,24 @@ export async function askAgent(question, prefs) {
               ids: new Map(candidates.map(event => [event.id, event])), simple: prefs.simple,
               lead: rain ? 'Prognoza zapowiada opady, więc sprawdzam propozycje pod dachem. ' : '',
             };
-            if (!candidates.length) {
-              finish({ ids: [] });
-              return;
-            }
+            // Nic nie pasuje do filtra? Nie odpowiadamy za Kokosankę „nie znalazłam” – pytanie idzie do niej
+            // (ma narzędzia: szukaj_wydarzen z dni = 7, plan dnia, miejsca w pobliżu).
+            if (!candidates.length) pending.guard = undefined;
           }
         }
         if (!session) {
+          // Czat łączy się dopiero przy pierwszym pytaniu, więc powitanie agenta przychodzi PO pytaniu.
+          // Pomijamy je (na ekranie jest już powitanie z chatGreeting), żeby nie zastąpiło odpowiedzi.
+          let greeted = false;
           const connection = await Conversation.startSession({
             agentId, textOnly: true, connectionType: 'websocket', clientTools, dynamicVariables: await greetingVariables(),
             onMessage: ({ role, message }) => {
-              if (token !== generation || role !== 'agent' || !message.trim() || !pending ||
-                /^(Dzień dobry! Jestem asystentem Gdańsk na dziś\.|Cześć! Pomogę Ci znaleźć coś ciekawego)/i.test(message)) return;
+              if (token !== generation || role !== 'agent' || !message.trim() || !pending) return;
+              if (!greeted) {
+                greeted = true;
+                // bez \b: JavaScript nie uznaje „ć” za literę, więc /cześć\b/ nigdy nie pasowało do „Cześć!”
+                if (/^(cześć|czesc|dzień dobry|dzien dobry|hej|witaj)(?![a-ząćęłńóśźż])/i.test(message.trim())) return;
+              }
               // Agent może najpierw powiedzieć „sprawdzam…”, wywołać narzędzie i dopiero potem odpowiedzieć.
               // Zbieramy wypowiedzi i kończymy, gdy agent ucichnie, a żadne narzędzie nie pracuje.
               const request = pending;
