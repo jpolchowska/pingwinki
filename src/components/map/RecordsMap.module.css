@@ -11,6 +11,48 @@
   margin: 8px 2px 0;
 }
 
+.nearbyList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 2px 0;
+}
+
+.nearbyList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.nearbyName {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nearbyName span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.source {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nearbyList .go {
+  flex: none;
+  width: auto;
+  min-height: 44px;
+  padding-inline: 18px;
+}
+
 .nearby a {
   display: inline-flex;
   align-items: center;

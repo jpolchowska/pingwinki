@@ -63,6 +63,25 @@ export function transitRouteUrl(record: AssistantRecord, origin?: MapPoint | nul
   return url.href;
 }
 
+/** Google Maps public transport route to any point on the map (e.g. a café from OpenStreetMap). */
+export function pointRouteUrl(point: MapPoint, origin?: MapPoint | null): string {
+  const url = new URL('https://www.google.com/maps/dir/');
+  url.searchParams.set('api', '1');
+  url.searchParams.set('travelmode', 'transit');
+  url.searchParams.set('destination', `${point.lat},${point.lon}`);
+  if (origin) url.searchParams.set('origin', `${origin.lat},${origin.lon}`);
+  return url.href;
+}
+
+/** Straight-line distance, e.g. „350 m” or „1,2 km”. */
+export function distanceLabel(a: MapPoint, b: MapPoint): string {
+  const r = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
+    Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
+  const km = 12742 * Math.asin(Math.sqrt(h));
+  return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1).replace('.', ',')} km`;
+}
+
 export function recordHref(record: AssistantRecord, view: 'details' | 'location' = 'details') {
   const base = `/${record.kind === 'event' ? 'events' : 'places'}/${encodeURIComponent(record.id)}`;
   return view === 'location' ? `${base}/location` : base;

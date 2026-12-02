@@ -152,6 +152,27 @@ const NEARBY_KINDS = [
   { key: 'park', q: 'park', words: ['park', 'spacer', 'ogrod', 'zielen', 'las', 'walk'], filter: '["leisure"~"^(park|garden)$"]["name"]' },
 ];
 
+// Konkretne miejsce po nazwie (uczelnia, dworzec, park naukowy…) – nazwa i adres z OpenStreetMap.
+async function findPlace(name) {
+  if (!String(name).trim()) return null;
+  const url = new URL('https://nominatim.openstreetmap.org/search');
+  Object.entries({
+    format: 'jsonv2', q: `${name}, Gdańsk`, limit: '1', addressdetails: '1', countrycodes: 'pl',
+    viewbox: '18.40,54.45,18.95,54.27', bounded: '1',
+  }).forEach(([k, v]) => url.searchParams.set(k, v));
+  const res = await fetch(url, { headers: { 'Accept-Language': 'pl' }, signal: AbortSignal.timeout(6000) });
+  if (!res.ok) return null;
+  const [hit] = await res.json();
+  if (!hit) return null;
+  const a = hit.address ?? {};
+  return {
+    name: hit.name || name,
+    address: [[a.road, a.house_number].filter(Boolean).join(' '), a.suburb ?? a.quarter ?? a.city_district].filter(Boolean).join(', '),
+    lat: Number(hit.lat), lon: Number(hit.lon),
+    link: `https://www.openstreetmap.org/${hit.osm_type}/${hit.osm_id}`,
+  };
+}
+
 // Główne źródło: Nominatim (OpenStreetMap). Szybkie, podaje godziny otwarcia i dostęp dla wózka.
 async function nominatimNearby(kind, { lat, lon }, radius) {
   const dLat = radius / 111320, dLon = radius / (111320 * Math.cos(lat * Math.PI / 180));
@@ -206,7 +227,7 @@ const openTab = url => {
  * @param {(origin: {lat:number, lon:number}, name: string) => void} [deps.onOrigin]
  */
 export function createTools({ events, places, onShow, onOrigin, massEvents, shownMasses, onMassHits }) {
-  const state = { origin: null, originName: '', lastHits: [], lastNearby: [] };
+  const state = { origin: null, originName: '', lastHits: [], lastNearby: [], lastRoute: null };
   const byId = id => {
     const key = String(id).trim();
     return shownMasses?.get(key) ?? events.find(e => e.id === key);
@@ -457,6 +478,7 @@ export function createTools({ events, places, onShow, onOrigin, massEvents, show
       const url = directions(dest, state.origin);
       const opened = openTab(url);
       // Gdy przeglądarka zablokuje okno, na ekranie pojawia się duży przycisk „Otwórz trasę” (kliknięcie zawsze działa).
+      if (!opened) state.lastRoute = url; // czat: przycisk „Otwórz trasę” pod odpowiedzią
       onShow?.([e.id], { map: true, route: opened ? undefined : url });
       return opened
         ? `Otworzono nawigację Google Maps (komunikacja miejska) do: ${e.venue ?? e.title}. Szczegóły trasy użytkownik widzi w Google Maps – nie podawaj ich z pamięci.`
@@ -464,12 +486,17 @@ export function createTools({ events, places, onShow, onOrigin, massEvents, show
     },
 
     prowadz_do_miejsca: async ({ miejsce = '' } = {}) => {
-      const url = directions(`${miejsce}, Gdańsk`, state.origin);
+      // Najpierw szukamy miejsca w OpenStreetMap: adres podajemy tylko ze źródła, nigdy z pamięci modelu.
+      const place = await findPlace(miejsce).catch(() => null);
+      const url = directions(place ? { lat: place.lat, lon: place.lon } : `${miejsce}, Gdańsk`, state.origin);
       const opened = openTab(url);
-      onShow?.([], { route: opened ? undefined : url });
-      return opened
-        ? `Otworzono nawigację Google Maps do: ${miejsce}. Szczegóły trasy użytkownik widzi w Google Maps – nie podawaj ich z pamięci.`
-        : 'Przeglądarka nie pozwoliła otworzyć okna sama. Na ekranie jest teraz duży przycisk „Otwórz trasę w Google Maps” – powiedz, żeby go nacisnął.';
+      state.lastRoute = url;
+      // Przycisk zawsze: w czacie przeglądarka zwykle blokuje samodzielne otwieranie okien.
+      onShow?.([], { route: url });
+      const where = place
+        ? `Miejsce według OpenStreetMap: ${place.name}${place.address ? `, ${place.address}` : ''} (źródło: ${place.link}). Podaj tylko ten adres – jeśli brak ulicy, powiedz, że źródło jej nie podaje.`
+        : `Nie znalazłam „${miejsce}” w OpenStreetMap. NIE podawaj adresu z pamięci – trasa w Google Maps szuka tylko po nazwie.`;
+      return `${where} ${opened ? 'Otworzono nawigację Google Maps (komunikacja miejska).' : 'Przeglądarka nie otworzyła okna sama.'} Na ekranie jest przycisk „Otwórz trasę w Google Maps”. Szczegółów trasy (linie, przystanki, czas) nie podawaj z pamięci.`;
     },
 
     szukaj_w_poblizu: async (p = {}) => {
