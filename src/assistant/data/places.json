@@ -1176,6 +1176,48 @@
       "sourceUrl": "https://kotkacafe.pl/",
       "accessibilitySourceUrl": null,
       "fetchedAt": "2026-12-02T06:29:25+00:00"
+    },
+    {
+      "id": "place:mechaniczna-pomarancza",
+      "name": "Mechaniczna Pomarańcza",
+      "description": "Klub i pub muzyczny we Wrzeszczu. Godziny otwarcia: wt–śr 18:00–00:00, czw–sb 18:00–02:00; poniedziałki i niedziele zamknięte.",
+      "category": "imprezy",
+      "address": "ul. Do Studzienki 61, 80-227 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "http://www.mechanicznapomarancza.com/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-02T07:04:15+00:00"
+    },
+    {
+      "id": "place:jumpcity-gdansk",
+      "name": "Park Trampolin JUMPCITY Gdańsk",
+      "description": "Park trampolin vis-à-vis Uniwersytetu Gdańskiego. Godziny otwarcia: pn–pt 12:00–20:00, sb–nd 10:00–20:00 (wejścia o pełnych godzinach). Ceny (1h): online pn–pt 43 zł, sb–nd 49 zł (w kasie 49/54 zł); skarpetki antypoślizgowe 10 zł; rodzic z dzieckiem do 7 lat na jednym bilecie. Tel. 58 380 80 88.",
+      "category": "sport",
+      "address": "al. Grunwaldzka 355, 80-309 Gdańsk",
+      "latitude": null,
+      "longitude": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://gdansk.jumpcity.pl/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-02T07:04:15+00:00"
     }
   ]
 }
