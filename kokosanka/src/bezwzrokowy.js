@@ -1,6 +1,7 @@
 import { askAgent, records, resetAgent, today } from './backend.js';
 import { connectLiveVoice } from './bezwzrokowy-na-zywo.js';
 import { modeKey, savedMode } from './tryb.js';
+import { kokosankaIdentity } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
 import placeData from './data/places.json';
 import recreation from './data/recreation.json';
@@ -97,7 +98,8 @@ function liveContext() {
     }
   }
   return [
-    'Nazwa aplikacji to Kokosanka. Jesteś Kokosanką, asystentką do planowania czasu w Gdańsku. Mów naturalnie po polsku, spokojnie i krótkimi zdaniami. Zwracaj się bezpośrednio do rozmówcy. Odczytuj datę, godzinę, adres i cenę. Unikaj technicznych etykiet, odsyłania do ekranu i czytania adresów URL. Korzystaj wyłącznie z poniższych danych o wydarzeniach i miejscach. Wydarzenia z date=null traktuj jako informacje bez potwierdzonego terminu. Plan B pod dachem może zawierać tylko pozycje z indoor=true. Przy brakach powiedz „brak danych”.',
+    kokosankaIdentity,
+    'Nazwa aplikacji to Kokosanka. Pomagasz planować czas w Gdańsku. Mów naturalnie, spokojnie i krótkimi zdaniami. Zwracaj się bezpośrednio do rozmówcy. Odczytuj datę, godzinę, adres i cenę. Unikaj technicznych etykiet, odsyłania do ekranu i czytania adresów URL. Korzystaj wyłącznie z poniższych danych o wydarzeniach i miejscach. Wydarzenia z date=null traktuj jako informacje bez potwierdzonego terminu. Plan B pod dachem może zawierać tylko pozycje z indoor=true. W razie braku danych powiedz to w języku rozmówcy.',
     JSON.stringify({ today, preferences: sharedPreferences(), events, places }),
   ].join('\n');
 }
