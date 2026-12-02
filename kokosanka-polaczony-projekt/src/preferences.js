@@ -3,7 +3,9 @@ const key = 'gdansk-app';
 export function readPreferences() {
   try {
     const value = JSON.parse(localStorage.getItem(key));
-    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+    delete value.simple;
+    return value;
   } catch {
     return {};
   }

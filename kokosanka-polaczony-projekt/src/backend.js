@@ -246,9 +246,9 @@ function localAnswer(question, prefs, guard, weather, request, language) {
           (event.category === 'kosciol' && !/msz|kosciol/.test(q)))) return false;
       if (music && !partyEvents.some(entry => entry.id === event.id)) return false;
       return !evening || (!dateOnly(event) && Number(clock.format(new Date(event.startTime)).slice(0, 2)) >= 18);
-    }).sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)).slice(0, prefs.simple ? 1 : 3);
+    }).sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)).slice(0, 3);
     if (selected.length) return checkSelection({ ids: selected.map(e => e.id) }, {
-      ids: new Map(selected.map(e => [e.id, e])), simple: prefs.simple, lead: lead + (guard?.lead ?? ''),
+      ids: new Map(selected.map(e => [e.id, e])), lead: lead + (guard?.lead ?? ''),
     });
     return { text: lead + (guard?.lead ?? '') + 'Nie znalazłem wydarzenia, które spełnia wszystkie te warunki.' };
   }
@@ -273,7 +273,7 @@ function checkSelection(answer, guard) {
   if (!guard) return answer;
   const english = guard.language === 'en';
   const ids = [...(answer.ids ?? []), ...(answer.more ?? [])].filter(id => guard.ids.has(id))
-    .slice(0, guard.simple ? 1 : 3);
+    .slice(0, 3);
   if (!ids.length) return { text: guard.lead + (english
     ? 'I could not find an event that meets all these requirements.'
     : 'Nie znalazłem wydarzenia, które spełnia wszystkie te warunki.') };
@@ -309,7 +309,7 @@ function answerAboutMass(question, prefs, language) {
       (!search.evening || localHour >= 18) && (!search.morning || localHour < 12);
   });
   const candidates = selectCandidates(request, matches, places, eventDay, clock, dateOnly) ?? matches;
-  const limit = prefs.simple ? 1 : 3;
+  const limit = 3;
   const selected = search.churchIds?.size === 1 ? candidates.slice(0, limit) :
     candidates.filter((event, index) => candidates.findIndex(other => other.churchId === event.churchId) === index).slice(0, limit);
   if (!selected.length) return { text: language === 'en'
@@ -317,7 +317,7 @@ function answerAboutMass(question, prefs, language) {
     : 'W bazie nie ma potwierdzonej mszy, która spełnia te warunki. Sprawdź bieżące ogłoszenia parafii.' };
   registerMasses(selected);
   return checkSelection({ ids: selected.map(e => e.id) }, {
-    ids: new Map(selected.map(e => [e.id, e])), simple: prefs.simple, language,
+    ids: new Map(selected.map(e => [e.id, e])), language,
     lead: language === 'en' ? 'According to the confirmed parish schedule:\n\n' : 'Według potwierdzonego rozkładu parafii:\n\n',
   });
 }
@@ -384,7 +384,7 @@ export async function askAgent(question, prefs, language = 'pl') {
           const candidates = selectCandidates(request, events, places, eventDay, clock, dateOnly);
           if (candidates) {
             pending.guard = {
-              ids: new Map(candidates.map(event => [event.id, event])), simple: prefs.simple, language,
+              ids: new Map(candidates.map(event => [event.id, event])), language,
               lead: !rain ? '' : language === 'en'
                 ? 'Rain is forecast, so I looked for indoor activities. '
                 : 'Prognoza zapowiada opady, więc sprawdzam propozycje pod dachem. ',
@@ -434,7 +434,7 @@ export async function askAgent(question, prefs, language = 'pl') {
             context,
           ].join('\n'));
         }
-        session.sendContextualUpdate(`Preferencje na tę odpowiedź: ${prefs.simple ? 'tryb prosty, jedna propozycja lub krótki plan' : 'widok podstawowy'}, ${prefs.free ? 'tylko bezpłatne' : 'bez filtra ceny'}, ${prefs.until === 'late' ? 'bez limitu godziny' : 'do godziny ' + prefs.until + ':00'}. Potrzeby: ${prefs.needs.map(id => preferences[id]).filter(Boolean).join(', ') || 'brak'}.`);
+        session.sendContextualUpdate(`Preferencje na tę odpowiedź: ${prefs.free ? 'tylko bezpłatne' : 'bez filtra ceny'}, ${prefs.until === 'late' ? 'bez limitu godziny' : 'do godziny ' + prefs.until + ':00'}. Potrzeby: ${prefs.needs.map(id => preferences[id]).filter(Boolean).join(', ') || 'brak'}.`);
         const parties = partyContext(question);
         if (parties) session.sendContextualUpdate(parties);
         if (weatherAsked && weather?.context) session.sendContextualUpdate(weather.context);

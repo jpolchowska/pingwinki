@@ -64,7 +64,6 @@ function readable(value) {
 function sharedPreferences() {
   const settings = readPreferences();
   return {
-    simple: settings.simple === true,
     free: settings?.free === true,
     until: typeof settings?.until === 'string' ? settings.until : 'late',
     needs: Array.isArray(settings?.needs) ? settings.needs : [],

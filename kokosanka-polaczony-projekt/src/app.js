@@ -100,7 +100,7 @@ const notice = text => {
 const answerFor = async (text, noted) => ({...await askAgent(text, prefs), noted});
 const GAPS = {wheelchair: 'wjeździe wózkiem', lift: 'windzie', audio: 'audiodeskrypcji', toilet: 'toalecie', surface: 'nawierzchni', stairs: 'schodach i windach', seats: 'miejscach do siedzenia', sign: 'języku migowym i napisach', quiet: 'tłumie i hałasie'};
 const SUGGESTIONS = [['Za darmo', 'Co jest za darmo?'], ['Po 18:00', 'Coś po 18:00'], ['Dla dzieci', 'Coś dla dzieci']];
-const fresh = () => ({view: 'czat', until: 'late', free: false, needs: [], big: false, simple: false});
+const fresh = () => ({view: 'czat', until: 'late', free: false, needs: [], big: false});
 const save = () => savePreferences(prefs);
 let prefs = {...fresh(), ...readPreferences()};
 prefs.needs = Array.isArray(prefs.needs) ? prefs.needs.filter(id => NEEDS.some(n => n.id === id)) : [];
@@ -167,7 +167,7 @@ const voiceRender = () => { if (route === 'glos') { render(); app.querySelector(
 onAgentShow((ids, {map}) => {
   if (!voiceActive() || !ids.length) return;
   const shown = ids.filter(byId);
-  talk.answer = {...(talk.answer || {text: ''}), ids: shown.slice(0, 3), more: shown.slice(3), map: map ? shown : undefined, pick: 0};
+  talk.answer = {...(talk.answer || {text: ''}), ids: shown.slice(0, 3), more: shown.slice(3), map: map ? shown : undefined};
   voiceRender();
 });
 async function converse() {
@@ -238,7 +238,7 @@ function deafen(reason) {
   talk = {...talk, state: 'idle', problem: passing ? 'Mikrofon się nie włączył. Spróbuj jeszcze raz.' : 'Mikrofon tu nie działa. Wybierz pytanie poniżej albo napisz na czacie.'};
   if (route === 'glos') render();
 }
-const spoken = answer => [spokenText(answer), ...(answer.ids && answer.ids.length > 1 ? answer.ids.slice(0, prefs.simple ? 1 : 3).map(id => { const e = byId(id); return `${e.title}, ${timeLabel(e)}.`; }) : [])].join(' ');
+const spoken = answer => [answer.text, ...(answer.ids && answer.ids.length > 1 ? answer.ids.slice(0, 3).map(id => { const e = byId(id); return `${e.title}, ${timeLabel(e)}.`; }) : [])].join(' ');
 async function answerAloud(text) {
   if (typing) return;
   const turn = ++chatTurn;
@@ -317,19 +317,7 @@ const localView = (area, ids, {tools} = {}) => {
 };
 const answerMap = ids => { const mapped = ids.filter(areaOf); return mapped.length && new Set(mapped.map(areaOf)).size === 1 ? localView(areaOf(mapped[0]), mapped) : mapView(mapped); };
 const route_to = e => `https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(e.map)}`;
-const bigCard = id => {
-  const e = byId(id);
-  return `<article class="card"><h2>${e.title}</h2><p>${timeLabel(e)}</p><p>${e.place}</p><p class="price">${priceLabel(e)}</p>${careLine(e)}<div class="card-actions"><a class="primary" href="#miejsce/${e.id}">Pokaż na mapie</a><button type="button" class="secondary" data-event="${e.id}">Szczegóły</button></div></article>`;
-};
-const single = (answer, index) => {
-  const all = [...(answer.ids || []), ...(answer.more || [])];
-  if (!all.length) return answer.map ? answerMap(answer.map) : '';
-  const pick = (answer.pick || 0) % all.length;
-  return `${bigCard(all[pick])}${answer.map && all.length === 1 && areaOf(all[0]) ? localView(areaOf(all[0]), all) : ''}${all.length > 1 ? `<button type="button" class="secondary next" data-next="${index}">Pokaż inną (${pick + 1} z ${all.length})</button>` : ''}`;
-};
-const spokenText = answer => prefs.simple ? answer.text.replace(' Na końcu to, co zaczęło się wcześniej i jeszcze trwa.', '') : answer.text;
-const results = (m, index) => prefs.simple ? single(m, index) : `${m.map ? answerMap(m.map) : ''}${m.ids ? `<ul class="events found">${m.ids.map(eventRow).join('')}</ul>` : ''}${mapButton(m, index)}`;
-const modeSwitch = () => `<button type="button" class="mode" role="switch" aria-checked="${prefs.simple}" data-act="simple">Prostszy widok<i aria-hidden="true"></i></button>`;
+const results = (m, index) => `${m.map ? answerMap(m.map) : ''}${m.ids ? `<ul class="events found">${m.ids.map(eventRow).join('')}</ul>` : ''}${mapButton(m, index)}`;
 const mapButton = (answer, index) => answer.ids && !answer.map ? `<button type="button" class="textlink more" data-map="${index}">Pokaż na mapie</button>` : '';
 const switcher = on => `<nav class="switch" aria-label="Widok wydarzeń">${[['wydarzenia', 'Lista'], ['mapa', 'Mapa']].map(([id, label]) => `<a href="#${id}" ${id === on ? 'aria-current="true"' : ''}>${label}</a>`).join('')}</nav>`;
 const filtered = () => {
@@ -340,8 +328,8 @@ const filterBar = () => `<div class="filter"><span>${prefs.until === 'late' && !
 const rows = list => `<ul class="events">${list.map(e => eventRow(e.id)).join('')}</ul>`;
 const sizeButton = () => `<button type="button" class="size" data-act="size" aria-pressed="${prefs.big}"><b aria-hidden="true">Aa</b>Duże litery</button>`;
 const backButton = label => `<button type="button" class="back" data-act="back">${icon('back', 22)}${label}</button>`;
-const tabs = on => `<nav class="tabs ${prefs.simple ? 'two' : ''}" aria-label="Główne menu">${[['czat', 'Czat', 'chat'], ['glos', 'Rozmowa', 'mic'], ['wydarzenia', 'Wydarzenia', 'list']].filter(([id]) => !prefs.simple || id !== 'glos').map(([id, label, glyph]) => `<a href="#${id}" ${id === on ? 'aria-current="page"' : ''}>${icon(glyph)}${label}</a>`).join('')}</nav>`;
-const header = title => `<header class="top"><h1 tabindex="-1">${title}</h1>${sizeButton()}${modeSwitch()}</header>`;
+const tabs = on => `<nav class="tabs" aria-label="Główne menu">${[['czat', 'Czat', 'chat'], ['glos', 'Rozmowa', 'mic'], ['wydarzenia', 'Wydarzenia', 'list']].map(([id, label, glyph]) => `<a href="#${id}" ${id === on ? 'aria-current="page"' : ''}>${icon(glyph)}${label}</a>`).join('')}</nav>`;
+const header = title => `<header class="top"><h1 tabindex="-1">${title}</h1>${sizeButton()}</header>`;
 
 const PAGES = {
   potrzeby: () => {
@@ -350,8 +338,7 @@ const PAGES = {
   },
   wydarzenia: () => {
     const {main, unknown} = filtered();
-    const draw = list => prefs.simple ? list.map(e => bigCard(e.id)).join('') : rows(list);
-    return `${header('Wydarzenia')}<main class="view">${prefs.simple ? '' : switcher('wydarzenia')}${filterBar()}<a class="textlink" href="#miejsca">Przejdź do miejsc</a>${draw(main)}${unknown.length ? `<h2 class="group">Cena nie jest podana</h2>${draw(unknown)}` : ''}</main>${tabs('wydarzenia')}`;
+    return `${header('Wydarzenia')}<main class="view">${switcher('wydarzenia')}${filterBar()}<a class="textlink" href="#miejsca">Przejdź do miejsc</a>${rows(main)}${unknown.length ? `<h2 class="group">Cena nie jest podana</h2>${rows(unknown)}` : ''}</main>${tabs('wydarzenia')}`;
   },
   miejsca: () => `${header("Miejsca")}<main class="view"><a class="textlink" href="#wydarzenia">Wróć do wydarzeń</a>${rows(DESTINATIONS)}</main>${tabs("wydarzenia")}`,
   mapa: area => {
@@ -373,15 +360,15 @@ const PAGES = {
     const care = chosen().length ? `<section class="mine-care"><h2>Dla Ciebie</h2><ul>${chosen().map(n => `<li><strong>${n.topic}</strong>${careAbout(e, n).map(([label, value]) => `${label}. ${value}`).join(' ') || 'Brak danych.'}</li>`).join('')}</ul>${unsure.length ? `<p class="question">${question(e)}</p><button type="button" class="secondary" data-act="copy">Skopiuj pytanie do organizatora</button><p role="status" class="copied"></p>` : ''}</section>` : '';
     const missing = Object.entries(GAPS).filter(([key]) => !access[key]).map(([, label]) => label);
     const facts = [['Kiedy', timeLabel(e)], ['Gdzie', e.place], ['Cena', priceLabel(e)], ['Zapisy', e.signup], ['Dla kogo', e.audience]].filter(([, value]) => value);
-    return `<header class="top lined">${backButton('Wróć')}${sizeButton()}</header><main class="view detail"><h1 tabindex="-1">${e.title}</h1><p class="about">${e.about}</p><dl class="rows">${facts.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl><section class="where-map">${areaOf(e.id) ? localView(areaOf(e.id), [e.id], {tools: !prefs.simple}) : ''}</section>${care}<section class="access"><h2>Dostępność</h2>${known.length ? `<ul>${known.map(([, [label, value]]) => `<li><strong>${label}</strong>${value}</li>`).join('')}</ul>` : ''}<p class="gap">Brak danych o ${missing.length > 1 ? `${missing.slice(0, -1).join(', ')} oraz ${missing.at(-1)}` : missing[0]}.</p></section><div class="buttons"><a class="primary" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(e.map)}" target="_blank" rel="noopener">Wyznacz trasę</a>${canSpeak() ? `<button type="button" class="secondary" data-act="read">${talk.state === 'reading' ? 'Zatrzymaj czytanie' : 'Przeczytaj na głos'}</button>` : ''}</div><p role="status">${talk.problem}</p><div class="sources">${e.sources.map(([name, url]) => `<a class="textlink" href="${url}" target="_blank" rel="noopener">Źródło: ${name}</a>`).join('')}</div></main>`;
+    return `<header class="top lined">${backButton('Wróć')}${sizeButton()}</header><main class="view detail"><h1 tabindex="-1">${e.title}</h1><p class="about">${e.about}</p><dl class="rows">${facts.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl><section class="where-map">${areaOf(e.id) ? localView(areaOf(e.id), [e.id], {tools: true}) : ''}</section>${care}<section class="access"><h2>Dostępność</h2>${known.length ? `<ul>${known.map(([, [label, value]]) => `<li><strong>${label}</strong>${value}</li>`).join('')}</ul>` : ''}<p class="gap">Brak danych o ${missing.length > 1 ? `${missing.slice(0, -1).join(', ')} oraz ${missing.at(-1)}` : missing[0]}.</p></section><div class="buttons"><a class="primary" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(e.map)}" target="_blank" rel="noopener">Wyznacz trasę</a>${canSpeak() ? `<button type="button" class="secondary" data-act="read">${talk.state === 'reading' ? 'Zatrzymaj czytanie' : 'Przeczytaj na głos'}</button>` : ''}</div><p role="status">${talk.problem}</p><div class="sources">${e.sources.map(([name, url]) => `<a class="textlink" href="${url}" target="_blank" rel="noopener">Źródło: ${name}</a>`).join('')}</div></main>`;
   },
-  czat: () => `${header('Gdańsk na dziś')}<main class="view">${messages.length ? `<div class="log push" role="log" aria-label="Rozmowa z Kokosanką">${messages.map((m, i) => m.from === 'me' ? `<div class="msg mine"><p class="bubble"><span class="sr">Ty: </span>${esc(m.text)}</p></div>` : `<div class="msg" data-index="${i}"><img src="${ART.head}" alt="Kokosanka" width="40" height="40"><p class="bubble">${esc(spokenText(m))}</p></div>${m.noted?.length ? `<p class="noted">Zapamiętałam: ${m.noted.map(id => NEEDS.find(n => n.id === id).tile.toLowerCase()).join(', ')}.<a class="textlink" href="#potrzeby">Zmień</a></p>` : ''}${results(m, i)}${!prefs.simple && m.more?.length ? `<button type="button" class="textlink more" data-more="${i}">Pokaż pozostałe (${m.more.length})</button>` : ''}`).join('')}${typing ? `<div class="msg"><img src="${ART.head}" alt="" width="40" height="40"><p class="bubble dots" aria-label="Kokosanka pisze"><i></i><i></i><i></i></p></div>` : ''}</div>` : `<div class="welcome"><img class="scene-art" src="${ART.wave}" alt="Kokosanka, biała pingwinka, na gdańskim nabrzeżu obok Żurawia"><h2>Na co masz dziś ochotę?</h2></div><div class="starters">${[['Coś za darmo', 'Co jest za darmo?'], ['Coś na wieczór', 'Coś na wieczór'], ['Coś dla dzieci', 'Coś dla dzieci']].map(([label, question]) => `<button type="button" data-ask="${question}">${label}${icon('next', 18)}</button>`).join('')}</div><a class="textlink welcome-link" href="#potrzeby">Mam czegoś dopilnować?</a>`}</main><form class="composer"><div class="line"><label class="sr" for="say">Wiadomość</label><input id="say" name="message" placeholder="Napisz do Kokosanki" autocomplete="off" enterkeyhint="send"><button type="button" class="icon alt mic-button" data-act="voice" aria-label="Powiedz głosem">${icon('mic')}</button><button type="submit" class="icon send" aria-label="Wyślij">${icon('send')}</button></div></form>${tabs('czat')}`,
+  czat: () => `${header('Gdańsk na dziś')}<main class="view">${messages.length ? `<div class="log push" role="log" aria-label="Rozmowa z Kokosanką">${messages.map((m, i) => m.from === 'me' ? `<div class="msg mine"><p class="bubble"><span class="sr">Ty: </span>${esc(m.text)}</p></div>` : `<div class="msg" data-index="${i}"><img src="${ART.head}" alt="Kokosanka" width="40" height="40"><p class="bubble">${esc(m.text)}</p></div>${m.noted?.length ? `<p class="noted">Zapamiętałam: ${m.noted.map(id => NEEDS.find(n => n.id === id).tile.toLowerCase()).join(', ')}.<a class="textlink" href="#potrzeby">Zmień</a></p>` : ''}${results(m, i)}${m.more?.length ? `<button type="button" class="textlink more" data-more="${i}">Pokaż pozostałe (${m.more.length})</button>` : ''}`).join('')}${typing ? `<div class="msg"><img src="${ART.head}" alt="" width="40" height="40"><p class="bubble dots" aria-label="Kokosanka pisze"><i></i><i></i><i></i></p></div>` : ''}</div>` : `<div class="welcome"><img class="scene-art" src="${ART.wave}" alt="Kokosanka, biała pingwinka, na gdańskim nabrzeżu obok Żurawia"><h2>Na co masz dziś ochotę?</h2></div><div class="starters">${[['Coś za darmo', 'Co jest za darmo?'], ['Coś na wieczór', 'Coś na wieczór'], ['Coś dla dzieci', 'Coś dla dzieci']].map(([label, question]) => `<button type="button" data-ask="${question}">${label}${icon('next', 18)}</button>`).join('')}</div><a class="textlink welcome-link" href="#potrzeby">Mam czegoś dopilnować?</a>`}</main><form class="composer"><div class="line"><label class="sr" for="say">Wiadomość</label><input id="say" name="message" placeholder="Napisz do Kokosanki" autocomplete="off" enterkeyhint="send"><button type="button" class="icon alt mic-button" data-act="voice" aria-label="Powiedz głosem">${icon('mic')}</button><button type="submit" class="icon send" aria-label="Wyślij">${icon('send')}</button></div></form>${tabs('czat')}`,
   glos: () => {
     const s = talk.state;
     const title = s === 'thinking' ? 'Szukam odpowiedzi' : s === 'listening' ? 'Słucham' : s === 'speaking' ? 'Odpowiadam' : talk.answer ? 'Powiedz coś jeszcze' : canHear() ? 'Naciśnij mikrofon i mów' : 'O co chcesz zapytać?';
     const label = voiceActive() ? 'Zakończ' : s === 'listening' ? 'Gotowe' : s === 'speaking' ? 'Przerwij' : 'Mów';
     const idle = s === 'idle';
-    return `${header('Rozmowa')}<main class="view voice"><img class="scene-art ${talk.answer ? 'small' : ''}" src="${s === 'speaking' ? ART.talk : s === 'listening' || talk.answer ? ART.listen : ART.wave}" alt="Kokosanka na gdańskim nabrzeżu"><h2 style="font-size:1.5rem;margin:4px 0 8px" role="status">${title}</h2>${s === 'listening' ? `<p class="answer heard" aria-live="polite">${esc(talk.heard)}</p>` : ''}${talk.said ? `<p class="said">„${esc(talk.said)}”</p>` : ''}<div aria-live="polite">${talk.answer ? `<p class="answer">${esc(spokenText(talk.answer))}</p>` : ''}</div>${talk.answer ? results(talk.answer, 'voice') : ''}${talk.problem ? `<p class="note" role="alert">${talk.problem}</p>` : ''}${idle && !talk.answer ? `<div class="examples push"><p class="label" id="examples">${canHear() ? 'Albo wybierz pytanie' : 'Wybierz pytanie'}</p><ul aria-labelledby="examples">${['Co jest za darmo?', 'Czy na jarmarku jest toaleta?'].map(q => `<li><button type="button" data-voice="${q}">${q}</button></li>`).join('')}</ul></div>` : ''}</main>${canHear() ? `<div class="talkbar"><button type="button" class="mic ${s === 'listening' ? 'live' : ''}" data-act="mic" aria-label="${label}">${icon(s === 'idle' ? 'mic' : 'stop', 32)}</button><span aria-hidden="true">${label}</span></div>` : s === 'speaking' ? '<div class="talkbar"><button type="button" class="secondary" data-act="quiet">Przerwij</button></div>' : ''}${tabs('glos')}`;
+    return `${header('Rozmowa')}<main class="view voice"><img class="scene-art ${talk.answer ? 'small' : ''}" src="${s === 'speaking' ? ART.talk : s === 'listening' || talk.answer ? ART.listen : ART.wave}" alt="Kokosanka na gdańskim nabrzeżu"><h2 style="font-size:1.5rem;margin:4px 0 8px" role="status">${title}</h2>${s === 'listening' ? `<p class="answer heard" aria-live="polite">${esc(talk.heard)}</p>` : ''}${talk.said ? `<p class="said">„${esc(talk.said)}”</p>` : ''}<div aria-live="polite">${talk.answer ? `<p class="answer">${esc(talk.answer.text)}</p>` : ''}</div>${talk.answer ? results(talk.answer, 'voice') : ''}${talk.problem ? `<p class="note" role="alert">${talk.problem}</p>` : ''}${idle && !talk.answer ? `<div class="examples push"><p class="label" id="examples">${canHear() ? 'Albo wybierz pytanie' : 'Wybierz pytanie'}</p><ul aria-labelledby="examples">${['Co jest za darmo?', 'Czy na jarmarku jest toaleta?'].map(q => `<li><button type="button" data-voice="${q}">${q}</button></li>`).join('')}</ul></div>` : ''}</main>${canHear() ? `<div class="talkbar"><button type="button" class="mic ${s === 'listening' ? 'live' : ''}" data-act="mic" aria-label="${label}">${icon(s === 'idle' ? 'mic' : 'stop', 32)}</button><span aria-hidden="true">${label}</span></div>` : s === 'speaking' ? '<div class="talkbar"><button type="button" class="secondary" data-act="quiet">Przerwij</button></div>' : ''}${tabs('glos')}`;
   }
 };
 
@@ -449,7 +436,7 @@ document.addEventListener('click', event => {
     }
     return go(hash);
   }
-  const {act, view, event: chosen, ask, voice, more, map, next, layer} = target.dataset;
+  const {act, view, event: chosen, ask, voice, more, map, layer} = target.dataset;
   if (view) { prefs.view = view; save(); go('kiedy'); }
   else if (chosen) go(`wydarzenie/${chosen}`);
   else if (ask) send(ask);
@@ -458,22 +445,7 @@ document.addEventListener('click', event => {
     layers[layer] = !layers[layer];
     rerender(`[data-layer="${layer}"]`);
   }
-  else if (next) {
-    const answer = next === 'voice' ? talk.answer : messages[Number(next)];
-    answer.pick = (answer.pick || 0) + 1;
-    const top = app.querySelector('.view').scrollTop;
-    render();
-    app.querySelector('.view').scrollTop = top;
-    app.querySelector(`[data-next="${next}"]`)?.focus({preventScroll: true});
-  }
   else if (act === 'free') { prefs.free = !prefs.free; save(); rerender('[data-act="free"]'); }
-  else if (act === 'simple') {
-    prefs.simple = !prefs.simple;
-    prefs.big = prefs.simple;
-    save();
-    if (prefs.simple && /^(mapa|glos)/.test(route)) go(route.startsWith('mapa') ? 'wydarzenia' : 'czat');
-    else rerender('[data-act="simple"]');
-  }
   else if (map) {
     const answer = map === 'voice' ? talk.answer : messages[Number(map)];
     answer.map = [...answer.ids, ...(answer.more || [])];
@@ -492,7 +464,7 @@ document.addEventListener('click', event => {
   else if (act === 'back') {
     if (stack > 0) history.back();
     else go(route.startsWith('wydarzenie/') ? 'wydarzenia' : 'czat');
-  } else if (act === 'restart') { prefs = {...fresh(), big: prefs.big, simple: prefs.simple}; messages = []; typing = false; chatTurn++; resetAgent(); stopVoice(); clearPlan(); save(); go('czat'); }
+  } else if (act === 'restart') { prefs = {...fresh(), big: prefs.big}; messages = []; typing = false; chatTurn++; resetAgent(); stopVoice(); clearPlan(); save(); go('czat'); }
   else if (act === 'voice') { prefs.view = 'glos'; save(); go('glos'); }
   else if (act === 'mic') {
     if (voiceActive()) { stopVoice(); talk = {...talk, state: 'idle'}; rerender('.mic'); }
