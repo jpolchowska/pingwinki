@@ -5,6 +5,7 @@ import type { AssistantRecord } from '@/assistant/backend.js';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ScreenBody } from '@/components/layout/ScreenBody';
 import { RecordsMap } from '@/components/map/RecordsMap';
+import { SaveRecord } from '@/components/plan/SaveButtons';
 import buttons from '@/components/ui/buttons.module.css';
 import { pointOf } from '@/lib/map';
 import { NEEDS } from '@/lib/preferences';
@@ -177,6 +178,8 @@ function Details({ record, backHref }: { record: AssistantRecord; backHref: stri
           )}
           {missingText && <p className={styles.gap}>Brak danych o {missingText}.</p>}
         </section>
+
+        <SaveRecord record={record} />
 
         <div className={styles.buttons}>
           <a className={buttons.primary} href={transitRouteUrl(record, assistant?.agentOrigin())} target="_blank" rel="noopener noreferrer">

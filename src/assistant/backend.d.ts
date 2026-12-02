@@ -40,6 +40,12 @@ export interface NearbyResult {
   origin: MapPoint | null;
 }
 
+/** A day plan from uloz_plan_dnia / zmien_plan with the PLANNED times (events and breaks). */
+export interface DayPlan {
+  date: string;
+  items: { id: string | null; title: string; start: string; end: string }[];
+}
+
 export interface AssistantAnswer {
   text: string;
   ids?: string[];
@@ -47,6 +53,8 @@ export interface AssistantAnswer {
   nearby?: NearbyResult;
   /** Google Maps route from prowadz_do / prowadz_do_miejsca – shown as a button under the answer. */
   route?: string;
+  /** The day plan Kokosanka made – can be saved in „Mój plan”. */
+  dayPlan?: DayPlan;
 }
 
 /** What the agent's tools ask the screen to show. */
@@ -58,6 +66,7 @@ export interface AgentShowOptions {
   /** A Google Maps link the browser did not let the agent open by itself. */
   route?: string;
   nearby?: NearbyPoint[];
+  dayPlan?: DayPlan;
 }
 
 export interface AssistantPreferences {
@@ -91,3 +100,5 @@ export function onAgentShow(listener: (ids: string[], options?: AgentShowOptions
 /** The start point set by the agent (ustaw_start), or null. */
 export function agentOrigin(): MapPoint | null;
 export function chatGreeting(): Promise<string>;
+/** Tells Kokosanka what the user saved in „Mój plan” (sent at the start of a conversation and after changes). */
+export function setSavedPlan(text: string): void;
