@@ -89,6 +89,9 @@ export function PreferencesScreen() {
         >
           Wyczyść wszystko
         </button>
+        <Link className={buttons.textLink} href="/bezwzrokowy">
+          Tryb bezwzrokowy
+        </Link>
       </ScreenBody>
     </>
   );

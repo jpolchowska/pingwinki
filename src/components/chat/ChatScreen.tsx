@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNavigation } from '@/components/layout/BottomNavigation';
 import { ScreenBody } from '@/components/layout/ScreenBody';
+import { ScreenReaderEntry } from '@/components/screen-reader/ScreenReaderEntry';
 import { Icon } from '@/components/ui/Icon';
 import buttons from '@/components/ui/buttons.module.css';
 import { useAssistant } from '@/providers/AssistantProvider';
@@ -59,6 +60,7 @@ export function ChatScreen() {
 
   return (
     <>
+      <ScreenReaderEntry />
       <AppHeader title="Gdańsk z Kokosanką" />
       <ScreenBody ref={bodyRef}>
         {setupProblem && (

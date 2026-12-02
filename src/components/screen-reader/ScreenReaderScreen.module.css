@@ -1,0 +1,79 @@
+.help {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+/* The one big button: easy to find by touch and by screen reader. */
+.call {
+  flex: none;
+  min-height: 96px;
+  border-radius: 16px;
+  font-size: 1.3rem;
+}
+
+.active {
+  background: var(--amber);
+  color: var(--navy);
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 12px 2px 0;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.problem {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.form label {
+  font-weight: 700;
+}
+
+.form input {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.answer {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.answer h2 {
+  margin-bottom: 8px;
+}
+
+.answer p {
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.answer h3 {
+  margin: 14px 0 6px;
+  font-size: 1rem;
+}
+
+.leave {
+  align-self: center;
+  margin-top: 20px;
+}

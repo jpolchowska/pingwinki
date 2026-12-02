@@ -17,6 +17,7 @@ Projekt zespołu **Pingwinki** na hackathon Best Coding Marathon V – SmartApp:
 - **Lista i mapa wydarzeń** (OpenStreetMap), z filtrem „Za darmo”.
 - **Szczegóły wydarzenia**: cena, dostępność, toalety i ławki w pobliżu, trasa komunikacją miejską w Google Maps.
 - **Dostępność**: duże litery (przycisk „Aa”), potrzeby użytkownika (np. „bez schodów”), przy których aplikacja pokazuje, czego źródło nie potwierdza.
+- **Tryb bezwzrokowy** (`/bezwzrokowy`): duży przycisk rozmowy głosowej z Kokosanką, pole na pytanie i odpowiedź czytana przez czytnik ekranu. Na stronie głównej prowadzi do niego niewidoczny link, który czytnik ekranu czyta jako pierwszy. Aplikacja zapamiętuje ten wybór.
 
 Na komputerze aplikacja wyświetla się w ramce telefonu.
 
