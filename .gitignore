@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+
+# Deployment
+.vercel/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# System files
+.DS_Store
+
+# Editor settings (may contain local paths)
+.vscode/

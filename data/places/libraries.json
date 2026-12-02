@@ -1,0 +1,2771 @@
+[
+  {
+    "id": "wbpg-american-corner-gdansk",
+    "name": "American Corner Gdańsk",
+    "aliases": [
+      "American Corner Gdańsk"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "Targ Rakowy 5/6 80-806 Gdańsk Śródmieście",
+    "district": "Śródmieście",
+    "coordinates": {
+      "lat": 54.3512679,
+      "lon": 18.643921699999996
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "11:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "11:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "11:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "11:00",
+          "closes": "19:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/american-corner-gdansk/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-brzezno",
+    "name": "Biblioteka Brzeźno",
+    "aliases": [
+      "Biblioteka Brzeźno"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Dworska 27 80-506 Gdańsk Brzeźno",
+    "district": "Brzeźno",
+    "coordinates": {
+      "lat": 54.404199302647605,
+      "lon": 18.627081016006933
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota. Godziny nieczytelne lub niepodane: piątek, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-brzezno/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-babie-lato",
+    "name": "Biblioteka Babie Lato",
+    "aliases": [
+      "Biblioteka Babie Lato"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Opolska 3 80-395 Gdańsk Przymorze",
+    "district": "Przymorze",
+    "coordinates": {
+      "lat": 54.4042998,
+      "lon": 18.6002199
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-babie-lato/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-bez-barier",
+    "name": "Biblioteka bez Barier",
+    "aliases": [
+      "Biblioteka bez Barier"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Czerwony Dwór 21 80-376 Gdańsk Przymorze",
+    "district": "Przymorze",
+    "coordinates": {
+      "lat": 54.41137740210287,
+      "lon": 18.583561916007152
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "11:00",
+          "closes": "17:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "11:00",
+          "closes": "17:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "11:00",
+          "closes": "17:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "11:00",
+          "closes": "17:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-bez-barier/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-chelm",
+    "name": "Biblioteka Chełm",
+    "aliases": [
+      "Biblioteka Chełm"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Dragana 26 80-807 Gdańsk Chełm",
+    "district": "Chełm",
+    "coordinates": {
+      "lat": 54.3395311075539,
+      "lon": 18.614423316005123
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-chelm/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-pracownia-regionalna",
+    "name": "Dział Regionalny",
+    "aliases": [
+      "Dział Regionalny"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "Targ Rakowy 5/6 80-806 Gdańsk Śródmieście",
+    "district": "Śródmieście",
+    "coordinates": {
+      "lat": 54.35118443010476,
+      "lon": 18.641795601610376
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/pracownia-regionalna/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-kokoszki",
+    "name": "Biblioteka Kokoszki",
+    "aliases": [
+      "Biblioteka Kokoszki"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Azaliowa 18 80-177 Gdańsk Kokoszki",
+    "district": "Kokoszki",
+    "coordinates": {
+      "lat": 54.35196410661082,
+      "lon": 18.51003081600542
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-kokoszki/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-manhattan",
+    "name": "Biblioteka Manhattan",
+    "aliases": [
+      "Biblioteka Manhattan"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "al. Grunwaldzka 82 80-244 Gdańsk Wrzeszcz",
+    "district": "Wrzeszcz",
+    "coordinates": {
+      "lat": 54.37740950468052,
+      "lon": 18.604856616006142
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-manhattan/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-na-grobli",
+    "name": "Biblioteka na Grobli",
+    "aliases": [
+      "Biblioteka na Grobli"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Angielska Grobla 8/10 80-756 Gdańsk Śródmieście",
+    "district": "Śródmieście",
+    "coordinates": {
+      "lat": 54.350420684315225,
+      "lon": 18.663220327333573
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-na-grobli/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-ratuszowa",
+    "name": "Biblioteka Ratuszowa",
+    "aliases": [
+      "Biblioteka Ratuszowa"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Gościnna 1 80-032 Gdańsk Orunia",
+    "district": "Orunia",
+    "coordinates": {
+      "lat": 54.32258038009792,
+      "lon": 18.629181351609336
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-ratuszowa/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-filia-gdanska",
+    "name": "Filia Gdańska",
+    "aliases": [
+      "Filia Gdańska"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Mariacka 42 80-833 Gdańsk Śródmieście",
+    "district": "Śródmieście",
+    "coordinates": {
+      "lat": 54.34978728010444,
+      "lon": 18.653014451610392
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/filia-gdanska/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-kolonia",
+    "name": "Biblioteka Kolonia",
+    "aliases": [
+      "Biblioteka Kolonia"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Manifestu Połanieckiego 32-34 80-406 Gdańsk Wrzeszcz",
+    "district": "Wrzeszcz",
+    "coordinates": {
+      "lat": 54.387156603941044,
+      "lon": 18.62400711600653
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-kolonia/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-morenowa",
+    "name": "Biblioteka Morenowa",
+    "aliases": [
+      "Biblioteka Morenowa"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Wyrobka 5A 80-288 Gdańsk Piecki-Migowo",
+    "district": "Piecki-Migowo",
+    "coordinates": {
+      "lat": 54.35935690605011,
+      "lon": 18.573082416005654
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-morenowa/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-na-stogach",
+    "name": "Biblioteka na Stogach",
+    "aliases": [
+      "Biblioteka na Stogach"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Szpaki 1 80-624 Gdańsk Stogi",
+    "district": "Stogi",
+    "coordinates": {
+      "lat": 54.36111254207926,
+      "lon": 18.711034470376962
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-na-stogach/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-pilotow",
+    "name": "Biblioteka Pilotów",
+    "aliases": [
+      "Biblioteka Pilotów"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Pilotów 3 80-460 Gdańsk Zaspa",
+    "district": "Zaspa",
+    "coordinates": {
+      "lat": 54.39253810353256,
+      "lon": 18.594679216006607
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-pilotow/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-portowa",
+    "name": "Biblioteka Portowa",
+    "aliases": [
+      "Biblioteka Portowa"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Strajku Dokerów 5 80-544 Gdańsk Nowy Port",
+    "district": "Nowy Port",
+    "coordinates": {
+      "lat": 54.39999438011621,
+      "lon": 18.669173551612076
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-portowa/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-niedzwiednik",
+    "name": "Biblioteka Niedźwiednik",
+    "aliases": [
+      "Biblioteka Niedźwiednik"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Podkarpacka 1 80-292 Gdańsk Niedźwiednik",
+    "district": "Niedźwiednik",
+    "coordinates": {
+      "lat": 54.375815404801564,
+      "lon": 18.566211416006137
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-niedzwiednik/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-przerobka",
+    "name": "Biblioteka Przeróbka",
+    "aliases": [
+      "Biblioteka Przeróbka"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Kryniczna 20 80-708 Gdańsk Przeróbka",
+    "district": "Przeróbka",
+    "coordinates": {
+      "lat": 54.355481180105755,
+      "lon": 18.6813223516105
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-przerobka/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-suchanino",
+    "name": "Biblioteka Suchanino",
+    "aliases": [
+      "Biblioteka Suchanino"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Paderewskiego 11 80-169 Gdańsk Suchanino",
+    "district": "Suchanino",
+    "coordinates": {
+      "lat": 54.353787580105376,
+      "lon": 18.603986751610503
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-suchanino/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-glowna",
+    "name": "Biblioteka Główna",
+    "aliases": [
+      "Biblioteka Główna"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "Targ Rakowy 5/6 80-806 Gdańsk Śródmieście",
+    "district": "Śródmieście",
+    "coordinates": {
+      "lat": 54.3512709433452,
+      "lon": 18.639437035244107
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-glowna/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-lawendowa",
+    "name": "Biblioteka Lawendowa",
+    "aliases": [
+      "Biblioteka Lawendowa"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Lawendowe Wzgórze 5 80-175 Gdańsk",
+    "district": null,
+    "coordinates": {
+      "lat": 54.32672430852493,
+      "lon": 18.565493316004677
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-lawendowa/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-na-fali",
+    "name": "Biblioteka na Fali",
+    "aliases": [
+      "Biblioteka na Fali"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Jagiellońska 8 80-371 Gdańsk Przymorze",
+    "district": "Przymorze",
+    "coordinates": {
+      "lat": 54.4136371019314,
+      "lon": 18.595159316007297
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-na-fali/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-na-wyspie",
+    "name": "Biblioteka na Wyspie",
+    "aliases": [
+      "Biblioteka na Wyspie"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "(tymczasowo) ul. Kolonijna 2 (w Przychodni ETER-MED) 80-680 Gdańsk Sobieszewo",
+    "district": "Sobieszewo",
+    "coordinates": {
+      "lat": 54.34295402903505,
+      "lon": 18.82419109428199
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: środa, sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-na-wyspie/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-na-strzyzy",
+    "name": "Biblioteka na Strzyży",
+    "aliases": [
+      "Biblioteka na Strzyży"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Chopina 40 80-272 Gdańsk Strzyża",
+    "district": "Strzyża",
+    "coordinates": {
+      "lat": 54.386184304014755,
+      "lon": 18.579984316006446
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-na-strzyzy/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-oliwska",
+    "name": "Biblioteka Oliwska",
+    "aliases": [
+      "Biblioteka Oliwska"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+    "district": "Oliwa",
+    "coordinates": {
+      "lat": 54.409749902226416,
+      "lon": 18.5620590160072
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-oliwska/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-pod-zolwiem",
+    "name": "Biblioteka pod Żółwiem",
+    "aliases": [
+      "Biblioteka pod Żółwiem"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Św. Ducha 111/113 80-834 Gdańsk Śródmieście",
+    "district": "Śródmieście",
+    "coordinates": {
+      "lat": 54.35016938010452,
+      "lon": 18.653944251610355
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-pod-zolwiem/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-przy-rynku",
+    "name": "Biblioteka przy Rynku",
+    "aliases": [
+      "Biblioteka przy Rynku"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Czerwony Dwór 21 80-376 Gdańsk Przymorze",
+    "district": "Przymorze",
+    "coordinates": {
+      "lat": 54.411374280118814,
+      "lon": 18.58355655161242
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-przy-rynku/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-zabianka",
+    "name": "Biblioteka Żabianka",
+    "aliases": [
+      "Biblioteka Żabianka"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Gospody 3b 80-344 Gdańsk Żabianka",
+    "district": "Żabianka",
+    "coordinates": {
+      "lat": 54.420827,
+      "lon": 18.5838657
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-zabianka/",
+        "fields": [
+          "address",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/relation/5320732",
+        "fields": [
+          "coordinates"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-filia-naukowa",
+    "name": "Filia Naukowa",
+    "aliases": [
+      "Filia Naukowa"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Obrońców Wybrzeża 2 80-398 Gdańsk Przymorze",
+    "district": "Przymorze",
+    "coordinates": {
+      "lat": 54.40910478011838,
+      "lon": 18.59610995161231
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/filia-naukowa/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-dobry-moment",
+    "name": "Biblioteka Dobry Moment",
+    "aliases": [
+      "Biblioteka Dobry Moment"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Łódzka 64/81, 80-180 Gdańsk",
+    "district": null,
+    "coordinates": {
+      "lat": 54.32391457258894,
+      "lon": 18.600248377316202
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            6
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-dobry-moment/",
+        "fields": [
+          "address",
+          "coordinates",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-biblioteka-pod-kotem-i-mysza",
+    "name": "Biblioteka pod Kotem i Myszą",
+    "aliases": [
+      "Biblioteka pod Kotem i Myszą"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "ul. Lelewela 21/22 80-442 Gdańsk Wrzeszcz",
+    "district": "Wrzeszcz",
+    "coordinates": {
+      "lat": 54.3834061,
+      "lon": 18.6133019
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/biblioteka-pod-kotem-i-mysza/",
+        "fields": [
+          "address",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/93908493",
+        "fields": [
+          "coordinates"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "wbpg-dzial-regionalny",
+    "name": "Dział Regionalny",
+    "aliases": [
+      "Dział Regionalny"
+    ],
+    "category": "culture",
+    "tags": [
+      "biblioteka"
+    ],
+    "address": "Targ Rakowy 5/6, 80-806 Gdańsk Śródmieście",
+    "district": "Śródmieście",
+    "coordinates": {
+      "lat": 54.3511443,
+      "lon": 18.6440861
+    },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        {
+          "days": [
+            1
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            2
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            3
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            4
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        },
+        {
+          "days": [
+            5
+          ],
+          "opens": "07:30",
+          "closes": "15:30"
+        }
+      ],
+      "holidays": null,
+      "note": "Nieczynne: sobota, niedziela."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://wbpg.org.pl/filia/dzial-regionalny/",
+        "fields": [
+          "address",
+          "openingHours"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/104718901",
+        "fields": [
+          "coordinates"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  }
+]

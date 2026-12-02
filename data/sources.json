@@ -1,0 +1,86 @@
+[
+  {
+    "id": "nck",
+    "name": "Nadbałtyckie Centrum Kultury",
+    "url": "https://nck.org.pl/pl/kalendarium",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": null,
+      "note": "No reuse rules found on the checked pages. robots.txt does not block the calendar. We store only facts and a link, without descriptions or images.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "gak",
+    "name": "Gdański Archipelag Kultury",
+    "url": "https://gak.gda.pl/kalendarz-wydarzen/",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": "https://gak.gda.pl/regulaminy/",
+      "note": "The regulations page covers taking part in events, not reusing content. robots.txt allows everything. Data is read from the public WordPress API. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "gdansk",
+    "name": "Miasto Gdańsk – gdansk.pl",
+    "url": "https://www.gdansk.pl/wydarzenia",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": null,
+      "note": "No reuse rules found; the guessed rules pages returned 404. robots.txt does not block event pages. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "ikm",
+    "name": "Instytut Kultury Miejskiej",
+    "url": "https://ikm.gda.pl/kalendarium/",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": "https://ikm.gda.pl/regulamin-kunszt-wodny/",
+      "note": "The regulations page covers visiting the venue, not reusing content. robots.txt allows everything. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "wbpg",
+    "name": "Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku",
+    "url": "https://wbpg.org.pl/nadchodzace-wydarzenia/",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": "https://wbpg.org.pl/regulaminy-2/",
+      "note": "The listed regulations cover library services, not reusing content. robots.txt allows everything. We store only facts and a link.",
+      "checkedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "parafie",
+    "name": "Strony parafii (zweryfikowane przez zespół)",
+    "url": "https://www.diecezja.gda.pl/parafie",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": null,
+      "note": "Mass schedules checked by the team on each parish website on the date in data/manual/recurring-masses.json; each church keeps its own source links. We store only times and links.",
+      "checkedAt": "2026-12-02"
+    }
+  },
+  {
+    "id": "osm",
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/copyright",
+    "kind": "map",
+    "terms": {
+      "status": "allowed",
+      "url": "https://www.openstreetmap.org/copyright",
+      "note": "Coordinates and districts of places. Attribution required: © OpenStreetMap contributors, ODbL.",
+      "checkedAt": "2026-12-01"
+    }
+  }
+]

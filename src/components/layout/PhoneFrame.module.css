@@ -1,0 +1,108 @@
+.holder {
+  position: relative;
+  flex: none;
+  width: calc(414px * var(--frame-scale, 1));
+  height: calc(868px * var(--frame-scale, 1));
+}
+
+.device {
+  width: 414px;
+  height: 868px;
+  padding: 12px;
+  border-radius: 62px;
+  background: #15191d;
+  box-shadow:
+    0 30px 60px rgb(16 42 58 / 22%),
+    inset 0 0 0 2px #3a4046;
+  transform: scale(var(--frame-scale, 1));
+  transform-origin: top left;
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50px;
+  background: var(--navy);
+}
+
+.statusBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 4px 30px 0 40px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.statusBar svg {
+  display: block;
+}
+
+.island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 112px;
+  height: 32px;
+  border-radius: 20px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--navy);
+}
+
+.homeBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  background: #fff;
+}
+
+.homeBar i {
+  width: 130px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+@media (max-width: 500px) and (pointer: coarse) {
+  .holder,
+  .device {
+    width: 100%;
+    height: 100%;
+  }
+
+  .device {
+    padding: 0;
+    border-radius: 0;
+    background: var(--background);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .screen {
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 0;
+  }
+
+  .statusBar,
+  .island,
+  .homeBar {
+    display: none;
+  }
+}

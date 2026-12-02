@@ -1,0 +1,50 @@
+.composer {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  box-shadow: 0 -1px 0 var(--line);
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 20px;
+  border: 1.5px solid #b7d0df;
+  border-radius: 28px;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+}
+
+.composer input::placeholder {
+  color: var(--muted);
+}
+
+.send,
+.voice {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+}
+
+.send {
+  background: var(--sea);
+  color: #fff;
+}
+
+.send:disabled {
+  opacity: 0.6;
+}
+
+.voice {
+  background: var(--amber);
+  color: var(--navy);
+}
