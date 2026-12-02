@@ -1,0 +1,221 @@
+.map {
+  flex: none;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.map + * {
+  margin-top: 10px;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map text {
+  font-family: inherit;
+  pointer-events: none;
+}
+
+.ground {
+  fill: #fbfdfd;
+}
+
+.sea,
+.water {
+  fill: #bfe0f2;
+}
+
+.green {
+  fill: #ddebe3;
+}
+
+.stream {
+  fill: none;
+  stroke: #9fcfea;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.building {
+  fill: #e4edf3;
+  stroke: #cfdee8;
+  stroke-width: 0.5;
+}
+
+.path {
+  fill: none;
+  stroke: #c3d5e0;
+  stroke-width: 1;
+  stroke-dasharray: 3 2.5;
+}
+
+.service {
+  fill: none;
+  stroke: #d5e2eb;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.street {
+  fill: none;
+  stroke: #c6d9e6;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.major {
+  fill: none;
+  stroke: #bad4e5;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map svg[role='img'] .major {
+  stroke: #a9c8dd;
+  stroke-width: 7;
+}
+
+.rail {
+  fill: none;
+  stroke: #a9bcc9;
+  stroke-width: 0.7;
+  stroke-dasharray: 5 3;
+}
+
+.bay {
+  fill: #2f6586;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.osm {
+  fill: #4a6679;
+  font-size: 9px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.road {
+  fill: var(--ink);
+  font-size: 10px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.bench {
+  fill: #6f9b86;
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.toilet rect {
+  fill: var(--sea);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.toilet.accessible rect {
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+
+.toilet text {
+  fill: #fff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.marker {
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.dot {
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.core {
+  fill: #fff;
+}
+
+.count {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.name {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+:global(.big) .name {
+  font-size: 17px;
+}
+
+.pin:focus-visible .dot {
+  stroke: var(--amber);
+  stroke-width: 4;
+}
+
+.layers {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.layers button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+}
+
+.layers button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.credit {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.credit a {
+  color: var(--sea);
+}

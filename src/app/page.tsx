@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation';
+import { ChatScreen } from '@/components/chat/ChatScreen';
 
-// The chat screen will replace this redirect.
-export default function HomePage() {
-  redirect('/voice');
+export default function ChatPage() {
+  return <ChatScreen />;
 }

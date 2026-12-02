@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { PhoneFrame } from '@/components/layout/PhoneFrame';
-import { VoiceProvider } from '@/providers/VoiceProvider';
+import { AssistantProvider } from '@/providers/AssistantProvider';
+import { ConversationProvider } from '@/providers/ConversationProvider';
+import { NavigationProvider } from '@/providers/NavigationProvider';
+import { PreferencesProvider } from '@/providers/PreferencesProvider';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
@@ -19,9 +22,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pl">
       <body>
-        <VoiceProvider>
-          <PhoneFrame>{children}</PhoneFrame>
-        </VoiceProvider>
+        <AssistantProvider>
+          <PreferencesProvider>
+            <ConversationProvider>
+              <NavigationProvider>
+                <PhoneFrame>{children}</PhoneFrame>
+              </NavigationProvider>
+            </ConversationProvider>
+          </PreferencesProvider>
+        </AssistantProvider>
       </body>
     </html>
   );

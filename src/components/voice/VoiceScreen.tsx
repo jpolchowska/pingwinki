@@ -1,23 +1,34 @@
 'use client';
 
-import { EventResults } from '@/components/events/EventResults';
+import { useEffect } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
-import { useVoice } from '@/providers/VoiceProvider';
+import { BottomNavigation } from '@/components/layout/BottomNavigation';
+import { ScreenBody } from '@/components/layout/ScreenBody';
+import { AnswerResults } from '@/components/records/AnswerResults';
+import buttons from '@/components/ui/buttons.module.css';
+import { useAssistant } from '@/providers/AssistantProvider';
+import { useConversation } from '@/providers/ConversationProvider';
 import { MicrophoneButton } from './MicrophoneButton';
 import styles from './VoiceScreen.module.css';
 
 const EXAMPLE_QUESTIONS = ['Co jest za darmo?', 'Czy na jarmarku jest toaleta?'];
 
 export function VoiceScreen() {
-  const voice = useVoice();
-  const { status, answer, heard, said, problem, results } = voice;
-  const showExamples = voice.ready && status === 'idle' && !answer;
+  const { assistant, setupProblem } = useAssistant();
+  const { voice } = useConversation();
+  const { status, answer, heard, said, problem, setScreenVisible } = voice;
+  const showExamples = assistant && status === 'idle' && !answer;
+
+  useEffect(() => {
+    setScreenVisible(true);
+    return () => setScreenVisible(false);
+  }, [setScreenVisible]);
 
   return (
     <>
       <AppHeader title="Rozmowa" />
 
-      <main className={styles.view}>
+      <ScreenBody variant="voice">
         <img
           className={`${styles.mascot} ${answer ? styles.mascotSmall : ''}`}
           src={`/images/kokosanka-${getMascotPose()}.svg`}
@@ -37,19 +48,23 @@ export function VoiceScreen() {
         )}
         {said && <p className={styles.said}>„{said}”</p>}
         <div aria-live="polite">
-          {answer?.text && <p className={styles.answer}>{answer.text}</p>}
+          {voice.displayText && <p className={styles.answer}>{voice.displayText}</p>}
         </div>
 
-        {results.length > 0 && <EventResults records={results} today={voice.today} />}
+        {answer && (
+          <div className={styles.results}>
+            <AnswerResults answer={answer} onChange={voice.updateAnswer} />
+          </div>
+        )}
 
         {problem && (
           <p className={styles.problem} role="alert">
             {problem}
           </p>
         )}
-        {voice.setupProblem && (
+        {setupProblem && (
           <p className={styles.problem} role="alert">
-            {voice.setupProblem}
+            {setupProblem}
           </p>
         )}
 
@@ -57,23 +72,32 @@ export function VoiceScreen() {
           <ul className={styles.examples} aria-label="Przykładowe pytania">
             {EXAMPLE_QUESTIONS.map((question) => (
               <li key={question}>
-                <button type="button" onClick={() => void voice.askQuestion(question)}>
+                <button type="button" onClick={() => void voice.askAloud(question)}>
                   {question}
                 </button>
               </li>
             ))}
           </ul>
         )}
-      </main>
+      </ScreenBody>
 
-      {(voice.microphoneAvailable || status === 'speaking') && (
+      {voice.microphoneAvailable ? (
         <MicrophoneButton
           status={status}
           callActive={voice.callActive}
-          disabled={!voice.ready}
+          disabled={!assistant}
           onClick={voice.toggleMicrophone}
         />
+      ) : (
+        status === 'speaking' && (
+          <div className={styles.stopBar}>
+            <button type="button" className={buttons.secondary} onClick={voice.stopSpeaking}>
+              Przerwij
+            </button>
+          </div>
+        )
       )}
+      <BottomNavigation current="voice" />
     </>
   );
 

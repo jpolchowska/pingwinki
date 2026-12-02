@@ -1,0 +1,45 @@
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary {
+  min-height: 56px;
+  border: 0;
+  background: var(--sea);
+  color: #fff;
+}
+
+.secondary {
+  min-height: 52px;
+  border: 1.5px solid var(--sea);
+  background: none;
+  color: var(--sea);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.alignStart {
+  align-self: flex-start;
+}

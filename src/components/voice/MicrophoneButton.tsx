@@ -1,5 +1,5 @@
 import { Icon } from '@/components/ui/Icon';
-import type { VoiceStatus } from '@/hooks/useVoiceConversation';
+import type { VoiceStatus } from '@/hooks/useConversation';
 import styles from './MicrophoneButton.module.css';
 
 interface MicrophoneButtonProps {
@@ -9,12 +9,7 @@ interface MicrophoneButtonProps {
   onClick: () => void;
 }
 
-export function MicrophoneButton({
-  status,
-  callActive,
-  disabled,
-  onClick,
-}: MicrophoneButtonProps) {
+export function MicrophoneButton({ status, callActive, disabled, onClick }: MicrophoneButtonProps) {
   const label = getLabel(status, callActive);
 
   return (

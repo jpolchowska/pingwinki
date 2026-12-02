@@ -1,5 +1,8 @@
 // Types for backend.js. They describe the assistant's public API and do not change its code.
 
+/** One accessibility fact: [label, description]. The description may contain HTML entities. */
+export type AccessibilityRow = [label: string, description: string];
+
 export interface AssistantRecord {
   id: string;
   kind: 'event' | 'place';
@@ -11,6 +14,12 @@ export interface AssistantRecord {
   end: string;
   price: 'free' | 'paid' | 'unknown';
   priceText: string;
+  about: string;
+  tags: string[];
+  access: Partial<Record<string, AccessibilityRow>>;
+  map: string;
+  latitude?: number | null;
+  longitude?: number | null;
   sources: [label: string, url: string][];
 }
 

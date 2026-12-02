@@ -1,0 +1,50 @@
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.message img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding-top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.bubble {
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--tint);
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+
+.mine {
+  justify-content: flex-end;
+}
+
+.mine .bubble {
+  max-width: 82%;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--sea);
+  color: #fff;
+}
+
+.noted {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: -4px;
+  color: var(--muted);
+}
+
+.more {
+  align-self: flex-start;
+}

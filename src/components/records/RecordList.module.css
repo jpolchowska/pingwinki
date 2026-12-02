@@ -1,10 +1,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  align-self: stretch;
-  margin-top: 12px;
   padding: 0 14px;
-  border-top: 1px solid var(--line);
   border-radius: 16px;
   background: #fff;
   text-align: left;
@@ -14,7 +11,11 @@
   border-top: 1px solid var(--line);
 }
 
-.event {
+.compact {
+  align-self: stretch;
+}
+
+.row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 18px;
   align-items: start;
@@ -48,12 +49,12 @@
   overflow-wrap: break-word;
 }
 
-.event:hover strong {
+.row:hover strong {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.detail {
+.muted {
   color: var(--muted);
 }
 
@@ -62,13 +63,7 @@
   font-weight: 700;
 }
 
-.source {
-  color: var(--sea);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.event svg {
+.row svg {
   grid-area: 1 / 2 / 3;
   align-self: center;
   color: var(--sea);

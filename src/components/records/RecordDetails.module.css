@@ -1,0 +1,103 @@
+.title {
+  margin: 4px 0 8px;
+  font-size: 1.6rem;
+  overflow-wrap: break-word;
+}
+
+.about {
+  margin-bottom: 16px;
+}
+
+.facts {
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.facts div + div {
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.map {
+  margin-top: 12px;
+}
+
+.forYou {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--tint);
+}
+
+.forYou li {
+  padding: 8px 0;
+  border-top: 1px solid #bdd6e6;
+}
+
+.forYou li strong {
+  display: block;
+}
+
+.question {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  user-select: all;
+}
+
+.forYou button {
+  background: #fff;
+}
+
+.access {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.access h2 {
+  margin-bottom: 4px;
+}
+
+.access li {
+  padding: 8px 0;
+}
+
+.access li strong {
+  display: block;
+}
+
+.gap {
+  color: var(--muted);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}

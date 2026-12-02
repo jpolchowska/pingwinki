@@ -1,0 +1,49 @@
+.tabs {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 8px;
+  background: #fff;
+  box-shadow: 0 -1px 0 var(--line);
+}
+
+.twoTabs {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.tabs a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 62px;
+  color: #5c7688;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.tabs svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tabs a[aria-current='page'] {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.tabs a[aria-current='page'] svg {
+  stroke-width: 2.5;
+}
+
+.tabs a[aria-current='page']::before {
+  position: absolute;
+  top: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--amber);
+  content: '';
+}
