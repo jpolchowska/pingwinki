@@ -398,8 +398,8 @@ h1,h2{color:var(--navy)}
 #interface-choice .option:has(input:checked){background:none;color:var(--navy)}
 #interface-choice .primary{background:var(--amber);color:var(--navy)}
 #interface-choice [role="alert"]:not(:empty){margin-top:12px}
-#interface-choice [data-cancel]{margin-top:8px;width:100%}
-.holder[hidden],.app[hidden],#interface-choice [data-cancel][hidden]{display:none}
+#interface-choice :is([data-cancel],[data-temporary]){margin-top:8px;width:100%}
+.holder[hidden],.app[hidden],#interface-choice button[hidden]{display:none}
 @media (max-width:500px){
 body:has(.screen > #interface-choice:not([hidden])){align-items:stretch}
 .holder:has(.screen > #interface-choice:not([hidden])){width:100%;height:100%}
@@ -439,6 +439,7 @@ body:has(.screen > #interface-choice:not([hidden])){align-items:stretch}
       <button class="primary" type="submit">Otwórz interfejs</button>
       <button class="textlink" type="button" data-cancel hidden>Anuluj</button>
       <p role="alert"></p>
+      <button class="textlink" type="button" data-temporary hidden>Otwórz bez zapisywania</button>
     </form>
   </main>
 </div>

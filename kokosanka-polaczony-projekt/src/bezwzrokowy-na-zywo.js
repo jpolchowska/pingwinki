@@ -59,7 +59,6 @@ export function connectLiveVoice({ context, greet, language, onReady, onStatus, 
   function stop() {
     if (closed) return;
     closed = true;
-    plan.finish();
     clearTimeout(quiet);
     clearTimeout(openingTimer);
     return session?.endSession().catch(() => {});

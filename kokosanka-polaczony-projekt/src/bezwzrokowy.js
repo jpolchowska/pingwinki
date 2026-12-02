@@ -2,7 +2,7 @@ import { askAgent, records, resetAgent, today } from './backend.js';
 import { copy, preferredLanguage, saveLanguage } from './bezwzrokowy-jezyk.js';
 import { connectLiveVoice } from './bezwzrokowy-na-zywo.js';
 import { changeMode } from './tryb.js';
-import { asksToReadPlan, readPlan } from './plan-dnia.js';
+import { readPlan } from './plan-dnia.js';
 import { readPreferences } from './preferences.js';
 import { kokosankaIdentity, kokosankaOpening, kokosankaProgress } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
@@ -285,9 +285,9 @@ function sendPending(current) {
 }
 
 function send(prompt, trigger) {
-  if (!textBusy && asksToReadPlan(prompt) && readPlan()) {
+  if (!textBusy && trigger.id === 'read' && readPlan()) {
     stopLive();
-    void textReply(prompt);
+    void textReply(language === 'en' ? 'Read my current plan.' : 'Odczytaj mój aktualny plan.');
     return;
   }
   if (!live) {
@@ -406,10 +406,16 @@ languageSelect.addEventListener('change', () => {
 });
 
 mode.value = 'bezwzrokowy';
+const temporaryButton = get('temporary-mode');
 get('settings').addEventListener('submit', async event => {
   event.preventDefault();
   const saved = await changeMode(mode.value, 'bezwzrokowy', '', closeBlindSession);
   get('settings-status').textContent = saved ? words.modeSaved : words.modeNotSaved;
+  temporaryButton.hidden = saved;
+});
+temporaryButton.addEventListener('click', () => {
+  temporaryButton.hidden = true;
+  void changeMode(mode.value, 'bezwzrokowy', '', closeBlindSession, true);
 });
 function closeBlindSession() {
   const closing = stopLive();

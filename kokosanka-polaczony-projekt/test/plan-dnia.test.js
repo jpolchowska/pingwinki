@@ -18,11 +18,18 @@ test('plan survives a new session and Plan B preserves the current plan', () => 
 
   const voice = trackVoicePlan();
   voice.prompt('Przesuń muzeum na 17:00');
+  voice.reply('Sprawdzam dostępne godziny otwarcia muzeum.');
+  voice.finish();
+  assert.deepEqual(readPlan(), answer);
   voice.reply('Zaktualizowany plan: o 14:00 spacer, a o 17:00 muzeum.');
   voice.finish();
   assert.match(readPlan().text, /17:00/);
   assert.equal(asksToReadPlan('Pokaż plan dnia'), true);
-  assert.equal(asksToReadPlan('Reply in English. Read my current plan. If there is no plan yet, suggest one.'), true);
+  assert.equal(asksToReadPlan('Reply in English. Read my current plan.'), true);
+  assert.equal(asksToReadPlan('Pokaż plan dnia. Potem zamień spacer na muzeum.'), false);
+  voice.reply('Zaktualizowany plan: o 16:00 kino, a o 18:00 teatr.');
+  voice.finish();
+  assert.match(readPlan().text, /17:00/);
   assert.equal(asksToReadPlan('Zmień plan'), false);
   clearPlan();
   assert.equal(readPlan(), null);

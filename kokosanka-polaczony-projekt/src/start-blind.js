@@ -1,6 +1,7 @@
-import { focusModeHeading, openMode, savedMode } from './tryb.js';
+import { focusModeHeading, openMode, savedMode, temporaryMode } from './tryb.js';
 
-if (savedMode() === 'bezwzrokowy') {
+const temporary = temporaryMode();
+if ((temporary ?? savedMode()) === 'bezwzrokowy') {
   import('./bezwzrokowy.js').then(() => {
     const main = document.querySelector('main');
     main.hidden = false;
@@ -9,5 +10,5 @@ if (savedMode() === 'bezwzrokowy') {
     document.querySelector('#startup-error').hidden = false;
   });
 } else {
-  openMode('standardowy');
+  openMode('standardowy', { temporary: Boolean(temporary) });
 }

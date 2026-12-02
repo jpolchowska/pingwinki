@@ -1,5 +1,6 @@
 const modeKey = 'gdansk-app-mode';
 const focusParam = 'zmiana-interfejsu';
+const temporaryParam = 'tryb-sesji';
 const paths = { standardowy: './index.html', bezwzrokowy: './bezwzrokowy.html' };
 
 function isMode(mode) {
@@ -15,24 +16,32 @@ export function savedMode() {
   }
 }
 
-export function openMode(mode, { focus = false, hash = '' } = {}) {
+export function temporaryMode() {
+  const mode = new URLSearchParams(location.search).get(temporaryParam);
+  return isMode(mode) ? mode : null;
+}
+
+export function openMode(mode, { focus = false, hash = '', temporary = false } = {}) {
   const url = new URL(paths[mode], location.href);
   if (focus) url.searchParams.set(focusParam, '1');
+  if (temporary) url.searchParams.set(temporaryParam, mode);
   if (mode === 'standardowy') url.hash = hash;
   location.replace(url);
 }
 
 let switching = false;
 
-export async function changeMode(mode, currentMode, hash, closeSession) {
+export async function changeMode(mode, currentMode, hash, closeSession, temporary = false) {
   if (switching) return true;
   if (!isMode(mode)) return false;
-  try {
-    localStorage.setItem(modeKey, mode);
-  } catch {
-    return false;
+  if (!temporary) {
+    try {
+      localStorage.setItem(modeKey, mode);
+    } catch {
+      return false;
+    }
   }
-  if (mode !== currentMode) {
+  if (mode !== currentMode || (temporaryMode() && !temporary)) {
     switching = true;
     if (closeSession) {
       // SDK may wait on the network when closing a dropped connection.
@@ -45,7 +54,7 @@ export async function changeMode(mode, currentMode, hash, closeSession) {
       } catch { /* Do not keep the user on the old interface. */ }
       finally { clearTimeout(timeout); }
     }
-    openMode(mode, { focus: true, hash });
+    openMode(mode, { focus: true, hash, temporary });
   }
   return true;
 }

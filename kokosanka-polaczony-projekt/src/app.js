@@ -184,7 +184,10 @@ async function converse() {
         messages.push({from: 'bot', text, ids: talk.answer.ids, more: talk.answer.more});
         voiceRender();
       },
-      onEnd: () => { talk = {...talk, state: 'idle'}; voiceRender(); },
+      onEnd: failed => {
+        talk = {...talk, state: 'idle', problem: failed ? 'Połączenie głosowe zostało przerwane. Spróbuj ponownie albo napisz na czacie.' : ''};
+        voiceRender();
+      },
     });
     if (!connection) return;
     if (talk.state === 'thinking') { talk.state = 'listening'; voiceRender(); }
@@ -375,8 +378,8 @@ const PAGES = {
 const parse = hash => {
   const [name, id] = hash.split('/');
   if (['wydarzenie', 'miejsce'].includes(name) && byId(id)) return [name, id];
-  if (name === 'mapa') return [name, AREAS[id] ? id : undefined];
-  return [PAGES[name] && !['wydarzenie', 'miejsce'].includes(name) ? name : 'czat'];
+  if (name === 'mapa') return [name, Object.hasOwn(AREAS, id) ? id : undefined];
+  return [Object.hasOwn(PAGES, name) && !['wydarzenie', 'miejsce'].includes(name) ? name : 'czat'];
 };
 const render = () => {
   document.documentElement.classList.toggle('big', prefs.big);

@@ -7,7 +7,7 @@ import { asksAboutWeather, weatherContext } from './weather.js';
 import { recommendationRequest, selectCandidates } from './recommendations.js';
 import { createTools, DISTRICTS, todayInGdansk, nowInGdansk } from './tools.js';
 import { asksAboutMass, massEvents, massSearch } from './recurring-masses.js';
-import { asksToReadPlan, planContext, planInstruction, readPlan, rememberPlan, trackVoicePlan } from './plan-dnia.js';
+import { asksToReadPlan, hasPlanHeading, planContext, planInstruction, readPlan, rememberPlan, trackVoicePlan } from './plan-dnia.js';
 import { readPreferences } from './preferences.js';
 
 const zone = 'Europe/Warsaw';
@@ -186,10 +186,13 @@ export async function startVoice({ onStatus, onMode, onUser, onAgent, onEnd }) {
     onDisconnect: () => {
       if (voice !== active) return;
       voice = undefined;
-      plan.finish();
       onEnd?.();
     },
-    onError: () => {},
+    onError: () => {
+      if (voice !== active) return;
+      void stopVoice();
+      onEnd?.(true);
+    },
   }).then(async connection => {
     if (voice !== active) {
       await connection.endSession();
@@ -203,13 +206,11 @@ export async function startVoice({ onStatus, onMode, onUser, onAgent, onEnd }) {
     await stopVoice();
     throw error;
   });
-  active.finishPlan = plan.finish;
   return active.ready;
 }
 export async function stopVoice() {
   const current = voice;
   voice = undefined;
-  current?.finishPlan();
   await current?.connection?.endSession().catch(() => {});
 }
 const unavailable = { text: 'Nie udało się połączyć z Kokosanką. Spróbuj ponownie albo sprawdź listę wydarzeń.' };
@@ -295,7 +296,8 @@ function checkSelection(answer, guard) {
     const venue = [event.churchId ? null : event.venue, event.address].filter(Boolean).join(', ');
     return [event.title, when, venue, price].filter(Boolean).join(' · ');
   });
-  return { text: guard.lead + lines.join('\n\n'), ids };
+  const planLabel = hasPlanHeading(answer.text) ? (english ? 'Day plan:\n' : 'Plan dnia:\n') : '';
+  return { text: planLabel + guard.lead + lines.join('\n\n'), ids };
 }
 
 function answerAboutMass(question, prefs, language) {
