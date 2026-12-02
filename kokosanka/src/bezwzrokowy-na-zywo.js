@@ -1,5 +1,4 @@
 import { Conversation } from '@elevenlabs/client';
-import greetingUrl from './powitanie-kokosanki.wav?url';
 const agentId = import.meta.env.VITE_ELEVENLABS_AGENT_ID || 'agent_5401m8rvfzntf51bep1sy6bxxqj1';
 
 function wave(chunks, sampleRate) {
@@ -31,13 +30,10 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
   let ready = false;
   let heardOpening = false;
   let openingFinished = false;
-  let greetingFinished = !greet;
   let openingTimer;
-  let greetingTimer;
-  const greeting = greet ? new Audio(greetingUrl) : null;
 
   function finishOpening() {
-    if (closed || ready || !session || !openingFinished || !greetingFinished) return;
+    if (closed || ready || !session || !openingFinished) return;
     ready = true;
     clearTimeout(openingTimer);
     session.setVolume({ volume: 1 });
@@ -45,21 +41,11 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
     onReady();
   }
 
-  function finishGreeting() {
-    if (closed || greetingFinished) return;
-    clearTimeout(greetingTimer);
-    greetingFinished = true;
-    greeting.pause();
-    finishOpening();
-  }
-
   function stop() {
     if (closed) return;
     closed = true;
     clearTimeout(quiet);
     clearTimeout(openingTimer);
-    clearTimeout(greetingTimer);
-    greeting?.pause();
     void session?.endSession().catch(() => {});
   }
 
@@ -74,7 +60,7 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
     textOnly: false,
     connectionType: 'websocket',
     onConversationCreated: connection => {
-      connection.setVolume({ volume: 0 });
+      connection.setVolume({ volume: greet ? 1 : 0 });
       connection.setMicMuted(true);
     },
     onConversationMetadata: data => {
@@ -125,13 +111,7 @@ export function connectLiveVoice({ context, greet, onReady, onStatus, onMessage,
       openingFinished = true;
       finishOpening();
     }, 7500);
-    if (greeting) {
-      onStatus('Kokosanka wita się.', 'greeting');
-      greeting.addEventListener('ended', finishGreeting, { once: true });
-      greeting.addEventListener('error', finishGreeting, { once: true });
-      greetingTimer = setTimeout(finishGreeting, 7000);
-      void greeting.play().catch(finishGreeting);
-    }
+    if (greet && !openingFinished) onStatus('Kokosanka wita się.', 'greeting');
     finishOpening();
   }).catch(error => {
     const cause = error.cause ?? error;

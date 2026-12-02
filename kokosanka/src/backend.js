@@ -1,5 +1,5 @@
 import { Conversation } from '@elevenlabs/client';
-import { kokosankaIdentity } from './tozsamosc-kokosanki.js';
+import { kokosankaIdentity, kokosankaOpening } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
 import placeData from './data/places.json';
 import recreation from './data/recreation.json';
@@ -249,7 +249,7 @@ export async function askAgent(question, prefs) {
             agentId, textOnly: true, connectionType: 'websocket',
             onMessage: ({ role, message }) => {
               if (token !== generation || role !== 'agent' || !message.trim() ||
-                /^Dzień dobry! Jestem asystentem Gdańsk na dziś\./i.test(message)) return;
+                kokosankaOpening.test(message)) return;
               finish(parseAnswer(message));
             },
             onDisconnect: () => { if (token === generation) disconnect(); },

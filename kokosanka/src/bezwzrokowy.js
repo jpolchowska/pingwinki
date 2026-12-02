@@ -1,7 +1,7 @@
 import { askAgent, records, resetAgent, today } from './backend.js';
 import { connectLiveVoice } from './bezwzrokowy-na-zywo.js';
 import { modeKey, savedMode } from './tryb.js';
-import { kokosankaIdentity } from './tozsamosc-kokosanki.js';
+import { kokosankaIdentity, kokosankaOpening } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
 import placeData from './data/places.json';
 import recreation from './data/recreation.json';
@@ -16,7 +16,6 @@ const player = get('live-audio');
 const mode = get('mode');
 const catalogById = new Map([...eventData.events, ...placeData.places, ...recreation].map(item => [item.id, item]));
 const decoder = document.createElement('textarea');
-const openingMessage = /^(?:Dzień dobry! Jestem asystentem Gdańsk na dziś\.|Cześć! Pomogę Ci znaleźć coś ciekawego)/i;
 const progressMessage = /^(?:już sprawdzam|sprawdzam|chwileczkę|chwila|moment)[.!…\s]*$/i;
 const liveCommands = {
   read: 'Odczytaj mój aktualny plan. Jeśli jeszcze go nie ma, zaproponuj plan na podstawie ustaleń z rozmowy. Jeśli brakuje terminu lub informacji o dostępnym czasie, dopytaj.',
@@ -249,7 +248,7 @@ function startLive(prompt, trigger = conversation) {
           status('Rozmowa zakończona. Mikrofon wyłączony.');
         }
       } else {
-        const substantive = !openingMessage.test(message) && !progressMessage.test(message);
+        const substantive = !kokosankaOpening.test(message) && !progressMessage.test(message);
         if (current.pending?.sent && eventId > current.pending.afterEventId && substantive) {
           clearTimeout(current.timer);
           current.pending = null;
