@@ -1,5 +1,5 @@
 import { Conversation } from '@elevenlabs/client';
-import { kokosankaEnglish, kokosankaIdentity, kokosankaOpening } from './tozsamosc-kokosanki.js';
+import { kokosankaEnglish, kokosankaIdentity, kokosankaOpening, kokosankaProgress } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
 import placeData from './data/places.json';
 import recreation from './data/recreation.json';
@@ -271,7 +271,7 @@ export async function askAgent(question, prefs, language = 'pl') {
             agentId, textOnly: true, connectionType: 'websocket',
             onMessage: ({ role, message }) => {
               if (token !== generation || role !== 'agent' || !message.trim() ||
-                kokosankaOpening.test(message)) return;
+                kokosankaOpening.test(message) || kokosankaProgress.test(message)) return;
               finish(parseAnswer(message));
             },
             onDisconnect: () => { if (token === generation) disconnect(); },

@@ -2,7 +2,7 @@ import { askAgent, records, resetAgent, today } from './backend.js';
 import { copy, preferredLanguage, saveLanguage } from './bezwzrokowy-jezyk.js';
 import { connectLiveVoice } from './bezwzrokowy-na-zywo.js';
 import { modeKey, savedMode } from './tryb.js';
-import { kokosankaIdentity, kokosankaOpening } from './tozsamosc-kokosanki.js';
+import { kokosankaIdentity, kokosankaOpening, kokosankaProgress } from './tozsamosc-kokosanki.js';
 import eventData from './data/events.json';
 import placeData from './data/places.json';
 import recreation from './data/recreation.json';
@@ -20,7 +20,6 @@ const languageLabel = get('language-label');
 const englishLanguageLabel = languageLabel.querySelector('[lang="en"]');
 const catalogById = new Map([...eventData.events, ...placeData.places, ...recreation].map(item => [item.id, item]));
 const decoder = document.createElement('textarea');
-const progressMessage = /^(?:już sprawdzam|sprawdzam|chwileczkę|chwila|moment|let me check|i(?:['’]m| am) checking|one moment|just a moment)[.!…\s]*$/i;
 const endRequest = /^(?:zakończ|zakończ rozmowę|koniec rozmowy|stop|(?:end|finish|stop)(?: the| this)? (?:conversation|call))[.! ]*$/i;
 
 let language = preferredLanguage();
@@ -251,7 +250,7 @@ function startLive(prompt, trigger = conversation) {
           status(words.ended);
         }
       } else {
-        const substantive = !kokosankaOpening.test(message) && !progressMessage.test(message);
+        const substantive = !kokosankaOpening.test(message) && !kokosankaProgress.test(message);
         if (current.pending?.sent && eventId > current.pending.afterEventId && substantive) {
           clearTimeout(current.timer);
           current.pending = null;
