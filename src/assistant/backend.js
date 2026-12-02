@@ -151,6 +151,15 @@ const greetingVariables = async () => ({
   pogoda_powitanie: await Promise.race([weatherGreeting(), new Promise(resolve => setTimeout(() => resolve(''), 2500))]),
 });
 
+// ---- „Mój plan”: Kokosanka wie, co użytkownik ma zapisane (na starcie rozmowy i po każdej zmianie) ----
+let savedPlan = '';
+export function setSavedPlan(text) {
+  if (text === savedPlan) return;
+  savedPlan = text;
+  voice?.sendContextualUpdate(text);
+  session?.sendContextualUpdate(text);
+}
+
 // ---- Rozmowa głosowa: głos, język i przerywanie ustawione w panelu ElevenLabs ----
 let voice;
 export const voiceActive = () => Boolean(voice);
@@ -175,6 +184,7 @@ export async function startVoice({ onStatus, onMode, onUser, onAgent, onEnd }) {
   });
   voice.sendContextualUpdate(`${dateContext()} ${dynamicVariables.pogoda_powitanie ? `Pogoda teraz: ${dynamicVariables.pogoda_powitanie} Szczegóły i prognoza: sprawdz_pogode.` : 'Pogody nie udało się pobrać.'}` +
     ' Pytania o msze i roraty sprawdzaj narzędziem szukaj_wydarzen z kategorią msza lub roraty i datą podaną przez rozmówcę. Podawaj godziny z wyników.');
+  if (savedPlan) voice.sendContextualUpdate(savedPlan);
   return voice;
 }
 export async function stopVoice() {
@@ -233,7 +243,9 @@ function parseAnswer(message) {
   const nearby = near.length ? { points: near, origin: agentTools.state.origin } : undefined;
   // Trasa z prowadz_do / prowadz_do_miejsca – w czacie pokazujemy przycisk „Otwórz trasę w Google Maps”.
   const route = agentTools.state.lastRoute ?? undefined;
-  return { text: marker ? message.slice(0, marker.index).trim() : message, ids: ids.slice(0, 3), more: ids.slice(3), nearby, route };
+  // Plan dnia z uloz_plan_dnia / zmien_plan – pod odpowiedzią przycisk „Zapisz w Mój plan”.
+  const dayPlan = agentTools.state.lastPlan ?? undefined;
+  return { text: marker ? message.slice(0, marker.index).trim() : message, ids: ids.slice(0, 3), more: ids.slice(3), nearby, route, dayPlan };
 }
 
 function checkSelection(answer, guard) {
@@ -308,6 +320,7 @@ export async function askAgent(question, prefs) {
     agentTools.state.lastHits = [];
     agentTools.state.lastNearby = [];
     agentTools.state.lastRoute = null;
+    agentTools.state.lastPlan = null;
     void (async () => {
       try {
         // Pytania o miejsca (restauracja, kawiarnia, toaleta…) idą prosto do Kokosanki (szukaj_w_poblizu),
@@ -388,6 +401,7 @@ export async function askAgent(question, prefs) {
             'Informacje o pogodzie podawaj tylko na podstawie prognozy przekazanej dla bieżącego pytania. Nie zakładaj pogody na podstawie pory roku.',
             context,
           ].join('\n'));
+          if (savedPlan) session.sendContextualUpdate(savedPlan);
         }
         session.sendContextualUpdate(`Preferencje na tę odpowiedź: ${prefs.simple ? 'tryb prosty, jedna propozycja lub krótki plan' : 'widok podstawowy'}, ${prefs.free ? 'tylko bezpłatne' : 'bez filtra ceny'}, ${prefs.until === 'late' ? 'bez limitu godziny' : 'do godziny ' + prefs.until + ':00'}. Potrzeby: ${prefs.needs.map(id => preferences[id]).filter(Boolean).join(', ') || 'brak'}.`);
         const parties = partyContext(question);

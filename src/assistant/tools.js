@@ -227,7 +227,7 @@ const openTab = url => {
  * @param {(origin: {lat:number, lon:number}, name: string) => void} [deps.onOrigin]
  */
 export function createTools({ events, places, onShow, onOrigin, massEvents, shownMasses, onMassHits }) {
-  const state = { origin: null, originName: '', lastHits: [], lastNearby: [], lastRoute: null };
+  const state = { origin: null, originName: '', lastHits: [], lastNearby: [], lastRoute: null, lastPlan: null };
   const byId = id => {
     const key = String(id).trim();
     return shownMasses?.get(key) ?? events.find(e => e.id === key);
@@ -381,8 +381,15 @@ export function createTools({ events, places, onShow, onOrigin, massEvents, show
     state.plan = { opt, plan };
     const ids = plan.items.filter(i => i.type === 'event').map(i => i.e.id);
     state.lastHits = plan.items.filter(i => i.type === 'event').map(i => i.e);
+    // Plan z ZAPLANOWANYMI godzinami (z przerwami) – do zapisania w „Mój plan” i w kalendarzu telefonu.
+    state.lastPlan = ids.length ? {
+      date: opt.data,
+      items: plan.items.map(i => i.type === 'event'
+        ? { id: i.e.id, title: i.e.title, start: hhmm(i.s), end: hhmm(i.end) }
+        : { id: null, title: i.label[0].toUpperCase() + i.label.slice(1), start: hhmm(i.start), end: hhmm(i.end) }),
+    } : null;
     // plan: true → na mapie numerowane punkty i linia od startu w kolejności planu
-    if (ids.length) onShow?.(ids, { map: true, plan: true, origin: state.origin });
+    if (ids.length) onShow?.(ids, { map: true, plan: true, origin: state.origin, dayPlan: state.lastPlan });
     return planText(opt, plan, changed);
   }
 

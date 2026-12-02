@@ -2,6 +2,7 @@
 
 import { AnswerMap } from '@/components/map/AnswerMap';
 import { NearbyMap } from '@/components/map/NearbyMap';
+import { SaveDayPlan } from '@/components/plan/SaveButtons';
 import buttons from '@/components/ui/buttons.module.css';
 import { answerIds, type Answer } from '@/lib/answers';
 import { useAssistant } from '@/providers/AssistantProvider';
@@ -32,6 +33,7 @@ export function AnswerResults({ answer, onChange }: AnswerResultsProps) {
       )}
       {answer.nearby && answer.nearby.points.length > 0 && <NearbyMap nearby={answer.nearby} />}
       <ResultList answer={answer} onChange={onChange} />
+      {answer.dayPlan && answer.dayPlan.items.length > 0 && <SaveDayPlan plan={answer.dayPlan} />}
     </>
   );
 }

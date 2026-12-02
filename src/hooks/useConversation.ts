@@ -86,7 +86,7 @@ export function useConversation() {
   // places from OpenStreetMap or a route button.
   useEffect(() => {
     if (!assistant) return;
-    assistant.onAgentShow((ids, { map, plan, origin, route, nearby } = {}) => {
+    assistant.onAgentShow((ids, { map, plan, origin, route, nearby, dayPlan } = {}) => {
       if (!assistant.voiceActive()) return;
       const shown = ids.filter((id) => findRecord(id));
       if (shown.length === 0 && !route && !nearby?.length) return;
@@ -96,6 +96,7 @@ export function useConversation() {
             more: shown.slice(3),
             map: map ? shown : undefined,
             plan: plan ? { origin: origin ?? null } : undefined,
+            dayPlan: plan ? dayPlan : undefined,
             nearby: undefined,
           }
         : {};
@@ -107,6 +108,7 @@ export function useConversation() {
           more: undefined,
           map: undefined,
           plan: undefined,
+          dayPlan: undefined,
         });
       }
       updateVoice({ answer: { ...(voiceRef.current.answer ?? { text: '' }), ...found, route } });
