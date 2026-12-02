@@ -1,11 +1,10 @@
 'use client';
 
 import { AnswerMap } from '@/components/map/AnswerMap';
-import { AreaMap } from '@/components/map/AreaMap';
+import { RecordsMap } from '@/components/map/RecordsMap';
 import buttons from '@/components/ui/buttons.module.css';
 import { answerIds, type Answer } from '@/lib/answers';
-import { areaOf } from '@/lib/map';
-import { useMapData } from '@/components/map/useMapData';
+import { pointOf } from '@/lib/map';
 import { useAssistant } from '@/providers/AssistantProvider';
 import { usePreferences } from '@/providers/PreferencesProvider';
 import { RecordCard } from './RecordCard';
@@ -50,19 +49,18 @@ function ResultList({ answer, onChange }: AnswerResultsProps) {
 
 function SingleResult({ answer, onChange }: AnswerResultsProps) {
   const { findRecord } = useAssistant();
-  const map = useMapData();
   const records = answerIds(answer).flatMap((id) => findRecord(id) ?? []);
 
   if (records.length === 0) return answer.map ? <AnswerMap ids={answer.map} /> : null;
 
   const position = (answer.pick ?? 0) % records.length;
   const record = records[position]!;
-  const area = map && records.length === 1 ? areaOf(record, map) : null;
+  const onMap = records.length === 1 && pointOf(record) !== null;
 
   return (
     <>
       <RecordCard record={record} />
-      {answer.map && area && <AreaMap area={area} records={records} />}
+      {answer.map && onMap && <RecordsMap records={records} label="Mapa z miejscem wydarzenia" height={220} />}
       {records.length > 1 && (
         <button
           type="button"

@@ -62,7 +62,7 @@ test('skips events with only a date range and cancelled events', () => {
   const cancelled = make({ id: 'nck-3', status: 'cancelled' });
   const { events, summary } = toAppData([periodOnly, cancelled, make({})], places);
   assert.deepEqual(events.events.map((e) => e.id), ['nck-1']);
-  assert.deepEqual(summary, { appEvents: 1, skippedPeriodOnly: 1, skippedCancelled: 1 });
+  assert.deepEqual(summary, { appEvents: 1, skippedPeriodOnly: 1, skippedCancelled: 1, skippedRegular: 0 });
 });
 
 test('gives every session its own unique ID', () => {
@@ -96,4 +96,20 @@ test('an unlinked place has no position and keeps the source text', () => {
 test('uses the summer offset in Gdańsk too', () => {
   assert.equal(isoInWarsaw('2027-07-01', '18:00'), '2027-07-01T18:00:00+02:00');
   assert.equal(isoInWarsaw('2026-12-01', '18:00'), '2026-12-01T18:00:00+01:00');
+});
+
+test('shows regular Masses in the church description, not as events', () => {
+  const church = {
+    ...places[0]!,
+    id: 'kosciol',
+    category: 'churches' as const,
+    openingHours: null,
+    regularSchedule: { text: 'Stały rozkład mszy: nd 10:00.' },
+  };
+  const mass = make({ id: 'parafie-kosciol', sources: [{ sourceId: 'parafie', url: 'https://example.com', fetchedAt: '2026-12-02T00:00:00+01:00' }] });
+  const { events, places: appPlaces, summary } = toAppData([mass, make({})], [church]);
+  assert.deepEqual(events.events.map((e) => e.id), ['nck-1']);
+  assert.equal(summary.skippedRegular, 1);
+  assert.match(appPlaces.places[0]!.description ?? '', /^Stały rozkład mszy: nd 10:00./);
+  assert.equal(appPlaces.places[0]!.category, 'kosciol');
 });

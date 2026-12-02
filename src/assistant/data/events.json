@@ -4,17 +4,17 @@
     {
       "id": "gak-33717",
       "title": "Gwiazda betlejemska z krepiny | warsztaty rękodzieła",
-      "description": "Cena według źródła: bezpłatny, bez zapisów. Dla kogo: bez ograniczeń wiekowych.",
+      "description": "Sala: ul. Nowiny 2B, Gdańsk Orunia. Cena według źródła: bezpłatny, bez zapisów. Dla kogo: bez ograniczeń wiekowych.",
       "category": "warsztaty",
       "startTime": "2026-12-02T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2B, Gdańsk Orunia",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -25,7 +25,33 @@
       },
       "sourceUrl": "https://gak.gda.pl/gwiazda-betlejemska-z-krepiny-warsztaty-rekodziela/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
+    },
+    {
+      "id": "gak-33879",
+      "title": "Świąteczny grudzień w GAK!",
+      "description": null,
+      "category": "inne",
+      "startTime": "2026-12-02T17:00:00+01:00",
+      "endTime": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
+      "pricePLN": null,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://gak.gda.pl/swiateczny-grudzien-w-gak/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43952",
@@ -51,7 +77,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Malgorzata-i-Wojtek-Tremiszewscy-Piotr-Pawlak,w,43952",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:07.971Z"
+      "fetchedAt": "2026-12-02T01:31:56.432Z"
     },
     {
       "id": "gdansk-43970",
@@ -77,7 +103,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Kim-byl-Henryk-Tomaszewski,w,43970",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:16.663Z"
+      "fetchedAt": "2026-12-02T01:32:04.766Z"
     },
     {
       "id": "gdansk-43971",
@@ -103,22 +129,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Przejscie-Pasaiste-Passage,w,43971",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:18.557Z"
+      "fetchedAt": "2026-12-02T01:32:06.453Z"
     },
     {
       "id": "gdansk-43978",
       "title": "Świąteczne dekoracje z krepiny",
-      "description": null,
+      "description": "Sala: ul. Nowiny 2B, Gdańsk Orunia.",
       "category": "warsztaty",
       "startTime": "2026-12-02T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2B, Gdańsk Orunia",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -129,22 +155,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Swiateczne-dekoracje-z-krepiny,w,43978",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:20.364Z"
+      "fetchedAt": "2026-12-02T01:32:07.957Z"
     },
     {
       "id": "ikm-kino-ikm-klub-filmowy-widzialnych-palestine-86-pokaz-z-dyskusja",
       "title": "KINO IKM: Klub filmowy Widzialnych – Palestine 36. Pokaz z dyskusją",
-      "description": "Cena według źródła: Bilety w cenie 15/22 zł (ulgowy/normalny) do kupienia [TUTAJ].",
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska. Cena według źródła: Bilety w cenie 15/22 zł (ulgowy/normalny) do kupienia [TUTAJ].",
       "category": "kino",
       "startTime": "2026-12-02T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -154,8 +180,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/kino-ikm-klub-filmowy-widzialnych-palestine-86-pokaz-z-dyskusja/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:04.729Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:11.472Z"
     },
     {
       "id": "wbpg-baletowe-demi-plie-w-bibliotece-ratuszowej-3",
@@ -164,13 +190,13 @@
       "category": "inne",
       "startTime": "2026-12-02T11:45:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Ratuszowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-ratuszowa",
+      "venue": "Biblioteka Ratuszowa",
+      "address": "ul. Gościnna 1 80-032 Gdańsk Orunia",
+      "latitude": 54.32258038009792,
+      "longitude": 18.629181351609336,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -181,7 +207,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/baletowe-demi-plie-w-bibliotece-ratuszowej-3/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:23.477Z"
+      "fetchedAt": "2026-12-02T01:29:29.483Z"
     },
     {
       "id": "wbpg-spotkania-z-pania-bajka",
@@ -190,13 +216,13 @@
       "category": "kultura",
       "startTime": "2026-12-02T16:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Manhattan",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-manhattan",
+      "venue": "Biblioteka Manhattan",
+      "address": "al. Grunwaldzka 82 80-244 Gdańsk Wrzeszcz",
+      "latitude": 54.37740950468052,
+      "longitude": 18.604856616006142,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -207,7 +233,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkania-z-pania-bajka/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:24.863Z"
+      "fetchedAt": "2026-12-02T01:29:30.709Z"
     },
     {
       "id": "gdansk-43897",
@@ -233,7 +259,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Remont-Pomp-Grzeslaw-Nawrocki,w,43897",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:55.383Z"
+      "fetchedAt": "2026-12-02T01:31:43.020Z"
     },
     {
       "id": "gdansk-43958",
@@ -259,7 +285,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Warsztat-do-spektaklu-Syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza,w,43958",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:09.550Z"
+      "fetchedAt": "2026-12-02T01:32:56.329Z"
     },
     {
       "id": "gdansk-43997",
@@ -285,7 +311,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Pojedynek-artystow-EUROSHORTS-2026,w,43997",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:22.090Z"
+      "fetchedAt": "2026-12-02T01:32:09.568Z"
     },
     {
       "id": "nck-7303",
@@ -311,7 +337,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7303/kultura-tworzona-wspolnie-spotkanie-o-potrzebach-osob-z-niepelnosprawnosciami",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:56.881Z"
+      "fetchedAt": "2026-12-02T01:29:03.957Z"
     },
     {
       "id": "wbpg-36383",
@@ -320,13 +346,13 @@
       "category": "kultura",
       "startTime": "2026-12-03T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Kokoszki",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-kokoszki",
+      "venue": "Biblioteka Kokoszki",
+      "address": "ul. Azaliowa 18 80-177 Gdańsk Kokoszki",
+      "latitude": 54.35196410661082,
+      "longitude": 18.51003081600542,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -337,7 +363,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/36383/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:32.228Z"
+      "fetchedAt": "2026-12-02T01:29:37.583Z"
     },
     {
       "id": "wbpg-koncert-miedzypokoleniowy-niedoslowny",
@@ -346,13 +372,13 @@
       "category": "muzyka",
       "startTime": "2026-12-03T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Żabianka",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-zabianka",
+      "venue": "Biblioteka Żabianka",
+      "address": "ul. Gospody 3b 80-344 Gdańsk Żabianka",
+      "latitude": 54.420827,
+      "longitude": 18.5838657,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -363,7 +389,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/koncert-miedzypokoleniowy-niedoslowny/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:38.914Z"
+      "fetchedAt": "2026-12-02T01:29:42.632Z"
     },
     {
       "id": "wbpg-konsultacje-poetyckie-2",
@@ -372,13 +398,13 @@
       "category": "inne",
       "startTime": "2026-12-03T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -389,7 +415,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/konsultacje-poetyckie-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:29.099Z"
+      "fetchedAt": "2026-12-02T01:29:35.093Z"
     },
     {
       "id": "wbpg-legenda-o-smoku-wawelskim-teatrzyk-pacynkowy",
@@ -398,13 +424,13 @@
       "category": "teatr",
       "startTime": "2026-12-03T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Manhattan",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-manhattan",
+      "venue": "Biblioteka Manhattan",
+      "address": "al. Grunwaldzka 82 80-244 Gdańsk Wrzeszcz",
+      "latitude": 54.37740950468052,
+      "longitude": 18.604856616006142,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -415,7 +441,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/legenda-o-smoku-wawelskim-teatrzyk-pacynkowy/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:35.031Z"
+      "fetchedAt": "2026-12-02T01:29:40.100Z"
     },
     {
       "id": "wbpg-lets-talk-konwersacje-po-angielsku",
@@ -424,13 +450,13 @@
       "category": "inne",
       "startTime": "2026-12-03T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -441,7 +467,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/lets-talk-konwersacje-po-angielsku/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:30.530Z"
+      "fetchedAt": "2026-12-02T01:29:36.344Z"
     },
     {
       "id": "wbpg-spotkanie-klubu-origami",
@@ -450,13 +476,13 @@
       "category": "kultura",
       "startTime": "2026-12-03T16:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Manhattan",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-manhattan",
+      "venue": "Biblioteka Manhattan",
+      "address": "al. Grunwaldzka 82 80-244 Gdańsk Wrzeszcz",
+      "latitude": 54.37740950468052,
+      "longitude": 18.604856616006142,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -467,7 +493,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkanie-klubu-origami/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:33.657Z"
+      "fetchedAt": "2026-12-02T01:29:38.857Z"
     },
     {
       "id": "wbpg-wyklad-malgorzata-miesiak",
@@ -476,13 +502,13 @@
       "category": "kultura",
       "startTime": "2026-12-03T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Kolonia",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-kolonia",
+      "venue": "Biblioteka Kolonia",
+      "address": "ul. Manifestu Połanieckiego 32-34 80-406 Gdańsk Wrzeszcz",
+      "latitude": 54.387156603941044,
+      "longitude": 18.62400711600653,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -493,7 +519,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/wyklad-malgorzata-miesiak/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:36.488Z"
+      "fetchedAt": "2026-12-02T01:29:41.363Z"
     },
     {
       "id": "gdansk-43933",
@@ -519,7 +545,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Wernisaz-wystawy-Miedzy-Ziemia-a-Niebem,w,43933",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:23.542Z"
+      "fetchedAt": "2026-12-02T01:32:11.371Z"
     },
     {
       "id": "gdansk-43995",
@@ -545,7 +571,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Iwaszkiewicz-Przyjaciele-i-wrogowie,w,43995",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:25.254Z"
+      "fetchedAt": "2026-12-02T01:32:13.407Z"
     },
     {
       "id": "nck-7322",
@@ -571,7 +597,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7322/gala-wolontariatu-aktywni-w-miescie",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:56.123Z"
+      "fetchedAt": "2026-12-02T01:29:02.713Z"
     },
     {
       "id": "wbpg-koncert-swiateczny-solistow-trojmiejskiej-grupy-wokalnej",
@@ -580,13 +606,13 @@
       "category": "muzyka",
       "startTime": "2026-12-04T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Chełm",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-chelm",
+      "venue": "Biblioteka Chełm",
+      "address": "ul. Dragana 26 80-807 Gdańsk Chełm",
+      "latitude": 54.3395311075539,
+      "longitude": 18.614423316005123,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -597,7 +623,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/koncert-swiateczny-solistow-trojmiejskiej-grupy-wokalnej/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:44.832Z"
+      "fetchedAt": "2026-12-02T01:29:46.587Z"
     },
     {
       "id": "wbpg-spektakl-teatru-bajki-agi-swiateczny-psikus",
@@ -606,13 +632,13 @@
       "category": "teatr",
       "startTime": "2026-12-04T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Żabianka",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-zabianka",
+      "venue": "Biblioteka Żabianka",
+      "address": "ul. Gospody 3b 80-344 Gdańsk Żabianka",
+      "latitude": 54.420827,
+      "longitude": 18.5838657,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -623,7 +649,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spektakl-teatru-bajki-agi-swiateczny-psikus/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:46.060Z"
+      "fetchedAt": "2026-12-02T01:29:47.932Z"
     },
     {
       "id": "wbpg-spotkanie-z-tomaszem-slomczynskim-wokol-reportazu-delta-przez-zulawy",
@@ -632,13 +658,13 @@
       "category": "kultura",
       "startTime": "2026-12-04T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -649,7 +675,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkanie-z-tomaszem-slomczynskim-wokol-reportazu-delta-przez-zulawy/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:43.382Z"
+      "fetchedAt": "2026-12-02T01:29:45.317Z"
     },
     {
       "id": "wbpg-teatr-kaseta-o-diabolaju-co-chcial-zepsuc-swieta",
@@ -658,13 +684,13 @@
       "category": "teatr",
       "startTime": "2026-12-04T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka na Fali",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-na-fali",
+      "venue": "Biblioteka na Fali",
+      "address": "ul. Jagiellońska 8 80-371 Gdańsk Przymorze",
+      "latitude": 54.4136371019314,
+      "longitude": 18.595159316007297,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -675,22 +701,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/teatr-kaseta-o-diabolaju-co-chcial-zepsuc-swieta/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:54.409Z"
+      "fetchedAt": "2026-12-02T01:29:54.554Z"
     },
     {
       "id": "gak-33687",
       "title": "Slam w Blokowisku | Koniec!",
-      "description": "Cena według źródła: bezpłatny. Dla kogo: osoby od 18. roku życia.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny. Dla kogo: osoby od 18. roku życia.",
       "category": "inne",
       "startTime": "2026-12-05T19:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -701,22 +727,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/slam-w-blokowisku-koniec/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33857",
       "title": "Warsztaty mikołajkowe",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy przez FORMULARZ/ brak miejsc. Dla kogo: familijne.",
+      "description": "Sala: ul. Starowiejska 15/16, Gdańsk Letnica (wejście od ul. Uczniowskiej 10). Cena według źródła: bezpłatny, obowiązują zapisy przez FORMULARZ/ brak miejsc. Dla kogo: familijne.",
       "category": "warsztaty",
       "startTime": "2026-12-05T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Gama, ul. Starowiejska 15/16, Gdańsk Letnica (wejście od ul. Uczniowskiej 10)",
+      "venueId": "gak-gama",
+      "venue": "GAK – Gama",
+      "address": "ul. Starowiejska 15/16, 80-534 Gdańsk",
       "latitude": null,
       "longitude": null,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -727,7 +753,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/warsztaty-mikolajkowe/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43818",
@@ -753,7 +779,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/JANUSZ-RADEK-SERWUS-MADONNA,w,43818",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:56.821Z"
+      "fetchedAt": "2026-12-02T01:31:44.640Z"
     },
     {
       "id": "gdansk-43869",
@@ -779,7 +805,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Swiatlosc-ze-swiatlosci-Koncert-z-dyrygentem-goscinnym-Stephenem-Laytonem,w,43869",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:58.407Z"
+      "fetchedAt": "2026-12-02T01:31:46.164Z"
     },
     {
       "id": "gdansk-43937",
@@ -805,22 +831,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Ralph-Kaminski-Gora,w,43937",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:09.568Z"
+      "fetchedAt": "2026-12-02T01:31:58.046Z"
     },
     {
       "id": "gdansk-43955",
       "title": "Mikołajki w Kinie IKM: Ryjówka Przeznaczenia",
-      "description": null,
+      "description": "Sala: Targ Rakowy 11, Gdańsk.",
       "category": "kino",
       "startTime": "2026-12-05T11:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy 11, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -830,8 +856,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Mikolajki-w-Kinie-IKM-Ryjowka-Przeznaczenia,w,43955",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:13.069Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:32:59.657Z"
     },
     {
       "id": "gdansk-43979-2026-12-05-1200",
@@ -857,7 +883,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Spotkanie-ze-Swietym-Mikolajem-w-Hali-Targowej,w,43979",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:32.301Z"
+      "fetchedAt": "2026-12-02T01:32:20.018Z"
     },
     {
       "id": "gdansk-43979-2026-12-06-1200",
@@ -883,7 +909,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Spotkanie-ze-Swietym-Mikolajem-w-Hali-Targowej,w,43979",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:32.301Z"
+      "fetchedAt": "2026-12-02T01:32:20.018Z"
     },
     {
       "id": "gdansk-43982",
@@ -909,7 +935,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Gdanska-Choinka,w,43982",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:28.780Z"
+      "fetchedAt": "2026-12-02T01:32:17.071Z"
     },
     {
       "id": "gdansk-43999-2026-12-05-1200",
@@ -935,7 +961,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Ozdoby-swiateczne-na-podlazniczke,w,43999",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:33.986Z"
+      "fetchedAt": "2026-12-02T01:32:21.745Z"
     },
     {
       "id": "gdansk-43999-2026-12-12-1200",
@@ -961,22 +987,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Ozdoby-swiateczne-na-podlazniczke,w,43999",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:33.986Z"
+      "fetchedAt": "2026-12-02T01:32:21.745Z"
     },
     {
       "id": "gdansk-44000",
       "title": "Kino IKM: Przez ścianę",
-      "description": null,
+      "description": "Sala: Targ Rakowy 11, Gdańsk.",
       "category": "kino",
       "startTime": "2026-12-05T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy 11, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -986,23 +1012,23 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Kino-IKM-Przez-sciane,w,44000",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:14.913Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:33:01.099Z"
     },
     {
       "id": "ikm-43089",
       "title": "KINO IKM x GFF: Pokaz filmu „Ryjówka przeznaczenia” i spotkanie z twórcami",
-      "description": "Cena według źródła: Bilety: 15 zł; sprzedaż zostanie uruchomiona 24 listopada.",
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska. Cena według źródła: Bilety: 15 zł; sprzedaż zostanie uruchomiona 24 listopada.",
       "category": "kino",
       "startTime": "2026-12-05T11:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": 15,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1012,23 +1038,23 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/43089/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:05.692Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:12.272Z"
     },
     {
       "id": "ikm-kino-ikm-przez-sciane-pokaz-przedpremierowy-i-rozmowa-po-filmie",
       "title": "KINO IKM: „Przez ścianę”. Pokaz przedpremierowy i rozmowa po filmie",
-      "description": "Cena według źródła: Bilety: obowiązują zaproszenia; specjalna pula biletów zostanie uruchomiona 27 listopada 2026 o 12.00.",
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska. Cena według źródła: Bilety: obowiązują zaproszenia; specjalna pula biletów zostanie uruchomiona 27 listopada 2026 o 12.00.",
       "category": "kino",
       "startTime": "2026-12-05T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1038,8 +1064,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/kino-ikm-przez-sciane-pokaz-przedpremierowy-i-rozmowa-po-filmie/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:06.329Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:13.025Z"
     },
     {
       "id": "nck-7331",
@@ -1065,7 +1091,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7331/final-35-miedzynarodowego-festiwalu-filmowego-euroshorts-mlodzi-filmowcy-2026",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:54.527Z"
+      "fetchedAt": "2026-12-02T01:29:01.296Z"
     },
     {
       "id": "wbpg-oszukaj-swoj-mozg-warsztaty-rysowania-do-gory-nogami",
@@ -1074,13 +1100,13 @@
       "category": "warsztaty",
       "startTime": "2026-12-05T11:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Ratuszowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-ratuszowa",
+      "venue": "Biblioteka Ratuszowa",
+      "address": "ul. Gościnna 1 80-032 Gdańsk Orunia",
+      "latitude": 54.32258038009792,
+      "longitude": 18.629181351609336,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1091,7 +1117,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/oszukaj-swoj-mozg-warsztaty-rysowania-do-gory-nogami/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:07.030Z"
+      "fetchedAt": "2026-12-02T01:30:01.502Z"
     },
     {
       "id": "wbpg-planszowki-w-bibliotece-ratuszowej-4",
@@ -1100,13 +1126,13 @@
       "category": "inne",
       "startTime": "2026-12-05T09:00:00+01:00",
       "endTime": "2026-12-05T15:00:00+01:00",
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Ratuszowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-ratuszowa",
+      "venue": "Biblioteka Ratuszowa",
+      "address": "ul. Gościnna 1 80-032 Gdańsk Orunia",
+      "latitude": 54.32258038009792,
+      "longitude": 18.629181351609336,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1117,7 +1143,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/planszowki-w-bibliotece-ratuszowej-4/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:02.372Z"
+      "fetchedAt": "2026-12-02T01:29:58.701Z"
     },
     {
       "id": "wbpg-spotkanie-pomorskiego-towarzystwa-genealogicznego-wyklad-o-ruchach-migracyjnych-i-przemieszczeniach-ludnosci-na-pomorzu-po-i-wojnie-swiatowej",
@@ -1126,13 +1152,13 @@
       "category": "kultura",
       "startTime": "2026-12-05T10:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "American Corner Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-american-corner-gdansk",
+      "venue": "American Corner Gdańsk",
+      "address": "Targ Rakowy 5/6 80-806 Gdańsk Śródmieście",
+      "latitude": 54.3512679,
+      "longitude": 18.643921699999996,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1143,7 +1169,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkanie-pomorskiego-towarzystwa-genealogicznego-wyklad-o-ruchach-migracyjnych-i-przemieszczeniach-ludnosci-na-pomorzu-po-i-wojnie-swiatowej/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:09.601Z"
+      "fetchedAt": "2026-12-02T01:30:05.509Z"
     },
     {
       "id": "wbpg-spotkanie-ze-swietym-mikolajem",
@@ -1152,13 +1178,13 @@
       "category": "kultura",
       "startTime": "2026-12-05T12:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Ratuszowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-ratuszowa",
+      "venue": "Biblioteka Ratuszowa",
+      "address": "ul. Gościnna 1 80-032 Gdańsk Orunia",
+      "latitude": 54.32258038009792,
+      "longitude": 18.629181351609336,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1169,22 +1195,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkanie-ze-swietym-mikolajem/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:08.319Z"
+      "fetchedAt": "2026-12-02T01:30:03.738Z"
     },
     {
       "id": "wbpg-warsztaty-rysunkowo-ksiazkowe",
       "title": "KONIEC ZAPISÓW/ Warsztaty rysunkowo-książkowe z Bartkiem Glazą na podstawie książki Adama Robińskiego „Wodyseja”.",
-      "description": "Cena według źródła: Warsztaty są bezpłatne. Zapisy: Zapisy: (function(){var ml=\"iph_oc0.wg4bmlrna%\",mi=\"@??@3<052?4A:68;1974>971=\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]108\").innerHTML = decodeURIComponent(o);}());*protected email*.",
+      "description": "Cena według źródła: Warsztaty są bezpłatne. Zapisy: Zapisy: (function(){var ml=\"w.hngo%il_c0brpam4\",mi=\"?33?9@7:2356A;0<>415=41>8\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]94\").innerHTML = decodeURIComponent(o);}());*protected email*.",
       "category": "warsztaty",
       "startTime": "2026-12-05T15:15:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1195,7 +1221,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/warsztaty-rysunkowo-ksiazkowe/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:05.568Z"
+      "fetchedAt": "2026-12-02T01:29:59.983Z"
     },
     {
       "id": "gak-33642",
@@ -1221,22 +1247,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33647",
       "title": "„Danka złodziejka świąt” | Teatr Barnaby | spektakl familijny",
-      "description": "Cena według źródła: 10 zł, do kupienia na Bilety24.pl. Dla kogo: dzieci w wieku przedszkolnym i wczesnoszkolnym.",
+      "description": "Sala: ul. Stryjewskiego 25, Stogi. Cena według źródła: 10 zł, do kupienia na Bilety24.pl. Dla kogo: dzieci w wieku przedszkolnym i wczesnoszkolnym.",
       "category": "rodzina",
       "startTime": "2026-12-06T15:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Dom Sztuki, ul. Stryjewskiego 25, Stogi",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-dom-sztuki",
+      "venue": "GAK – Dom Sztuki",
+      "address": "ul. Stryjewskiego 25, 80-625 Gdańsk",
+      "latitude": 54.3605705,
+      "longitude": 18.7110044,
       "pricePLN": 10,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1247,22 +1273,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33790",
       "title": "Dekorowanie pierników w Mikołajki | rodzinne warsztaty świąteczne",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy przez FORMULARZ / brak miejsc. Dla kogo: rodziny z dziećmi, osoby w każdym wieku.",
+      "description": "Sala: ul. Stryjewskiego 25, Gdańsk Stogi. Cena według źródła: bezpłatny, obowiązują zapisy przez FORMULARZ / brak miejsc. Dla kogo: rodziny z dziećmi, osoby w każdym wieku.",
       "category": "rodzina",
       "startTime": "2026-12-06T12:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Dom Sztuki, ul. Stryjewskiego 25, Gdańsk Stogi",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-dom-sztuki",
+      "venue": "GAK – Dom Sztuki",
+      "address": "ul. Stryjewskiego 25, 80-625 Gdańsk",
+      "latitude": 54.3605705,
+      "longitude": 18.7110044,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1273,7 +1299,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/dekorowanie-piernikow-w-mikolajki-rodzinne-warsztaty-swiateczne/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43898",
@@ -1282,13 +1308,13 @@
       "category": "warsztaty",
       "startTime": "2026-12-06T11:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Europejskie Centrum Solidarności",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ecs",
+      "venue": "Europejskie Centrum Solidarności",
+      "address": "Plac Solidarności 1, 80-863 Gdańsk",
+      "latitude": 54.3613609,
+      "longitude": 18.6494189,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1298,8 +1324,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Swiateczna-pracownia-Mikolajki-w-ECS,w,43898",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:00.349Z"
+      "accessibilitySourceUrl": "https://ecs.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-02T01:31:48.116Z"
     },
     {
       "id": "gdansk-43899",
@@ -1308,13 +1334,13 @@
       "category": "teatr",
       "startTime": "2026-12-06T12:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Europejskie Centrum Solidarności",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ecs",
+      "venue": "Europejskie Centrum Solidarności",
+      "address": "Plac Solidarności 1, 80-863 Gdańsk",
+      "latitude": 54.3613609,
+      "longitude": 18.6494189,
       "pricePLN": 15,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1324,8 +1350,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Teatr-w-blasku-choinki-Mikolajki-ECS,w,43899",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:02.034Z"
+      "accessibilitySourceUrl": "https://ecs.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-02T01:31:49.795Z"
     },
     {
       "id": "gdansk-43900",
@@ -1334,13 +1360,13 @@
       "category": "muzyka",
       "startTime": "2026-12-06T12:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Europejskie Centrum Solidarności",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ecs",
+      "venue": "Europejskie Centrum Solidarności",
+      "address": "Plac Solidarności 1, 80-863 Gdańsk",
+      "latitude": 54.3613609,
+      "longitude": 18.6494189,
       "pricePLN": 15,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1350,8 +1376,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Ceramiczne-skrzaty-Mikolajki-ECS,w,43900",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:03.610Z"
+      "accessibilitySourceUrl": "https://ecs.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-02T01:31:51.493Z"
     },
     {
       "id": "gdansk-43901",
@@ -1360,13 +1386,13 @@
       "category": "warsztaty",
       "startTime": "2026-12-06T12:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Europejskie Centrum Solidarności",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ecs",
+      "venue": "Europejskie Centrum Solidarności",
+      "address": "Plac Solidarności 1, 80-863 Gdańsk",
+      "latitude": 54.3613609,
+      "longitude": 18.6494189,
       "pricePLN": 15,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1376,8 +1402,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Piernikowa-rodzina-Mikolajki-w-ECS,w,43901",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:05.177Z"
+      "accessibilitySourceUrl": "https://ecs.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-02T01:31:53.257Z"
     },
     {
       "id": "gdansk-43902",
@@ -1386,13 +1412,13 @@
       "category": "inne",
       "startTime": "2026-12-06T13:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Europejskie Centrum Solidarności",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ecs",
+      "venue": "Europejskie Centrum Solidarności",
+      "address": "Plac Solidarności 1, 80-863 Gdańsk",
+      "latitude": 54.3613609,
+      "longitude": 18.6494189,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1402,8 +1428,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Magiczna-Gwiazdka-zwierzakow-Mikolajki-w-ECS,w,43902",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:35.520Z"
+      "accessibilitySourceUrl": "https://ecs.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-02T01:32:22.864Z"
     },
     {
       "id": "gdansk-43950",
@@ -1429,7 +1455,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Zimowe-Klimaty,w,43950",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:06.795Z"
+      "fetchedAt": "2026-12-02T01:31:55.172Z"
     },
     {
       "id": "gdansk-43960",
@@ -1455,7 +1481,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Czytanie-mikolajkowe-z-widokiem-na-Jarmark-Bozonarodzeniowy,w,43960",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:37.096Z"
+      "fetchedAt": "2026-12-02T01:32:24.528Z"
     },
     {
       "id": "gdansk-43962",
@@ -1481,7 +1507,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Szelmostwa-Lisa-Witalisa-z-tlumaczeniem-na-ukrainski,w,43962",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:16.792Z"
+      "fetchedAt": "2026-12-02T01:33:02.609Z"
     },
     {
       "id": "gdansk-43963",
@@ -1507,7 +1533,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Mikolajkowa-Aukcja-Charytatywna-ASP-Razem-mozemy-wiecej,w,43963",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:38.602Z"
+      "fetchedAt": "2026-12-02T01:32:26.114Z"
     },
     {
       "id": "gdansk-43969",
@@ -1533,22 +1559,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/III-Osowski-Jarmark-Swiateczny,w,43969",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:40.397Z"
+      "fetchedAt": "2026-12-02T01:32:27.700Z"
     },
     {
       "id": "gdansk-43983",
       "title": "Dekorowanie pierników",
-      "description": null,
+      "description": "Sala: ul. Stryjewskiego 25.",
       "category": "warsztaty",
       "startTime": "2026-12-06T12:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Dom Sztuki, ul. Stryjewskiego 25",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-dom-sztuki",
+      "venue": "GAK – Dom Sztuki",
+      "address": "ul. Stryjewskiego 25, 80-625 Gdańsk",
+      "latitude": 54.3605705,
+      "longitude": 18.7110044,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1559,22 +1585,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Dekorowanie-piernikow,w,43983",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:41.932Z"
+      "fetchedAt": "2026-12-02T01:32:29.358Z"
     },
     {
       "id": "ikm-mikolajki-w-kinie-ikm",
       "title": "Mikołajki w Kinie IKM",
-      "description": null,
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska.",
       "category": "kino",
       "startTime": "2026-12-06T10:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1584,8 +1610,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:07.136Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:13.847Z"
     },
     {
       "id": "nck-7328",
@@ -1611,22 +1637,22 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7328/beseda-koncert-z-dzwiekami-jedzenia-baltyckie-rewizje-soniczne",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:53.716Z"
+      "fetchedAt": "2026-12-02T01:29:00.345Z"
     },
     {
       "id": "gak-33694-2026-12-07-1800",
       "title": "Teatr w Blokowisku | wspólnotowe czytanie Harry’ego Pottera w grudniu",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 8–99 lat, dzieci pod opieką osób dorosłych.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 8–99 lat, dzieci pod opieką osób dorosłych.",
       "category": "teatr",
       "startTime": "2026-12-07T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1637,22 +1663,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33694-2026-12-21-1800",
       "title": "Teatr w Blokowisku | wspólnotowe czytanie Harry’ego Pottera w grudniu",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 8–99 lat, dzieci pod opieką osób dorosłych.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 8–99 lat, dzieci pod opieką osób dorosłych.",
       "category": "teatr",
       "startTime": "2026-12-21T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1663,22 +1689,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33866",
       "title": "Malowanie bombek | warsztaty familijne",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy przez formularz. Dla kogo: bez ograniczeń wiekowych.",
+      "description": "Sala: ul. Nowiny 2B, Gdańsk Orunia. Cena według źródła: bezpłatny, obowiązują zapisy przez formularz. Dla kogo: bez ograniczeń wiekowych.",
       "category": "rodzina",
       "startTime": "2026-12-07T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2B, Gdańsk Orunia",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1689,7 +1715,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/malowanie-bombek-warsztaty-familijne/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43903",
@@ -1698,13 +1724,13 @@
       "category": "inne",
       "startTime": "2026-12-07T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Europejskie Centrum Solidarności",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ecs",
+      "venue": "Europejskie Centrum Solidarności",
+      "address": "Plac Solidarności 1, 80-863 Gdańsk",
+      "latitude": 54.3613609,
+      "longitude": 18.6494189,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1714,23 +1740,23 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/W-twoim-kraju-wojna-Czytanie-performatywne,w,43903",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:18.407Z"
+      "accessibilitySourceUrl": "https://ecs.gda.pl/dostepnosc/",
+      "fetchedAt": "2026-12-02T01:33:04.092Z"
     },
     {
       "id": "gdansk-43984",
       "title": "Malowanie bombek",
-      "description": null,
+      "description": "Sala: ul. Nowiny 2b, Gdańsk.",
       "category": "warsztaty",
       "startTime": "2026-12-07T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2b, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1741,22 +1767,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Malowanie-bombek,w,43984",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:43.442Z"
+      "fetchedAt": "2026-12-02T01:32:30.838Z"
     },
     {
       "id": "wbpg-o-diabolaju-co-chcial-zepsuc-swieta-teatrzyk-dla-dzieci-w-wieku-3-7-lat",
       "title": "“O Diabołaju, co chciał zepsuć święta” – teatrzyk dla dzieci w wieku 3-7 lat",
-      "description": "Zapisy: Obowiązują zapisy: (function(){var ml=\"y4mstzpgrb%l0oiw.k\",mi=\"A=4>2035:1<?967@=87@6;\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]512\").innerHTML = decodeURIComponent(o);}());*protected email*.",
+      "description": "Zapisy: Obowiązują zapisy: (function(){var ml=\"mz.irswyk4t0gblpo%\",mi=\"8@:30751A9;6=?<2@4<2?>\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]560\").innerHTML = decodeURIComponent(o);}());*protected email*.",
       "category": "rodzina",
       "startTime": "2026-12-07T16:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka pod Kotem i Myszą",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-pod-kotem-i-mysza",
+      "venue": "Biblioteka pod Kotem i Myszą",
+      "address": "ul. Lelewela 21/22 80-442 Gdańsk Wrzeszcz",
+      "latitude": 54.3834061,
+      "longitude": 18.6133019,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1767,7 +1793,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/o-diabolaju-co-chcial-zepsuc-swieta-teatrzyk-dla-dzieci-w-wieku-3-7-lat/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:13.787Z"
+      "fetchedAt": "2026-12-02T01:30:09.857Z"
     },
     {
       "id": "wbpg-piknik-czytelniczy-warsztaty-literackie-dla-dzieci",
@@ -1776,13 +1802,13 @@
       "category": "rodzina",
       "startTime": "2026-12-07T17:15:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Kokoszki",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-kokoszki",
+      "venue": "Biblioteka Kokoszki",
+      "address": "ul. Azaliowa 18 80-177 Gdańsk Kokoszki",
+      "latitude": 54.35196410661082,
+      "longitude": 18.51003081600542,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1793,7 +1819,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/piknik-czytelniczy-warsztaty-literackie-dla-dzieci/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:10.969Z"
+      "fetchedAt": "2026-12-02T01:30:07.127Z"
     },
     {
       "id": "wbpg-w-obiektywie-seniora-wernisaz-wystawy",
@@ -1802,13 +1828,13 @@
       "category": "kultura",
       "startTime": "2026-12-07T15:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka na Fali",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-na-fali",
+      "venue": "Biblioteka na Fali",
+      "address": "ul. Jagiellońska 8 80-371 Gdańsk Przymorze",
+      "latitude": 54.4136371019314,
+      "longitude": 18.595159316007297,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1819,22 +1845,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/w-obiektywie-seniora-wernisaz-wystawy/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:15.077Z"
+      "fetchedAt": "2026-12-02T01:30:11.208Z"
     },
     {
       "id": "gak-33636-2026-12-08-1230",
       "title": "grupa TworzyMy | grudniowe spotkania",
-      "description": "Dla kogo: seniorki.",
+      "description": "Sala: Gdańsk Letnica. Dla kogo: seniorki.",
       "category": "kultura",
       "startTime": "2026-12-08T12:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Gama ul. Starowiejska 15/16, Gdańsk Letnica",
+      "venueId": "gak-gama",
+      "venue": "GAK – Gama",
+      "address": "ul. Starowiejska 15/16, 80-534 Gdańsk",
       "latitude": null,
       "longitude": null,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1845,22 +1871,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33636-2026-12-15-1230",
       "title": "grupa TworzyMy | grudniowe spotkania",
-      "description": "Dla kogo: seniorki.",
+      "description": "Sala: Gdańsk Letnica. Dla kogo: seniorki.",
       "category": "kultura",
       "startTime": "2026-12-15T12:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Gama ul. Starowiejska 15/16, Gdańsk Letnica",
+      "venueId": "gak-gama",
+      "venue": "GAK – Gama",
+      "address": "ul. Starowiejska 15/16, 80-534 Gdańsk",
       "latitude": null,
       "longitude": null,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1871,7 +1897,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33846",
@@ -1897,7 +1923,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/spotkania-wilenskie-rozmowa-z-akvilina-cicenaite/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43936",
@@ -1923,22 +1949,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Pomorska-Lekcja-Siatkowki,w,43936",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:45.681Z"
+      "fetchedAt": "2026-12-02T01:32:32.779Z"
     },
     {
       "id": "ikm-podsumowanie-programu-oddolna-kultura-2026-prezentacja-projektow-z-dyskusja",
       "title": "Podsumowanie Programu Oddolna Kultura 2026 – prezentacja projektów z dyskusją",
-      "description": "Cena według źródła: Bilety: wstęp wolny.",
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska. Cena według źródła: Bilety: wstęp wolny.",
       "category": "inne",
       "startTime": "2026-12-08T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -1948,8 +1974,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/podsumowanie-programu-oddolna-kultura-2026-prezentacja-projektow-z-dyskusja/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:07.947Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:14.591Z"
     },
     {
       "id": "nck-7313",
@@ -1975,7 +2001,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7313/prawo-w-kulturze-nie-musisz-byc-prawnikiem-umowy-wizerunek-rodo-i-odpowiedzialnosc",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:52.898Z"
+      "fetchedAt": "2026-12-02T01:28:59.564Z"
     },
     {
       "id": "wbpg-bajeczki-czytaneczki-4",
@@ -1984,13 +2010,13 @@
       "category": "inne",
       "startTime": "2026-12-08T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Suchanino",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-suchanino",
+      "venue": "Biblioteka Suchanino",
+      "address": "ul. Paderewskiego 11 80-169 Gdańsk Suchanino",
+      "latitude": 54.353787580105376,
+      "longitude": 18.603986751610503,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2001,7 +2027,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/bajeczki-czytaneczki-4/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:17.939Z"
+      "fetchedAt": "2026-12-02T01:30:14.067Z"
     },
     {
       "id": "wbpg-jantarkowo-warsztaty-bursztynowe-dla-dzieci",
@@ -2010,13 +2036,13 @@
       "category": "rodzina",
       "startTime": "2026-12-08T16:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Chełm",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-chelm",
+      "venue": "Biblioteka Chełm",
+      "address": "ul. Dragana 26 80-807 Gdańsk Chełm",
+      "latitude": 54.3395311075539,
+      "longitude": 18.614423316005123,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2027,7 +2053,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/jantarkowo-warsztaty-bursztynowe-dla-dzieci/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:33.983Z"
+      "fetchedAt": "2026-12-02T01:30:30.112Z"
     },
     {
       "id": "wbpg-klub-malucha-karczemkowe-mamy-2",
@@ -2036,13 +2062,13 @@
       "category": "inne",
       "startTime": "2026-12-08T11:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Kokoszki",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-kokoszki",
+      "venue": "Biblioteka Kokoszki",
+      "address": "ul. Azaliowa 18 80-177 Gdańsk Kokoszki",
+      "latitude": 54.35196410661082,
+      "longitude": 18.51003081600542,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2053,7 +2079,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/klub-malucha-karczemkowe-mamy-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:16.352Z"
+      "fetchedAt": "2026-12-02T01:30:12.779Z"
     },
     {
       "id": "wbpg-kolo-szachowe",
@@ -2062,13 +2088,13 @@
       "category": "inne",
       "startTime": "2026-12-08T16:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Suchanino",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-suchanino",
+      "venue": "Biblioteka Suchanino",
+      "address": "ul. Paderewskiego 11 80-169 Gdańsk Suchanino",
+      "latitude": 54.353787580105376,
+      "longitude": 18.603986751610503,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2079,7 +2105,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/kolo-szachowe/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:19.201Z"
+      "fetchedAt": "2026-12-02T01:30:15.683Z"
     },
     {
       "id": "wbpg-oko-na-ksiazke-12-oko-na-okladke-patryk-mogilnicki-patryk-hardziej",
@@ -2088,13 +2114,13 @@
       "category": "kultura",
       "startTime": "2026-12-08T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Filia Gdańska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-filia-gdanska",
+      "venue": "Filia Gdańska",
+      "address": "ul. Mariacka 42 80-833 Gdańsk Śródmieście",
+      "latitude": 54.34978728010444,
+      "longitude": 18.653014451610392,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2105,7 +2131,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/oko-na-ksiazke-12-oko-na-okladke-patryk-mogilnicki-patryk-hardziej/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:29.766Z"
+      "fetchedAt": "2026-12-02T01:30:25.553Z"
     },
     {
       "id": "wbpg-ozdoby-choinkowe-glosne-czytanie-oraz-warsztaty-plastyczne-dla-dzieci-2",
@@ -2114,13 +2140,13 @@
       "category": "rodzina",
       "startTime": "2026-12-08T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Główna",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-glowna",
+      "venue": "Biblioteka Główna",
+      "address": "Targ Rakowy 5/6 80-806 Gdańsk Śródmieście",
+      "latitude": 54.3512709433452,
+      "longitude": 18.639437035244107,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2131,7 +2157,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/ozdoby-choinkowe-glosne-czytanie-oraz-warsztaty-plastyczne-dla-dzieci-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:32.658Z"
+      "fetchedAt": "2026-12-02T01:30:28.373Z"
     },
     {
       "id": "wbpg-spotkanie-autorskie-z-paulina-hendel",
@@ -2140,13 +2166,13 @@
       "category": "kultura",
       "startTime": "2026-12-08T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2157,7 +2183,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkanie-autorskie-z-paulina-hendel/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:26.539Z"
+      "fetchedAt": "2026-12-02T01:30:22.577Z"
     },
     {
       "id": "wbpg-spotkanie-autorskie-z-paulina-prokop",
@@ -2166,13 +2192,13 @@
       "category": "kultura",
       "startTime": "2026-12-08T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Dobry Moment",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-dobry-moment",
+      "venue": "Biblioteka Dobry Moment",
+      "address": "ul. Łódzka 64/81, 80-180 Gdańsk",
+      "latitude": 54.32391457258894,
+      "longitude": 18.600248377316202,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2183,22 +2209,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkanie-autorskie-z-paulina-prokop/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:28.159Z"
+      "fetchedAt": "2026-12-02T01:30:23.982Z"
     },
     {
       "id": "wbpg-zajecia-plastyczne-dla-dzieci",
       "title": "zajęcia plastyczne dla dzieci",
-      "description": "Zapisy: Obowiązują zapisy: tel: [kontakt na stronie źródła], e-mail: (function(){var ml=\"k.ingbw%tzlpa4er0o\",mi=\"525:2A8>0<9<52<30<7=@65;41A?41;:\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]208\").innerHTML = decodeURIComponent(o);}());*protected email* lub osobiście.",
+      "description": "Zapisy: Obowiązują zapisy: tel: [kontakt na stronie źródła], e-mail: (function(){var ml=\"gntei4pzlb.%0koarw\",mi=\"94984>23=?7?94?1=?;5<A960:>@0:68\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]450\").innerHTML = decodeURIComponent(o);}());*protected email* lub osobiście.",
       "category": "rodzina",
       "startTime": "2026-12-08T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Żabianka",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-zabianka",
+      "venue": "Biblioteka Żabianka",
+      "address": "ul. Gospody 3b 80-344 Gdańsk Żabianka",
+      "latitude": 54.420827,
+      "longitude": 18.5838657,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2209,7 +2235,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/zajecia-plastyczne-dla-dzieci/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:31.040Z"
+      "fetchedAt": "2026-12-02T01:30:26.864Z"
     },
     {
       "id": "gdansk-43932",
@@ -2235,7 +2261,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Gdansk-Urban-Talks-Miedzy-budynkami,w,43932",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:47.694Z"
+      "fetchedAt": "2026-12-02T01:32:34.581Z"
     },
     {
       "id": "gdansk-43993",
@@ -2261,22 +2287,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Baltyk-Morze-Srodziemne-polnocnej-Europy,w,43993",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:48.957Z"
+      "fetchedAt": "2026-12-02T01:32:35.939Z"
     },
     {
       "id": "ikm-wyklad-otwarty-dr-hab-jacek-friedrich-cykl-spotkan-remodernizacje",
       "title": "Wykład otwarty dr hab. Jacek Friedrich – cykl spotkań „(Re)Modernizacje",
-      "description": "Cena według źródła: Wstęp wolny | Liczba miejsc ograniczona | Obowiązują bezpłatne zapisy pod linkiem: https://app.evenea.pl/event/jacek-friedrich/.",
+      "description": "Sala: IKM. Cena według źródła: Wstęp wolny | Liczba miejsc ograniczona | Obowiązują bezpłatne zapisy pod linkiem: https://app.evenea.pl/event/jacek-friedrich/.",
       "category": "kultura",
       "startTime": "2026-12-09T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Targ Rakowy 11, IKM",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2286,23 +2312,23 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/wyklad-otwarty-dr-hab-jacek-friedrich-cykl-spotkan-remodernizacje/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:08.715Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:15.440Z"
     },
     {
       "id": "gak-33789",
       "title": "Czuli na przyrodę | sąsiedzka grupa ekologiczna",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 15–80 lat; osoby niepełnoletnie pod opieką dorosłych.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 15–80 lat; osoby niepełnoletnie pod opieką dorosłych.",
       "category": "inne",
       "startTime": "2026-12-10T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2313,7 +2339,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/czuli-na-przyrode-sasiedzka-grupa-ekologiczna-6/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43875",
@@ -2339,22 +2365,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Mezczyzni-z-Marsa-Kobiety-z-Wenus-Jak-sie-dogadywac,w,43875",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:50.515Z"
+      "fetchedAt": "2026-12-02T01:32:37.769Z"
     },
     {
       "id": "ikm-elektromagnetyzm-miasta-i-inne-eseje-spotkanie-z-marcinem-dymiterem",
       "title": "Elektromagnetyzm miasta i inne eseje – spotkanie z Marcinem Dymiterem",
-      "description": null,
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska.",
       "category": "kultura",
       "startTime": "2026-12-10T19:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2364,8 +2390,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/elektromagnetyzm-miasta-i-inne-eseje-spotkanie-z-marcinem-dymiterem/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:09.545Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:16.220Z"
     },
     {
       "id": "nck-7329",
@@ -2391,7 +2417,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7329/podwieczorek-noblowski-z-anne-carson",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:51.245Z"
+      "fetchedAt": "2026-12-02T01:28:58.101Z"
     },
     {
       "id": "wbpg-dialog-gdanski-prawda-w-czasach-postprawdy-spotkanie-z-anna-mierzynska",
@@ -2400,13 +2426,13 @@
       "category": "kultura",
       "startTime": "2026-12-10T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Manhattan",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-manhattan",
+      "venue": "Biblioteka Manhattan",
+      "address": "al. Grunwaldzka 82 80-244 Gdańsk Wrzeszcz",
+      "latitude": 54.37740950468052,
+      "longitude": 18.604856616006142,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2417,7 +2443,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/dialog-gdanski-prawda-w-czasach-postprawdy-spotkanie-z-anna-mierzynska/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:47.905Z"
+      "fetchedAt": "2026-12-02T01:30:40.486Z"
     },
     {
       "id": "wbpg-oliwska-z-klimatem-spotkanie-offline",
@@ -2426,13 +2452,13 @@
       "category": "kultura",
       "startTime": "2026-12-10T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2443,22 +2469,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/oliwska-z-klimatem-spotkanie-offline/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:41.596Z"
+      "fetchedAt": "2026-12-02T01:30:35.786Z"
     },
     {
       "id": "gak-33722",
       "title": "Dekorowanie pierników | świąteczne spotkanie w Stacji Orunia",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy przez formularz: formularz zapisów. Dla kogo: bez ograniczeń wiekowych.",
+      "description": "Sala: ul. Dworcowa 9, Gdańsk Orunia, sala klubowa. Cena według źródła: bezpłatny, obowiązują zapisy przez formularz: formularz zapisów. Dla kogo: bez ograniczeń wiekowych.",
       "category": "kultura",
       "startTime": "2026-12-11T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Stacja Orunia, ul. Dworcowa 9, Gdańsk Orunia, sala klubowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-stacja-orunia",
+      "venue": "GAK – Stacja Orunia",
+      "address": "ul. Dworcowa 9, 80-026 Gdańsk",
+      "latitude": 54.325447,
+      "longitude": 18.6339484,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2469,22 +2495,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/dekorowanie-piernikow-swiateczne-spotkanie-w-stacji-orunia/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33797",
       "title": "Taniec Country | potańcówka w klimacie świątecznym",
-      "description": "Cena według źródła: bezpłatny, bez zapisów. Dla kogo: osoby dorosłe.",
+      "description": "Sala: ul. Dworcowa 9, Gdańsk Orunia. Cena według źródła: bezpłatny, bez zapisów. Dla kogo: osoby dorosłe.",
       "category": "muzyka",
       "startTime": "2026-12-11T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK Stacja Orunia, ul. Dworcowa 9, Gdańsk Orunia",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-stacja-orunia",
+      "venue": "GAK – Stacja Orunia",
+      "address": "ul. Dworcowa 9, 80-026 Gdańsk",
+      "latitude": 54.325447,
+      "longitude": 18.6339484,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2495,22 +2521,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/taniec-country-potancowka-w-klimacie-swiatecznym/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33802",
       "title": "Mafia w Plamie | wieczór dedukcji i podejrzeń",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy: link do zapisów. Dla kogo: osoby w wieku 18-80 lat (młodzież pod opieką dorosłych).",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy: link do zapisów. Dla kogo: osoby w wieku 18-80 lat (młodzież pod opieką dorosłych).",
       "category": "inne",
       "startTime": "2026-12-11T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Plama GAK, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2521,22 +2547,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/mafia-w-plamie-wieczor-dedukcji-i-podejrzen-5/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43985",
       "title": "Dekorowanie pierników",
-      "description": null,
+      "description": "Sala: ul. Dworcowa 9, Gdańsk.",
       "category": "warsztaty",
       "startTime": "2026-12-11T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Stacja Orunia, ul. Dworcowa 9, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-stacja-orunia",
+      "venue": "GAK – Stacja Orunia",
+      "address": "ul. Dworcowa 9, 80-026 Gdańsk",
+      "latitude": 54.325447,
+      "longitude": 18.6339484,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2547,7 +2573,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Dekorowanie-piernikow,w,43985",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:51.861Z"
+      "fetchedAt": "2026-12-02T01:32:39.077Z"
     },
     {
       "id": "wbpg-premiera-antologii-gdanskiego-klubu-poetow-aspekty-2026",
@@ -2556,13 +2582,13 @@
       "category": "inne",
       "startTime": "2026-12-11T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2573,7 +2599,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/premiera-antologii-gdanskiego-klubu-poetow-aspekty-2026/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:49.278Z"
+      "fetchedAt": "2026-12-02T01:30:42.005Z"
     },
     {
       "id": "wbpg-warsztaty-dla-dzieci-swiateczne-ozdoby-z-koralikow-pyssla",
@@ -2582,13 +2608,13 @@
       "category": "rodzina",
       "startTime": "2026-12-11T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Dobry Moment",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-dobry-moment",
+      "venue": "Biblioteka Dobry Moment",
+      "address": "ul. Łódzka 64/81, 80-180 Gdańsk",
+      "latitude": 54.32391457258894,
+      "longitude": 18.600248377316202,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2599,7 +2625,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/warsztaty-dla-dzieci-swiateczne-ozdoby-z-koralikow-pyssla/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:50.869Z"
+      "fetchedAt": "2026-12-02T01:30:43.569Z"
     },
     {
       "id": "wbpg-wiecej-niz-inspirujacy-wyklad-prof-a-misztala-amerykanskie-miasta-wobec-wyzwan-wspolczesnosci",
@@ -2608,13 +2634,13 @@
       "category": "kultura",
       "startTime": "2026-12-11T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "American Corner Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-american-corner-gdansk",
+      "venue": "American Corner Gdańsk",
+      "address": "Targ Rakowy 5/6 80-806 Gdańsk Śródmieście",
+      "latitude": 54.3512679,
+      "longitude": 18.643921699999996,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2625,7 +2651,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/wiecej-niz-inspirujacy-wyklad-prof-a-misztala-amerykanskie-miasta-wobec-wyzwan-wspolczesnosci/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:03.025Z"
+      "fetchedAt": "2026-12-02T01:30:53.474Z"
     },
     {
       "id": "wbpg-wladcy-prl-u-spotkanie-autorskie-z-piotrem-lipinskim",
@@ -2634,13 +2660,13 @@
       "category": "kultura",
       "startTime": "2026-12-11T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka na Fali",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-na-fali",
+      "venue": "Biblioteka na Fali",
+      "address": "ul. Jagiellońska 8 80-371 Gdańsk Przymorze",
+      "latitude": 54.4136371019314,
+      "longitude": 18.595159316007297,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2651,22 +2677,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/wladcy-prl-u-spotkanie-autorskie-z-piotrem-lipinskim/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:00.569Z"
+      "fetchedAt": "2026-12-02T01:30:51.980Z"
     },
     {
       "id": "wbpg-zaczytane-choinki-warsztaty-plastyczne-dla-dzieci",
       "title": "Zaczytane choinki – warsztaty plastyczne dla dzieci",
-      "description": "Zapisy: Liczba miejsc ograniczona — obowiązują zapisy [kontakt na stronie źródła], (function(){var ml=\"4e%bir.kgol0austpwz\",mi=\"343:49?17<5<?=>B9A<20;A3@869586@:\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]490\").innerHTML = decodeURIComponent(o);}());*protected email*).",
+      "description": "Zapisy: Liczba miejsc ograniczona — obowiązują zapisy [kontakt na stronie źródła], (function(){var ml=\"lkgtzioserw.%p0ua4b\",mi=\"B5B056381@9@3?746:@<A>:B=2;692;=0\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]894\").innerHTML = decodeURIComponent(o);}());*protected email*).",
       "category": "rodzina",
       "startTime": "2026-12-11T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Ratuszowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-ratuszowa",
+      "venue": "Biblioteka Ratuszowa",
+      "address": "ul. Gościnna 1 80-032 Gdańsk Orunia",
+      "latitude": 54.32258038009792,
+      "longitude": 18.629181351609336,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2677,7 +2703,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/zaczytane-choinki-warsztaty-plastyczne-dla-dzieci/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:05.270Z"
+      "fetchedAt": "2026-12-02T01:30:55.084Z"
     },
     {
       "id": "wbpg-zagrajmy-spotkanie-z-planszowkami-5",
@@ -2686,13 +2712,13 @@
       "category": "kultura",
       "startTime": "2026-12-11T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Chełm",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-chelm",
+      "venue": "Biblioteka Chełm",
+      "address": "ul. Dragana 26 80-807 Gdańsk Chełm",
+      "latitude": 54.3395311075539,
+      "longitude": 18.614423316005123,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2703,22 +2729,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/zagrajmy-spotkanie-z-planszowkami-5/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:07.839Z"
+      "fetchedAt": "2026-12-02T01:30:56.987Z"
     },
     {
       "id": "wbpg-zimowy-book-quiz-2",
       "title": "Zimowy Book Quiz",
-      "description": "Zapisy: Obowiązują zapisy mailowe (function(){var ml=\"4gpz0kltrnabiweo%.\",mi=\";<;6<?7>5:3:;<:95:@04=;21A?81A26\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]557\").innerHTML = decodeURIComponent(o);}());*protected email*.",
+      "description": "Zapisy: Obowiązują zapisy mailowe (function(){var ml=\"bpwg%zlra4nto.0eik\",mi=\"0@06@<;?A8580@8:A849>2013=<73=16\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]241\").innerHTML = decodeURIComponent(o);}());*protected email*.",
       "category": "inne",
       "startTime": "2026-12-11T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Żabianka",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-zabianka",
+      "venue": "Biblioteka Żabianka",
+      "address": "ul. Gospody 3b 80-344 Gdańsk Żabianka",
+      "latitude": 54.420827,
+      "longitude": 18.5838657,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2729,22 +2755,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/zimowy-book-quiz-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:56:58.231Z"
+      "fetchedAt": "2026-12-02T01:30:50.535Z"
     },
     {
       "id": "gak-33785",
       "title": "Świąteczne dekorowanie pierników | warsztaty",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy przez FORMULARZ/ brak miejsc. Dla kogo: dzieci, młodzież, dorośli i seniorzy.",
+      "description": "Sala: ul. Starowiejska 15/16, Gdańsk Letnica (wejście od ul. Uczniowskiej 10). Cena według źródła: bezpłatny, obowiązują zapisy przez FORMULARZ/ brak miejsc. Dla kogo: dzieci, młodzież, dorośli i seniorzy.",
       "category": "warsztaty",
       "startTime": "2026-12-12T17:00:00+01:00",
       "endTime": "2026-12-12T19:00:00+01:00",
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Gama, ul. Starowiejska 15/16, Gdańsk Letnica (wejście od ul. Uczniowskiej 10)",
+      "venueId": "gak-gama",
+      "venue": "GAK – Gama",
+      "address": "ul. Starowiejska 15/16, 80-534 Gdańsk",
       "latitude": null,
       "longitude": null,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2755,22 +2781,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/swiateczne-dekorowanie-piernikow-warsztaty/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43929",
       "title": "Bye, Bye Butterfly. Favola in musica",
-      "description": null,
+      "description": "Sala: Gdańsk.",
       "category": "muzyka",
       "startTime": "2026-12-12T19:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Targ Rakowy 11, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2780,8 +2806,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Bye-Bye-Butterfly-Favola-in-musica,w,43929",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:11.254Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:31:59.810Z"
     },
     {
       "id": "gdansk-43974",
@@ -2807,22 +2833,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Alicja-Majewska-Wlodzimierz-Korcz,w,43974",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:13.049Z"
+      "fetchedAt": "2026-12-02T01:32:01.347Z"
     },
     {
       "id": "gdansk-43986",
       "title": "Świąteczne dekorowanie pierników",
-      "description": null,
+      "description": "Sala: ul. Starowiejska 15/16, Gdańsk.",
       "category": "warsztaty",
       "startTime": "2026-12-12T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Gama, ul. Starowiejska 15/16, Gdańsk",
+      "venueId": "gak-gama",
+      "venue": "GAK – Gama",
+      "address": "ul. Starowiejska 15/16, 80-534 Gdańsk",
       "latitude": null,
       "longitude": null,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2833,22 +2859,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Swiateczne-dekorowanie-piernikow,w,43986",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:53.320Z"
+      "fetchedAt": "2026-12-02T01:32:40.912Z"
     },
     {
       "id": "ikm-bye-bye-butterfly-favola-in-musica-glucha-orkiestra-perkusyjna-hubert-zemler-robert-piotrowicz-widowisko-muzyczno-wizualne",
       "title": "„Bye, Bye Butterfly. Favola in musica”. Głucha Orkiestra Perkusyjna / Hubert Zemler / Robert Piotrowicz – widowisko muzyczno-wizualne",
-      "description": "Cena według źródła: Bilety: 49 zł normalny do 11 grudnia, 59 zł normalny w dniu koncertu, 25 zł dla studentów Akademii Muzycznej do kupienia [TUTAJ].",
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska. Cena według źródła: Bilety: 49 zł normalny do 11 grudnia, 59 zł normalny w dniu koncertu, 25 zł dla studentów Akademii Muzycznej do kupienia [TUTAJ].",
       "category": "inne",
       "startTime": "2026-12-12T19:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2858,8 +2884,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/bye-bye-butterfly-favola-in-musica-glucha-orkiestra-perkusyjna-hubert-zemler-robert-piotrowicz-widowisko-muzyczno-wizualne/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:10.375Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:17.029Z"
     },
     {
       "id": "nck-7327",
@@ -2885,7 +2911,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7327/historia-dotyku-koncert-dyplomowy-anny-wiosny-rogowskiej",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:50.526Z"
+      "fetchedAt": "2026-12-02T01:28:57.148Z"
     },
     {
       "id": "wbpg-soboty-bez-pradu-w-piatek-2",
@@ -2894,13 +2920,13 @@
       "category": "inne",
       "startTime": "2026-12-12T12:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Morenowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-morenowa",
+      "venue": "Biblioteka Morenowa",
+      "address": "ul. Wyrobka 5A 80-288 Gdańsk Piecki-Migowo",
+      "latitude": 54.35935690605011,
+      "longitude": 18.573082416005654,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2911,7 +2937,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/soboty-bez-pradu-w-piatek-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:12.530Z"
+      "fetchedAt": "2026-12-02T01:30:58.245Z"
     },
     {
       "id": "wbpg-swiateczne-warsztaty-dla-dzieci-w-wieku-6-10-lat",
@@ -2920,13 +2946,13 @@
       "category": "rodzina",
       "startTime": "2026-12-12T15:15:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2937,7 +2963,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/swiateczne-warsztaty-dla-dzieci-w-wieku-6-10-lat/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:13.995Z"
+      "fetchedAt": "2026-12-02T01:30:59.509Z"
     },
     {
       "id": "wbpg-warsztaty-ze-studiem-kamyk-urodziny-alberta",
@@ -2946,13 +2972,13 @@
       "category": "warsztaty",
       "startTime": "2026-12-12T11:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Kokoszki",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-kokoszki",
+      "venue": "Biblioteka Kokoszki",
+      "address": "ul. Azaliowa 18 80-177 Gdańsk Kokoszki",
+      "latitude": 54.35196410661082,
+      "longitude": 18.51003081600542,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -2963,7 +2989,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/warsztaty-ze-studiem-kamyk-urodziny-alberta/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:15.526Z"
+      "fetchedAt": "2026-12-02T01:31:01.272Z"
     },
     {
       "id": "gak-33754",
@@ -2989,7 +3015,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/rozswietl-swieta-warsztaty-kreatywne-z-evioont/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43844",
@@ -3015,7 +3041,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Spektakl-Teatru-Avatar-Opowiesc-Wigilijna-w-Gdanskim-Teatrze-Szekspirowskim,w,43844",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:19.493Z"
+      "fetchedAt": "2026-12-02T01:33:05.916Z"
     },
     {
       "id": "gdansk-43977",
@@ -3041,7 +3067,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Pojdzmy-wszyscy-wspolne-koledowanie,w,43977",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:14.720Z"
+      "fetchedAt": "2026-12-02T01:32:02.934Z"
     },
     {
       "id": "gdansk-43987",
@@ -3067,22 +3093,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Rozswietl-swieta,w,43987",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:55.073Z"
+      "fetchedAt": "2026-12-02T01:32:42.663Z"
     },
     {
       "id": "ikm-spektakl-fotoalbum",
       "title": "Spektakl „fotoalbum”",
-      "description": "Cena według źródła: Bilety: 30 zł do kupienia [TUTAJ]Ciemnia fotograficzna to miejsce, w którym ze spotkania negatywu i papieru powstają obrazy. Biała kartka nagle ożywa i z niebytu pojawia się obraz, który być może zostanie już na zawsze. Nieodzownym warunkiem dla tego procesu jest ciemność, a ta może budzić niepewność, strach a nawet gwałtowne rozszerzenie naczyń krwionośnych i spowolnienie akcji serca, skutkujące stanem przedomdleniowym.",
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska. Cena według źródła: Bilety: 30 zł do kupienia [TUTAJ]Ciemnia fotograficzna to miejsce, w którym ze spotkania negatywu i papieru powstają obrazy. Biała kartka nagle ożywa i z niebytu pojawia się obraz, który być może zostanie już na zawsze. Nieodzownym warunkiem dla tego procesu jest ciemność, a ta może budzić niepewność, strach a nawet gwałtowne rozszerzenie naczyń krwionośnych i spowolnienie akcji serca, skutkujące stanem przedomdleniowym.",
       "category": "teatr",
       "startTime": "2026-12-13T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": 30,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3092,23 +3118,23 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/spektakl-fotoalbum/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:11.175Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:17.850Z"
     },
     {
       "id": "gak-33806-2026-12-14-1800",
       "title": "Gry w Plamie | wieczory z planszówkami",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 5–80 lat; dzieci i młodzież pod opieką rodziców.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 5–80 lat; dzieci i młodzież pod opieką rodziców.",
       "category": "inne",
       "startTime": "2026-12-14T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3119,22 +3145,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33806-2026-12-28-1800",
       "title": "Gry w Plamie | wieczory z planszówkami",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 5–80 lat; dzieci i młodzież pod opieką rodziców.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy. Zapisy: link do formularza zapisów. Dla kogo: osoby w wieku 5–80 lat; dzieci i młodzież pod opieką rodziców.",
       "category": "inne",
       "startTime": "2026-12-28T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3145,22 +3171,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33809-2026-12-14-1730",
       "title": "Pierniki w Plamie",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów/ brak miejsc. Dla kogo: rodziny z dziećmi od 3. roku życia.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów/ brak miejsc. Dla kogo: rodziny z dziećmi od 3. roku życia.",
       "category": "inne",
       "startTime": "2026-12-14T17:30:00+01:00",
       "endTime": "2026-12-14T18:30:00+01:00",
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3171,22 +3197,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/pierniki-w-plamie/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33809-2026-12-14-1900",
       "title": "Pierniki w Plamie",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów/ brak miejsc. Dla kogo: rodziny z dziećmi od 3. roku życia.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów/ brak miejsc. Dla kogo: rodziny z dziećmi od 3. roku życia.",
       "category": "inne",
       "startTime": "2026-12-14T19:00:00+01:00",
       "endTime": "2026-12-14T20:00:00+01:00",
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3197,22 +3223,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/pierniki-w-plamie/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gak-33870",
       "title": "Kartki świąteczne | warsztaty dla każdego",
-      "description": "Cena według źródła: bezpłatny. Dla kogo: familijnie, bez ograniczeń wiekowych.",
+      "description": "Sala: ul. Nowiny 2B, Gdańsk Orunia. Cena według źródła: bezpłatny. Dla kogo: familijnie, bez ograniczeń wiekowych.",
       "category": "warsztaty",
       "startTime": "2026-12-14T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2B, Gdańsk Orunia",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3223,22 +3249,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/kartki-swiateczne-warsztaty-familijne/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43988",
       "title": "Kartki świąteczne",
-      "description": null,
+      "description": "Sala: ul. Nowiny 2b, Gdańsk.",
       "category": "warsztaty",
       "startTime": "2026-12-14T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2b, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3249,22 +3275,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Kartki-swiateczne,w,43988",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:58:56.936Z"
+      "fetchedAt": "2026-12-02T01:32:44.141Z"
     },
     {
       "id": "ikm-warsztaty-tworzenia-swiatecznych-kolazy",
       "title": "Warsztaty tworzenia świątecznych kolaży",
-      "description": "Cena według źródła: Wstęp bezpłatny! Obowiązują zapisy 🙂.",
+      "description": "Sala: IKM. Cena według źródła: Wstęp bezpłatny! Obowiązują zapisy 🙂.",
       "category": "warsztaty",
       "startTime": "2026-12-14T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Targ Rakowy 11, IKM",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3274,23 +3300,23 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/warsztaty-tworzenia-swiatecznych-kolazy/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:12.022Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:18.813Z"
     },
     {
       "id": "wbpg-dekorowanie-pierniczkow-dla-dzieci-7-12-lat",
       "title": "Dekorowanie pierniczków dla dzieci 7-12 lat",
-      "description": "Zapisy: Obowiązują zapisy: tel: [kontakt na stronie źródła], e-mail: (function(){var ml=\"0zteowip%na.brkl4g\",mi=\"<6<?6423>:1:<6:9>:8@05<7A;4=A;7?\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]750\").innerHTML = decodeURIComponent(o);}());*protected email* lub osobiście.",
+      "description": "Zapisy: Obowiązują zapisy: tel: [kontakt na stronie źródła], e-mail: (function(){var ml=\"albz4iop.r0n%gwekt\",mi=\"252156A?@030250;@0<4:>27=869=871\",o=\"\";for(var j=0,l=mi.length;j<l;j++){o+=ml.charAt(mi.charCodeAt(j)-48);}document.getElementById(\"eeb-[kontakt na stronie źródła]663\").innerHTML = decodeURIComponent(o);}());*protected email* lub osobiście.",
       "category": "rodzina",
       "startTime": "2026-12-14T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Żabianka",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-zabianka",
+      "venue": "Biblioteka Żabianka",
+      "address": "ul. Gospody 3b 80-344 Gdańsk Żabianka",
+      "latitude": 54.420827,
+      "longitude": 18.5838657,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3301,7 +3327,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/dekorowanie-pierniczkow-dla-dzieci-7-12-lat/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:18.042Z"
+      "fetchedAt": "2026-12-02T01:31:04.286Z"
     },
     {
       "id": "wbpg-warsztaty-j-angielskiego-dla-dzieci-2-8-lat-prowadzone-autorska-metoda-kidsus",
@@ -3310,13 +3336,13 @@
       "category": "inne",
       "startTime": "2026-12-14T15:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3327,22 +3353,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/warsztaty-j-angielskiego-dla-dzieci-2-8-lat-prowadzone-autorska-metoda-kidsus/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:16.783Z"
+      "fetchedAt": "2026-12-02T01:31:03.028Z"
     },
     {
       "id": "gak-33699",
       "title": "Meksyk i Kostaryka: od Día de los Muertos po tropikalną dżunglę | spotkanie podróżnicze",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów. Dla kogo: osoby od 18. roku życia.",
+      "description": "Sala: ul. Pilotów 11, Gdańsk Zaspa. Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów. Dla kogo: osoby od 18. roku życia.",
       "category": "kultura",
       "startTime": "2026-12-15T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Plama, ul. Pilotów 11, Gdańsk Zaspa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3353,7 +3379,7 @@
       },
       "sourceUrl": "https://gak.gda.pl/meksyk-i-kostaryka-od-dia-de-los-muertos-po-tropikalna-dzungle-spotkanie-podroznicze/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "wbpg-bajeczki-ze-skrzyneczki",
@@ -3362,13 +3388,13 @@
       "category": "inne",
       "startTime": "2026-12-15T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Suchanino",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-suchanino",
+      "venue": "Biblioteka Suchanino",
+      "address": "ul. Paderewskiego 11 80-169 Gdańsk Suchanino",
+      "latitude": 54.353787580105376,
+      "longitude": 18.603986751610503,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3379,7 +3405,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/bajeczki-ze-skrzyneczki/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:19.451Z"
+      "fetchedAt": "2026-12-02T01:31:05.770Z"
     },
     {
       "id": "wbpg-muzyczna-podroz-po-niskich-dzwiekach",
@@ -3388,13 +3414,13 @@
       "category": "inne",
       "startTime": "2026-12-15T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka pod Kotem i Myszą",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-pod-kotem-i-mysza",
+      "venue": "Biblioteka pod Kotem i Myszą",
+      "address": "ul. Lelewela 21/22 80-442 Gdańsk Wrzeszcz",
+      "latitude": 54.3834061,
+      "longitude": 18.6133019,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3405,7 +3431,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/muzyczna-podroz-po-niskich-dzwiekach/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:22.353Z"
+      "fetchedAt": "2026-12-02T01:31:08.504Z"
     },
     {
       "id": "wbpg-suaw",
@@ -3414,13 +3440,13 @@
       "category": "inne",
       "startTime": "2026-12-15T18:45:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3431,22 +3457,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/suaw/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:20.661Z"
+      "fetchedAt": "2026-12-02T01:31:07.161Z"
     },
     {
       "id": "gak-33814",
       "title": "Choinkowe zawieszki | warsztat rękodzieła",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów. Dla kogo: bez ograniczeń wiekowych.",
+      "description": "Sala: ul. Nowiny 2B, Gdańsk Orunia. Cena według źródła: bezpłatny, obowiązują zapisy: link do formularza zapisów. Dla kogo: bez ograniczeń wiekowych.",
       "category": "warsztaty",
       "startTime": "2026-12-16T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2B, Gdańsk Orunia",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3457,22 +3483,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/choinkowe-zawieszki-warsztat-rekodziela/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43990",
       "title": "Choinkowe zawieszki",
-      "description": null,
+      "description": "Sala: ul. Nowiny 2B, Gdańsk.",
       "category": "warsztaty",
       "startTime": "2026-12-16T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Scena Muzyczna, ul. Nowiny 2B, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-scena-muzyczna",
+      "venue": "GAK – Scena Muzyczna",
+      "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+      "latitude": 54.321792,
+      "longitude": 18.6276666,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3483,22 +3509,22 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Choinkowe-zawieszki,w,43990",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:00.138Z"
+      "fetchedAt": "2026-12-02T01:32:47.392Z"
     },
     {
       "id": "ikm-wielka-mistyfikacja-literackie-swiaty-jerzego-limona-premiera-powiesci-wieloryb-wypisy-zrodlowe",
       "title": "Wielka mistyfikacja. Literackie światy Jerzego Limona. Premiera powieści „Wieloryb. Wypisy źródłowe”",
-      "description": "Cena według źródła: Bilety: wstęp wolny.",
+      "description": "Sala: Targ Rakowy, Gdańsk, Polska. Cena według źródła: Bilety: wstęp wolny.",
       "category": "kultura",
       "startTime": "2026-12-16T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy, Gdańsk, Polska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3508,8 +3534,8 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://ikm.gda.pl/wydarzenie/wielka-mistyfikacja-literackie-swiaty-jerzego-limona-premiera-powiesci-wieloryb-wypisy-zrodlowe/",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:12.762Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:29:19.634Z"
     },
     {
       "id": "nck-7323",
@@ -3535,7 +3561,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7323/jarmarki-swiateczne-w-dawnym-gdansku-wyklad-z-cyklu-historia-miesci-sie",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:49.672Z"
+      "fetchedAt": "2026-12-02T01:28:56.461Z"
     },
     {
       "id": "wbpg-azaliowy-klub-czytelniczy",
@@ -3544,13 +3570,13 @@
       "category": "inne",
       "startTime": "2026-12-17T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Kokoszki",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-kokoszki",
+      "venue": "Biblioteka Kokoszki",
+      "address": "ul. Azaliowa 18 80-177 Gdańsk Kokoszki",
+      "latitude": 54.35196410661082,
+      "longitude": 18.51003081600542,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3561,7 +3587,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/azaliowy-klub-czytelniczy/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:23.746Z"
+      "fetchedAt": "2026-12-02T01:31:09.796Z"
     },
     {
       "id": "wbpg-kartki-swiateczne-zajecia-kreatywne-dla-doroslych",
@@ -3570,13 +3596,13 @@
       "category": "warsztaty",
       "startTime": "2026-12-17T17:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka na Fali",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-na-fali",
+      "venue": "Biblioteka na Fali",
+      "address": "ul. Jagiellońska 8 80-371 Gdańsk Przymorze",
+      "latitude": 54.4136371019314,
+      "longitude": 18.595159316007297,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3587,22 +3613,22 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/kartki-swiateczne-zajecia-kreatywne-dla-doroslych/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:25.021Z"
+      "fetchedAt": "2026-12-02T01:31:11.151Z"
     },
     {
       "id": "gak-33832",
       "title": "Haft na drewnie | zabawka na choinkę",
-      "description": "Cena według źródła: bezpłatny, obowiązują zapisy przez formularz: link do formularza. Dla kogo: młodzież od 15. roku życia i osoby dorosłe.",
+      "description": "Sala: ul. Dworcowa 9, Gdańsk Orunia, sala klubowa. Cena według źródła: bezpłatny, obowiązują zapisy przez formularz: link do formularza. Dla kogo: młodzież od 15. roku życia i osoby dorosłe.",
       "category": "inne",
       "startTime": "2026-12-18T17:30:00+01:00",
       "endTime": "2026-12-18T19:00:00+01:00",
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Stacja Orunia, ul. Dworcowa 9, Gdańsk Orunia, sala klubowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-stacja-orunia",
+      "venue": "GAK – Stacja Orunia",
+      "address": "ul. Dworcowa 9, 80-026 Gdańsk",
+      "latitude": 54.325447,
+      "longitude": 18.6339484,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3613,22 +3639,22 @@
       },
       "sourceUrl": "https://gak.gda.pl/haft-na-drewnie-zabawka-na-choinke/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:55:01.058Z"
+      "fetchedAt": "2026-12-02T01:29:07.720Z"
     },
     {
       "id": "gdansk-43954",
       "title": "Efekt Motyla: Silent Twins i Agnieszka Smoczyńska",
-      "description": null,
+      "description": "Sala: Targ Rakowy 11, Gdańsk.",
       "category": "inne",
       "startTime": "2026-12-18T16:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Instytut Kultury Miejskiej, Targ Rakowy 11, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "ikm",
+      "venue": "Instytut Kultury Miejskiej",
+      "address": "Targ Rakowy 11, 80-806 Gdańsk",
+      "latitude": 54.3507255,
+      "longitude": 18.6445606,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3638,23 +3664,23 @@
         "accessibilityNotes": null
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Efekt-Motyla-Silent-Twins-i-Agnieszka-Smoczynska,w,43954",
-      "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:01.905Z"
+      "accessibilitySourceUrl": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+      "fetchedAt": "2026-12-02T01:32:49.264Z"
     },
     {
       "id": "gdansk-43991",
       "title": "Haft na drewnie",
-      "description": null,
+      "description": "Sala: ul. Dworcowa 9, Gdańsk.",
       "category": "warsztaty",
       "startTime": "2026-12-18T17:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "GAK. Stacja Orunia, ul. Dworcowa 9, Gdańsk",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "gak-stacja-orunia",
+      "venue": "GAK – Stacja Orunia",
+      "address": "ul. Dworcowa 9, 80-026 Gdańsk",
+      "latitude": 54.325447,
+      "longitude": 18.6339484,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3665,7 +3691,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Haft-na-drewnie,w,43991",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:03.858Z"
+      "fetchedAt": "2026-12-02T01:32:50.973Z"
     },
     {
       "id": "nck-7321",
@@ -3691,7 +3717,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7321/panel-maskowanie-na-pelen-etat-o-spektrum-autyzmu",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:48.946Z"
+      "fetchedAt": "2026-12-02T01:28:55.489Z"
     },
     {
       "id": "wbpg-cykl-spotkan-z-psychoterapeutka-2",
@@ -3700,13 +3726,13 @@
       "category": "inne",
       "startTime": "2026-12-18T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka na Fali",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-na-fali",
+      "venue": "Biblioteka na Fali",
+      "address": "ul. Jagiellońska 8 80-371 Gdańsk Przymorze",
+      "latitude": 54.4136371019314,
+      "longitude": 18.595159316007297,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3717,7 +3743,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/cykl-spotkan-z-psychoterapeutka-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:33.817Z"
+      "fetchedAt": "2026-12-02T01:31:20.791Z"
     },
     {
       "id": "wbpg-dkk-w-bibliotece-ratuszowej-4",
@@ -3726,13 +3752,13 @@
       "category": "inne",
       "startTime": "2026-12-18T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Ratuszowa",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-ratuszowa",
+      "venue": "Biblioteka Ratuszowa",
+      "address": "ul. Gościnna 1 80-032 Gdańsk Orunia",
+      "latitude": 54.32258038009792,
+      "longitude": 18.629181351609336,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3743,7 +3769,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/dkk-w-bibliotece-ratuszowej-4/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:35.109Z"
+      "fetchedAt": "2026-12-02T01:31:22.247Z"
     },
     {
       "id": "wbpg-dyskusyjny-klub-ksiazki-4",
@@ -3752,13 +3778,13 @@
       "category": "kultura",
       "startTime": "2026-12-18T12:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Suchanino",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-suchanino",
+      "venue": "Biblioteka Suchanino",
+      "address": "ul. Paderewskiego 11 80-169 Gdańsk Suchanino",
+      "latitude": 54.353787580105376,
+      "longitude": 18.603986751610503,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3769,7 +3795,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/dyskusyjny-klub-ksiazki-4/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:31.210Z"
+      "fetchedAt": "2026-12-02T01:31:17.955Z"
     },
     {
       "id": "wbpg-spotkanie-z-agnieszka-tomik-powaga-wokol-ksiazki-poetyckiej-rok-syriusza",
@@ -3778,13 +3804,13 @@
       "category": "kultura",
       "startTime": "2026-12-18T18:00:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3795,7 +3821,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/spotkanie-z-agnieszka-tomik-powaga-wokol-ksiazki-poetyckiej-rok-syriusza/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:32.391Z"
+      "fetchedAt": "2026-12-02T01:31:19.353Z"
     },
     {
       "id": "wbpg-swiateczny-wieczor-z-muzyka",
@@ -3804,13 +3830,13 @@
       "category": "inne",
       "startTime": "2026-12-18T16:30:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka na Strzyży",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-na-strzyzy",
+      "venue": "Biblioteka na Strzyży",
+      "address": "ul. Chopina 40 80-272 Gdańsk Strzyża",
+      "latitude": 54.386184304014755,
+      "longitude": 18.579984316006446,
       "pricePLN": null,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3821,7 +3847,33 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/swiateczny-wieczor-z-muzyka/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:36.571Z"
+      "fetchedAt": "2026-12-02T01:31:23.571Z"
+    },
+    {
+      "id": "gak-32659",
+      "title": "„Skorupka” – spektakl dla dzieci | Archipelag Młodego Widza",
+      "description": "Cena według źródła: 10 zł kupisz na Bilety24.pl lub w kasie przed spektaklem. Dla kogo: dzieci w wieku 4–9 lat.",
+      "category": "rodzina",
+      "startTime": "2026-12-19T17:00:00+01:00",
+      "endTime": null,
+      "venueId": "gak-stacja-orunia",
+      "venue": "GAK – Stacja Orunia",
+      "address": "ul. Dworcowa 9, 80-026 Gdańsk",
+      "latitude": 54.325447,
+      "longitude": 18.6339484,
+      "pricePLN": 10,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://gak.gda.pl/czuly-domek-spektakl-dla-dzieci-archipelag-mlodego-widza-3/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-02T01:29:08.346Z"
     },
     {
       "id": "gdansk-44001",
@@ -3847,7 +3899,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Doroczny-Koncert-Bozonarodzeniowy,w,44001",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:27.689Z"
+      "fetchedAt": "2026-12-02T01:33:14.354Z"
     },
     {
       "id": "wbpg-kwietniowe-spotkanie-silent-book-clubu-2",
@@ -3856,13 +3908,13 @@
       "category": "kultura",
       "startTime": "2026-12-19T15:15:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3873,7 +3925,7 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/kwietniowe-spotkanie-silent-book-clubu-2/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:39.198Z"
+      "fetchedAt": "2026-12-02T01:31:26.554Z"
     },
     {
       "id": "wbpg-silent-book-club",
@@ -3882,13 +3934,13 @@
       "category": "inne",
       "startTime": "2026-12-19T15:15:00+01:00",
       "endTime": null,
-      "venueId": null,
-      "venue": null,
-      "address": "Biblioteka Oliwska",
-      "latitude": null,
-      "longitude": null,
+      "venueId": "wbpg-biblioteka-oliwska",
+      "venue": "Biblioteka Oliwska",
+      "address": "ul. Opata J. Rybińskiego 9 80-320 Gdańsk Oliwa",
+      "latitude": 54.409749902226416,
+      "longitude": 18.5620590160072,
       "pricePLN": 0,
-      "indoor": null,
+      "indoor": true,
       "accessibility": {
         "wheelchair": null,
         "stepFreeEntrance": null,
@@ -3899,7 +3951,33 @@
       },
       "sourceUrl": "https://wbpg.org.pl/wydarzenia/silent-book-club/",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:57:37.912Z"
+      "fetchedAt": "2026-12-02T01:31:25.222Z"
+    },
+    {
+      "id": "gak-32662",
+      "title": "„Skorupka” – spektakl dla dzieci | Archipelag Młodego Widza",
+      "description": "Cena według źródła: 10 zł kupisz na Bilety24.pl lub w kasie przed spektaklem. Dla kogo: dzieci w wieku 4–9 lat.",
+      "category": "rodzina",
+      "startTime": "2026-12-20T17:00:00+01:00",
+      "endTime": null,
+      "venueId": "gak-plama",
+      "venue": "GAK – Plama",
+      "address": "ul. Pilotów 11, 80-460 Gdańsk",
+      "latitude": 54.3923306,
+      "longitude": 18.5915717,
+      "pricePLN": 10,
+      "indoor": true,
+      "accessibility": {
+        "wheelchair": null,
+        "stepFreeEntrance": null,
+        "elevator": null,
+        "accessibleToilet": null,
+        "audioDescription": null,
+        "accessibilityNotes": null
+      },
+      "sourceUrl": "https://gak.gda.pl/skorupka-spektakl-dla-dzieci-archipelag-mlodego-widza/",
+      "accessibilitySourceUrl": null,
+      "fetchedAt": "2026-12-02T01:29:08.346Z"
     },
     {
       "id": "gdansk-43992",
@@ -3925,7 +4003,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Gdanska-Wigilia,w,43992",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:05.262Z"
+      "fetchedAt": "2026-12-02T01:32:52.480Z"
     },
     {
       "id": "nck-7302",
@@ -3951,7 +4029,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7302/263-krakowski-salon-poezji-w-gdansku-kiedy-ucho-robi-oko",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:48.083Z"
+      "fetchedAt": "2026-12-02T01:28:54.969Z"
     },
     {
       "id": "nck-7301",
@@ -3977,7 +4055,7 @@
       },
       "sourceUrl": "https://nck.org.pl/pl/wydarzenie/7301/wojtek-mazolewski-solo-pomorski-jazz",
       "accessibilitySourceUrl": "https://nck.org.pl/pl/deklaracja-dostepnosci",
-      "fetchedAt": "2026-12-02T00:54:47.268Z"
+      "fetchedAt": "2026-12-02T01:28:53.963Z"
     },
     {
       "id": "gdansk-43957",
@@ -4003,7 +4081,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Sylwester-w-Teatrze-Wybrzeze,w,43957",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:21.052Z"
+      "fetchedAt": "2026-12-02T01:33:07.579Z"
     },
     {
       "id": "gdansk-43967",
@@ -4029,7 +4107,7 @@
       },
       "sourceUrl": "https://www.gdansk.pl/wydarzenia/Sylwester-w-Hali-Targowej-ABBA-Mamma-Mia,w,43967",
       "accessibilitySourceUrl": null,
-      "fetchedAt": "2026-12-02T00:59:07.907Z"
+      "fetchedAt": "2026-12-02T01:32:54.695Z"
     }
   ]
 }

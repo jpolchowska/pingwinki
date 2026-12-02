@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseWhen } from '../scripts/data/lib/dates.ts';
+import { addYearFromPublication, parseWhen } from '../scripts/data/lib/dates.ts';
 import { mergeDuplicates } from '../scripts/data/lib/dedupe.ts';
 import { buildEvent } from '../scripts/data/lib/event.ts';
 import { parseGakPost } from '../scripts/data/sources/gak.ts';
@@ -134,6 +134,16 @@ test('rejects notices about opening hours', () => {
     { allowUnlinked: true },
   );
   assert.equal(result.ok, false);
+});
+
+test('adds the year from the post date only within 6 months', () => {
+  assert.equal(addYearFromPublication('19 grudnia, godz. 17:00', '2026-11-20T10:00:00'), '19 grudnia 2026, godz. 17:00');
+  assert.equal(addYearFromPublication('sobota 9 stycznia, godz. 12:00', '2026-12-01T10:00:00'), 'sobota 9 stycznia 2027, godz. 12:00');
+  assert.equal(addYearFromPublication('20 grudnia', '2026-12-01T10:00:00'), '20 grudnia 2026');
+  // More than 6 months after the post: not guessed.
+  assert.equal(addYearFromPublication('19 grudnia, godz. 17:00', '2026-03-01T10:00:00'), '19 grudnia, godz. 17:00');
+  // A year in the text is never changed.
+  assert.equal(addYearFromPublication('19 grudnia 2027, godz. 17:00', '2026-11-20T10:00:00'), '19 grudnia 2027, godz. 17:00');
 });
 
 test('reads more date and time forms', () => {

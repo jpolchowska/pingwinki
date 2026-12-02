@@ -99,5 +99,86 @@
         "checkedAt": "2026-12-01"
       }
     ]
+  },
+  {
+    "id": "ikm",
+    "name": "Instytut Kultury Miejskiej",
+    "aliases": ["Instytut Kultury Miejskiej", "Targ Rakowy 11"],
+    "category": "culture",
+    "tags": ["kino", "makieta Gdańska"],
+    "address": "Targ Rakowy 11, 80-806 Gdańsk",
+    "district": "Śródmieście",
+    "coordinates": { "lat": 54.3507255, "lon": 18.6445606 },
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": "yes",
+      "stepFreeEntrance": "yes",
+      "elevator": "yes",
+      "accessibleToilet": "yes",
+      "babyChanging": "yes",
+      "inductionLoop": "partial",
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": "Wejście główne od placu Galerii Forum Gdańsk jest na poziomie gruntu, bez przeszkód dla wózka. Wejście od strony przystanku Brama Wyżynna (przez księgarnię Nurty) ma schody i podnośnik obsługiwany przez ochronę. Dwie windy z komunikatami głosowymi. Dwie dostępne toalety (parter i 1. piętro) z przewijakami. Pętla indukcyjna jest w Punkcie Informacji Kulturalnej. Można przyjść z psem asystującym. Godziny otwarcia: brak jednoznacznej informacji na stronie."
+    },
+    "sources": [
+      { "url": "https://ikm.gda.pl/dostepnosc/", "fields": ["address"], "checkedAt": "2026-12-02" },
+      {
+        "url": "https://deklaracja-dostepnosci.info/lokalizacja/onlojwlnmxkz6hq0?dd=1erd81zdi3qj37rznyghocznyrmaekel",
+        "fields": ["accessibility"],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/666054377",
+        "fields": ["coordinates", "district"],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "ecs",
+    "name": "Europejskie Centrum Solidarności",
+    "aliases": ["Europejskie Centrum Solidarności", "ECS"],
+    "category": "culture",
+    "tags": ["muzeum", "biblioteka", "wystawa"],
+    "address": "Plac Solidarności 1, 80-863 Gdańsk",
+    "district": "Śródmieście",
+    "coordinates": { "lat": 54.3613609, "lon": 18.6494189 },
+    "indoor": true,
+    "openingHours": {
+      "weekly": [
+        { "days": [1, 3, 4, 5], "opens": "10:00", "closes": "17:00" },
+        { "days": [6, 7], "opens": "10:00", "closes": "18:00" }
+      ],
+      "holidays": null,
+      "note": "Godziny kas i wystaw. We wtorek wystawy są nieczynne."
+    },
+    "price": null,
+    "accessibility": {
+      "wheelchair": "yes",
+      "stepFreeEntrance": "yes",
+      "elevator": "yes",
+      "accessibleToilet": "yes",
+      "babyChanging": "yes",
+      "inductionLoop": "partial",
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": "Wejście główne: drzwi automatyczne, bez progu, ale droga do niego jest wybrukowana. Wejście boczne ma próg 4 cm. Trzy windy dojeżdżają na każde piętro. Dostępne toalety na poziomach 0–3. Na parterze pokój z przewijakiem. Przenośna pętla indukcyjna. Dwa wózki dla dorosłych do bezpłatnego wypożyczenia w kasach."
+    },
+    "sources": [
+      { "url": "https://ecs.gda.pl/kontakt", "fields": ["address", "openingHours"], "checkedAt": "2026-12-02" },
+      { "url": "https://ecs.gda.pl/dostepnosc/", "fields": ["accessibility"], "checkedAt": "2026-12-02" },
+      {
+        "url": "https://www.openstreetmap.org/way/179780270",
+        "fields": ["coordinates", "district"],
+        "checkedAt": "2026-12-02"
+      }
+    ]
   }
 ]

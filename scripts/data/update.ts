@@ -2,11 +2,10 @@
 // Run: npm run data:update
 
 import { existsSync } from 'node:fs';
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   eventsFileSchema,
-  placesFileSchema,
   sourcesFileSchema,
   type EventsFile,
   type GdanskEvent,
@@ -16,16 +15,17 @@ import { toCsv } from './lib/csv.ts';
 import { addDays, lastDayOfMonth, todayInGdansk } from './lib/dates.ts';
 import { writeAppData } from './export-app.ts';
 import { mergeDuplicates } from './lib/dedupe.ts';
+import { DATA_DIR, loadPlaces } from './lib/load.ts';
 import { gak } from './sources/gak.ts';
 import { gdansk } from './sources/gdansk.ts';
 import { ikm } from './sources/ikm.ts';
+import { masses } from './sources/masses.ts';
 import { nck } from './sources/nck.ts';
 import type { Collector, Rejection } from './sources/types.ts';
 import { wbpg } from './sources/wbpg.ts';
 
-const DATA_DIR = join(import.meta.dirname, '..', '..', 'data');
 /** Order matters for duplicates: the first source keeps its facts, later ones add their link. */
-const COLLECTORS: Collector[] = [nck, gak, ikm, wbpg, gdansk];
+const COLLECTORS: Collector[] = [nck, gak, ikm, wbpg, gdansk, masses];
 
 async function main() {
   const today = todayInGdansk();
@@ -83,18 +83,9 @@ async function main() {
 
   const app = await writeAppData(eventsPath);
   console.log(
-    `App data: ${app.appEvents} records in src/assistant/data. Skipped: ${app.skippedPeriodOnly} with only a date range, ${app.skippedCancelled} cancelled.`,
+    `App data: ${app.appEvents} records in src/assistant/data. Skipped: ${app.skippedPeriodOnly} with only a date range, ${app.skippedCancelled} cancelled, ${app.skippedRegular} regular Masses (shown in church descriptions).`,
   );
   if (status.some((s) => s.error)) process.exitCode = 1;
-}
-
-async function loadPlaces(): Promise<Place[]> {
-  const folder = join(DATA_DIR, 'places');
-  const files = (await readdir(folder)).filter((name) => name.endsWith('.json')).sort();
-  const places = (await Promise.all(files.map(async (name) => placesFileSchema.parse(await readJson(join(folder, name)))))).flat();
-  const duplicate = places.find((place, index) => places.findIndex((p) => p.id === place.id) !== index);
-  if (duplicate) throw new Error(`Duplicate place ID: ${duplicate.id}`);
-  return places;
 }
 
 async function readJson(path: string): Promise<unknown> {

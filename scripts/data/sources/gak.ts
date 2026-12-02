@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { Place } from '../../../src/lib/data/schema.ts';
-import { addDays } from '../lib/dates.ts';
+import { addDays, addYearFromPublication } from '../lib/dates.ts';
 import { buildEvent, type BuildResult } from '../lib/event.ts';
 import { htmlLines, readLabeledLines } from '../lib/fields.ts';
 import { fetchText } from '../lib/http.ts';
@@ -65,7 +65,8 @@ export function parseGakPost(post: GakPost, places: Place[], fetchedAt: string):
       sourceEventId: String(post.id),
       url: post.link,
       title: cheerio.load(post.title.rendered).text(),
-      whenText: fields.Kiedy,
+      // Some posts give "19 grudnia" without a year: see the agreed rule in addYearFromPublication.
+      whenText: fields.Kiedy && addYearFromPublication(fields.Kiedy, post.date),
       placeText: place,
       priceText: fields['Wstęp'] ?? fields.Bilety ?? fields.Cena,
       registrationText: fields.Zapisy,

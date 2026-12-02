@@ -25,6 +25,35 @@ const YEAR = '(\\d{4})';
 const DOTTED = '(\\d{1,2})\\.(\\d{1,2})';
 const WEEKDAYS = '(?:poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela)';
 
+const MAX_MONTHS_AFTER_PUBLICATION = 6;
+
+/**
+ * "19 grudnia, godz. 17:00" has no year. Agreed rule: take the year of the post's publication; if the
+ * day would then be before publication, take the next year. Accept it only when the date falls at most
+ * 6 months after publication. Otherwise, or when the text already has a year, the text is unchanged.
+ */
+export function addYearFromPublication(whenText: string, publishedDate: string): string {
+  const text = cleanText(whenText);
+  const match = text.match(new RegExp(`^(?:${WEEKDAYS},?\\s+)?${DAY} ${MONTH}(?=,|\\s+godz|$)`, 'i'));
+  if (!match || /\b\d{4}\b/.test(text)) return whenText;
+
+  const day = Number(match[1]);
+  const month = MONTHS[match[2]!.toLowerCase()]!;
+  const published = publishedDate.slice(0, 10);
+  let year = Number(published.slice(0, 4));
+  let date = isoDate(year, month, day);
+  if (date && date < published) date = isoDate(++year, month, day);
+  if (!date || date > addMonths(published, MAX_MONTHS_AFTER_PUBLICATION)) return whenText;
+
+  return `${match[0]} ${year}${text.slice(match[0].length)}`;
+}
+
+function addMonths(date: string, months: number): string {
+  const result = new Date(`${date}T12:00:00Z`);
+  result.setUTCMonth(result.getUTCMonth() + months);
+  return result.toISOString().slice(0, 10);
+}
+
 /** Today's date in Gdańsk, as YYYY-MM-DD. */
 export function todayInGdansk(now = new Date()): string {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: TIME_ZONE }).format(now);

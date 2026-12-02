@@ -4,10 +4,9 @@ import { useEffect, useState } from 'react';
 import type { AssistantRecord } from '@/assistant/backend.js';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ScreenBody } from '@/components/layout/ScreenBody';
-import { AreaMap } from '@/components/map/AreaMap';
-import { useMapData } from '@/components/map/useMapData';
+import { RecordsMap } from '@/components/map/RecordsMap';
 import buttons from '@/components/ui/buttons.module.css';
-import { areaOf } from '@/lib/map';
+import { pointOf } from '@/lib/map';
 import { NEEDS } from '@/lib/preferences';
 import { decodeHtml, factsForNeed, formatRecordTime, transitRouteUrl } from '@/lib/records';
 import { canSpeak, speak, stopSpeaking } from '@/lib/speech';
@@ -41,7 +40,6 @@ export function RecordDetails({ id, backHref }: { id: string; backHref: string }
 function Details({ record, backHref }: { record: AssistantRecord; backHref: string }) {
   const { today } = useAssistant();
   const { preferences } = usePreferences();
-  const map = useMapData();
   const [reading, setReading] = useState(false);
   const [readProblem, setReadProblem] = useState('');
   const [copyStatus, setCopyStatus] = useState('');
@@ -64,7 +62,7 @@ function Details({ record, backHref }: { record: AssistantRecord; backHref: stri
     .map(([, topic]) => topic);
   const missingText =
     missing.length > 1 ? `${missing.slice(0, -1).join(', ')} oraz ${missing.at(-1)}` : missing[0];
-  const area = map ? areaOf(record, map) : null;
+  const onMap = pointOf(record) !== null;
 
   const chosen = NEEDS.filter((need) => preferences.needs.includes(need.id));
   const unsure = chosen.filter((need) => factsForNeed(record, need).length === 0);
@@ -126,9 +124,9 @@ function Details({ record, backHref }: { record: AssistantRecord; backHref: stri
           ))}
         </dl>
 
-        {area && (
+        {onMap && (
           <section className={styles.map}>
-            <AreaMap area={area} records={[record]} withTools={!preferences.simple} />
+            <RecordsMap records={[record]} label="Mapa z miejscem wydarzenia" height={220} />
           </section>
         )}
 

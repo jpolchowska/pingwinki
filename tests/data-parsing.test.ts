@@ -172,3 +172,11 @@ test('writes CSV that Excel can open', () => {
     '﻿a;b;c\n"x;y";"say ""hi""";\n1;true;\n',
   );
 });
+
+test('matches place names only as whole words', () => {
+  const withShortName = [...places, place('ecs', ['ECS'])];
+  assert.deepEqual(matchPlaces('Mikołajki w ECS, ogród zimowy', withShortName), { ok: true, placeIds: ['ecs'], room: 'ogród zimowy' });
+  const result = matchPlaces('Necs Hall, Gdańsk', withShortName, { allowUnlinked: true });
+  assert.ok(result.ok);
+  assert.deepEqual(result.placeIds, []);
+});

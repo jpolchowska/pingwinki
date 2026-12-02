@@ -119,6 +119,8 @@ export const placeSchema = z.strictObject({
     })
     .nullable(),
   price: priceSchema.nullable(),
+  /** A regular programme in words, e.g. a church's Mass times. Optional: most places have none. */
+  regularSchedule: z.strictObject({ text: z.string().min(1) }).nullable().optional(),
   accessibility: z.strictObject({ ...accessibilityFields, notes: z.string().nullable() }),
   /** Where each group of facts comes from. */
   sources: z

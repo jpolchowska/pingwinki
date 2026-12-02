@@ -1,0 +1,14 @@
+.map {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--tint);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.map + * {
+  margin-top: 10px;
+}

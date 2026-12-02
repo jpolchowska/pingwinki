@@ -1,0 +1,355 @@
+[
+  {
+    "id": "gak-scena-muzyczna",
+    "name": "GAK – Scena Muzyczna",
+    "aliases": [
+      "GAK. Scena Muzyczna",
+      "GAK Scena Muzyczna",
+      "Scena Muzyczna GAK"
+    ],
+    "category": "culture",
+    "tags": [
+      "dom kultury"
+    ],
+    "address": "ul. Nowiny 2b, 80-020 Gdańsk",
+    "district": "Orunia - Święty Wojciech - Lipce",
+    "coordinates": {
+      "lat": 54.321792,
+      "lon": 18.6276666
+    },
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://gak.gda.pl/placowki/scena-muzyczna/",
+        "fields": [
+          "address"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/105617595",
+        "fields": [
+          "coordinates",
+          "district"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "gak-plama",
+    "name": "GAK – Plama",
+    "aliases": [
+      "GAK. Plama",
+      "GAK Plama",
+      "Plama GAK"
+    ],
+    "category": "culture",
+    "tags": [
+      "dom kultury"
+    ],
+    "address": "ul. Pilotów 11, 80-460 Gdańsk",
+    "district": "Zaspa-Młyniec",
+    "coordinates": {
+      "lat": 54.3923306,
+      "lon": 18.5915717
+    },
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://gak.gda.pl/placowki/plama/",
+        "fields": [
+          "address"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/95657242",
+        "fields": [
+          "coordinates",
+          "district"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "gak-stacja-orunia",
+    "name": "GAK – Stacja Orunia",
+    "aliases": [
+      "GAK. Stacja Orunia",
+      "GAK Stacja Orunia",
+      "Stacja Orunia GAK"
+    ],
+    "category": "culture",
+    "tags": [
+      "dom kultury"
+    ],
+    "address": "ul. Dworcowa 9, 80-026 Gdańsk",
+    "district": "Orunia - Święty Wojciech - Lipce",
+    "coordinates": {
+      "lat": 54.325447,
+      "lon": 18.6339484
+    },
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://gak.gda.pl/placowki/stacja-orunia/",
+        "fields": [
+          "address"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/111765872",
+        "fields": [
+          "coordinates",
+          "district"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "gak-gama",
+    "name": "GAK – Gama",
+    "aliases": [
+      "GAK. Gama",
+      "GAK Gama",
+      "Gama GAK"
+    ],
+    "category": "culture",
+    "tags": [
+      "dom kultury"
+    ],
+    "address": "ul. Starowiejska 15/16, 80-534 Gdańsk",
+    "district": null,
+    "coordinates": null,
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://gak.gda.pl/placowki/gama/",
+        "fields": [
+          "address"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "gak-dom-sztuki",
+    "name": "GAK – Dom Sztuki",
+    "aliases": [
+      "GAK. Dom Sztuki",
+      "GAK Dom Sztuki",
+      "Dom Sztuki GAK"
+    ],
+    "category": "culture",
+    "tags": [
+      "dom kultury"
+    ],
+    "address": "ul. Stryjewskiego 25, 80-625 Gdańsk",
+    "district": "Stogi",
+    "coordinates": {
+      "lat": 54.3605705,
+      "lon": 18.7110044
+    },
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://gak.gda.pl/placowki/dom-sztuki/",
+        "fields": [
+          "address"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/97747382",
+        "fields": [
+          "coordinates",
+          "district"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "gak-projektornia",
+    "name": "GAK – Projektornia",
+    "aliases": [
+      "GAK. Projektornia",
+      "GAK Projektornia",
+      "Projektornia GAK"
+    ],
+    "category": "culture",
+    "tags": [
+      "dom kultury"
+    ],
+    "address": "ul. Dworska 29A, 80-506 Gdańsk",
+    "district": "Brzeźno",
+    "coordinates": {
+      "lat": 54.4041227,
+      "lon": 18.6307857
+    },
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://gak.gda.pl/placowki/projektornia/",
+        "fields": [
+          "address"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1309966161",
+        "fields": [
+          "coordinates",
+          "district"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "gak-wyspa-skarbow",
+    "name": "GAK – Wyspa Skarbów",
+    "aliases": [
+      "GAK. Wyspa Skarbów",
+      "GAK Wyspa Skarbów",
+      "Wyspa Skarbów GAK"
+    ],
+    "category": "culture",
+    "tags": [
+      "dom kultury"
+    ],
+    "address": "ul. Turystyczna 3, 80-680 Gdańsk",
+    "district": "Wyspa Sobieszewska",
+    "coordinates": {
+      "lat": 54.3444242,
+      "lon": 18.8288139
+    },
+    "indoor": true,
+    "openingHours": null,
+    "price": null,
+    "accessibility": {
+      "wheelchair": null,
+      "stepFreeEntrance": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "babyChanging": null,
+      "inductionLoop": null,
+      "signLanguage": null,
+      "audioDescription": null,
+      "quietSupport": null,
+      "groundFloor": null,
+      "notes": null
+    },
+    "sources": [
+      {
+        "url": "https://gak.gda.pl/placowki/wyspa-skarbow/",
+        "fields": [
+          "address"
+        ],
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1369373951",
+        "fields": [
+          "coordinates",
+          "district"
+        ],
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  }
+]

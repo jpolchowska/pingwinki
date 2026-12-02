@@ -1,15 +1,15 @@
 // Converts the main database (data/) into the format the assistant already reads
 // (src/assistant/data/). The assistant's code is not changed; only its data files are.
 
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   eventsFileSchema,
-  placesFileSchema,
   type GdanskEvent,
   type Place,
   type Session,
 } from '../../src/lib/data/schema.ts';
+import { loadPlaces } from './lib/load.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const APP_DATA_DIR = join(ROOT, 'src', 'assistant', 'data');
@@ -98,7 +98,11 @@ export interface ExportSummary {
   appEvents: number;
   skippedPeriodOnly: number;
   skippedCancelled: number;
+  skippedRegular: number;
 }
+
+/** Sources of regular activities that the app shows in place descriptions, not as events. */
+const REGULAR_SOURCES = ['parafie'];
 
 /**
  * Rules (agreed with the team):
@@ -110,10 +114,16 @@ export interface ExportSummary {
  */
 export function toAppData(events: GdanskEvent[], places: Place[]) {
   const placesById = new Map(places.map((place) => [place.id, place]));
-  const summary: ExportSummary = { appEvents: 0, skippedPeriodOnly: 0, skippedCancelled: 0 };
+  const summary: ExportSummary = { appEvents: 0, skippedPeriodOnly: 0, skippedCancelled: 0, skippedRegular: 0 };
   const appEvents: AppEvent[] = [];
 
   for (const event of events) {
+    // Regular Masses (hundreds a month) would crowd the list and the assistant's context. The app
+    // shows them as the church's schedule in the place description instead.
+    if (REGULAR_SOURCES.includes(event.sources[0]?.sourceId ?? '')) {
+      summary.skippedRegular += 1;
+      continue;
+    }
     if (event.status === 'cancelled') {
       summary.skippedCancelled += 1;
       continue;
@@ -172,6 +182,7 @@ function toAppEvent(event: GdanskEvent, session: Session, placesById: Map<string
 function toAppPlace(place: Place): AppPlace {
   const hours = place.openingHours;
   const description = [
+    place.regularSchedule?.text ?? null,
     hours ? `Godziny otwarcia: ${hours.weekly.map(formatHours).join(', ')}.` : 'Godziny otwarcia: brak danych.',
     hours ? `W święta: ${hours.holidays ?? 'brak danych'}.` : null,
     hours?.note ?? null,
@@ -263,11 +274,7 @@ export function isoInWarsaw(date: string, time: string): string {
 
 export async function writeAppData(eventsPath: string): Promise<ExportSummary> {
   const file = eventsFileSchema.parse(JSON.parse(await readFile(eventsPath, 'utf8')));
-  const placesDir = join(ROOT, 'data', 'places');
-  const placeFiles = (await readdir(placesDir)).filter((name) => name.endsWith('.json')).sort();
-  const places = (
-    await Promise.all(placeFiles.map(async (name) => placesFileSchema.parse(JSON.parse(await readFile(join(placesDir, name), 'utf8')))))
-  ).flat();
+  const places = await loadPlaces();
 
   const app = toAppData(file.events, places);
   await mkdir(APP_DATA_DIR, { recursive: true });
@@ -282,6 +289,6 @@ if (import.meta.main) {
   const month = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()).slice(0, 7);
   const summary = await writeAppData(join(ROOT, 'data', 'events', `${month}.json`));
   console.log(
-    `App data: ${summary.appEvents} records. Skipped: ${summary.skippedPeriodOnly} with only a date range, ${summary.skippedCancelled} cancelled.`,
+    `App data: ${summary.appEvents} records. Skipped: ${summary.skippedPeriodOnly} with only a date range, ${summary.skippedCancelled} cancelled, ${summary.skippedRegular} regular Masses (shown in church descriptions).`,
   );
 }

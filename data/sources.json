@@ -60,6 +60,18 @@
     }
   },
   {
+    "id": "parafie",
+    "name": "Strony parafii (zweryfikowane przez zespół)",
+    "url": "https://www.diecezja.gda.pl/parafie",
+    "kind": "events",
+    "terms": {
+      "status": "not_found",
+      "url": null,
+      "note": "Mass schedules checked by the team on each parish website on the date in data/manual/recurring-masses.json; each church keeps its own source links. We store only times and links.",
+      "checkedAt": "2026-12-02"
+    }
+  },
+  {
     "id": "osm",
     "name": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/copyright",
