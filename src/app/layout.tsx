@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { PhoneFrame } from '@/components/layout/PhoneFrame';
 import { AssistantProvider } from '@/providers/AssistantProvider';
 import { ConversationProvider } from '@/providers/ConversationProvider';
+import { MyPlanProvider } from '@/providers/MyPlanProvider';
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import { PreferencesProvider } from '@/providers/PreferencesProvider';
 import '@/styles/globals.css';
@@ -25,9 +26,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AssistantProvider>
           <PreferencesProvider>
             <ConversationProvider>
-              <NavigationProvider>
-                <PhoneFrame>{children}</PhoneFrame>
-              </NavigationProvider>
+              <MyPlanProvider>
+                <NavigationProvider>
+                  <PhoneFrame>{children}</PhoneFrame>
+                </NavigationProvider>
+              </MyPlanProvider>
             </ConversationProvider>
           </PreferencesProvider>
         </AssistantProvider>
