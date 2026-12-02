@@ -14,7 +14,8 @@
     "test": "node --test \"tests/*.test.ts\"",
     "data:update": "node scripts/data/update.ts",
     "data:export": "node scripts/data/export-app.ts",
-    "data:places": "node scripts/data/places-sync.ts"
+    "data:places": "node scripts/data/places-sync.ts",
+    "data:clean": "node scripts/data/clean.ts"
   },
   "dependencies": {
     "@elevenlabs/client": "1.38.0",

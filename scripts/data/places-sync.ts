@@ -2,7 +2,8 @@
 // Run: npm run data:places  (then review data/exports/places.csv)
 
 import * as cheerio from 'cheerio';
-import { writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { emptyAccessibility, placesFileSchema, type Place } from '../../src/lib/data/schema.ts';
 import { todayInGdansk } from './lib/dates.ts';
@@ -46,7 +47,13 @@ async function main() {
 
 async function save(fileName: string, places: Place[]) {
   const valid = placesFileSchema.parse(places);
-  await writeFile(join(DATA_DIR, 'places', fileName), `${JSON.stringify(valid, null, 2)}\n`);
+  const path = join(DATA_DIR, 'places', fileName);
+  // Far fewer places usually means the website changed, not that they closed. Keep the old list.
+  const previous = existsSync(path) ? placesFileSchema.parse(JSON.parse(await readFile(path, 'utf8'))).length : 0;
+  if (valid.length < previous / 2) {
+    throw new Error(`${fileName}: found ${valid.length} places, previously ${previous}. The page layout may have changed. Not saved.`);
+  }
+  await writeFile(path, `${JSON.stringify(valid, null, 2)}\n`);
 }
 
 // ---------- WBPG: everything from the branch page, including the map position ----------

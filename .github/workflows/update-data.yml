@@ -1,0 +1,71 @@
+# Monthly data refresh: downloads places and events again, removes past months,
+# checks everything and pushes the new data to main. Vercel then deploys it.
+name: Monthly data update
+
+on:
+  schedule:
+    # 1st day of the month, 00:00 UTC = 01:00 in Gdańsk (02:00 in summer time).
+    - cron: '0 0 1 * *'
+  # "Run workflow" button in the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Europe/Warsaw
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # A failed source keeps its last good data, so the next steps still run.
+      - name: Update places
+        id: places
+        continue-on-error: true
+        run: npm run data:places
+
+      - name: Download events
+        id: events
+        continue-on-error: true
+        run: npm run data:update
+
+      - name: Remove past months
+        id: clean
+        continue-on-error: true
+        run: npm run data:clean
+
+      # Nothing is pushed if the data breaks the tests or the app.
+      - run: npm test
+      - run: npm run build
+
+      - name: Push new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data src/assistant/data
+          if git diff --cached --quiet; then
+            echo "No changes in data."
+            exit 0
+          fi
+          git commit -m "chore: monthly data update $(date +%Y-%m)"
+          git push
+
+      - name: Report failed steps
+        if: steps.places.outcome == 'failure' || steps.events.outcome == 'failure' || steps.clean.outcome == 'failure'
+        run: |
+          echo "::error::Some data was not refreshed (places: ${{ steps.places.outcome }}, events: ${{ steps.events.outcome }}, clean: ${{ steps.clean.outcome }}). Check the log above."
+          exit 1
